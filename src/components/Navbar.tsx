@@ -20,13 +20,14 @@ import {
   Tag,
   X,
 } from 'lucide-react';
+import { ANDROID_APK_URL } from '@/constants/appDownload';
 import { useAuth } from '@/context/AuthContext';
 import { useOrderAlerts } from '@/context/OrderAlertsContext';
 import { useTheme, type ThemeMode } from '@/context/ThemeContext';
 import { useNotifications } from '@/context/NotificationContext';
 import { useSavedListings } from '@/context/SavedListingsContext';
 import { useChat } from '@/context/ChatContext';
-import { usePwaInstall } from '@/lib/pwa';
+import { detectMobilePlatform, isRunningInNativeApp, usePwaInstall } from '@/lib/pwa';
 import CountBadge from './CountBadge';
 import NotificationBell from './NotificationBell';
 import SellerTermsModal, { hasAcceptedSellerTerms } from './SellerTermsModal';
@@ -76,6 +77,7 @@ export default function Navbar() {
   const { unreadCount: chatUnread } = useChat();
   const { savedCount, priceDropCount } = useSavedListings();
   const { canInstall, promptInstall } = usePwaInstall();
+  const [showAndroidApk] = useState(() => !isRunningInNativeApp() && detectMobilePlatform() !== 'ios');
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
@@ -350,6 +352,17 @@ export default function Navbar() {
               <NavLink to="/" end className={navLinkClass}>Khám phá</NavLink>
               <NavLink to="/transparency" className={navLinkClass}>Minh bạch</NavLink>
               <NavLink to="/support" className={navLinkClass}>Ủng hộ</NavLink>
+              {showAndroidApk && (
+                <a
+                  href={ANDROID_APK_URL}
+                  download
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[13px] font-medium text-[#0071E3] transition-colors hover:bg-black/[0.04] dark:text-[#2997FF] dark:hover:bg-white/[0.06]"
+                >
+                  <Download size={15} strokeWidth={1.75} /> Tải app Android (APK)
+                </a>
+              )}
               <button
                 type="button"
                 onClick={cycleTheme}

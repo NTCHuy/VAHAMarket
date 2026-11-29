@@ -2,6 +2,16 @@
 
 Tài liệu ghi nhận các thay đổi chính của dự án **VAHA Market**.
 
+## [2.1.5]
+
+### Nhận diện thiết bị di động & nút tải ứng dụng Android (APK)
+- **Nhận diện nền tảng di động** (`src/lib/pwa.ts`, `src/constants/appDownload.ts`):
+  - Tự động phát hiện thiết bị Android, iOS, di động khác và trạng thái đang chạy trong ứng dụng gốc (Capacitor) hoặc PWA độc lập để tránh hiển thị lặp.
+- **Thanh tải ứng dụng thông minh & liên kết đồng bộ** (`src/components/AppDownloadBanner.tsx`, `Layout.tsx`, `Navbar.tsx`):
+  - Hiển thị thanh gợi ý tối giản ngay dưới thanh điều hướng cho người dùng điện thoại: cung cấp nút **Tải APK** trực tiếp (`v0.0.1-beta`) trên Android và hướng dẫn thêm vào Màn hình chính trên iOS; hỗ trợ đóng gọn (ghi nhớ 7 ngày).
+  - Bổ sung liên kết **Tải app Android (APK)** trong menu di động, chân trang và liên kết chéo sang kho mã nguồn [VAHAMarketApp](https://github.com/NTCHuy/VAHAMarketApp) trong `README.md`.
+- **Service Worker**: nâng bộ nhớ đệm shell lên `vaha-market-shell-v215`.
+
 ## [2.1.4]
 
 ### Thiết kế lại giao diện phong cách Apple Store tối giản

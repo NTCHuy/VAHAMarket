@@ -43,6 +43,73 @@ export function registerServiceWorker(): void {
   }
 }
 
+interface CapacitorWindow extends Window {
+  Capacitor?: {
+    isNativePlatform?: () => boolean;
+    getPlatform?: () => string;
+  };
+}
+
+interface NavigatorWithUAData extends Navigator {
+  standalone?: boolean;
+  userAgentData?: {
+    mobile?: boolean;
+    platform?: string;
+  };
+}
+
+export type MobilePlatform = 'android' | 'ios' | 'other-mobile' | 'desktop';
+
+export function isRunningInNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const cap = (window as CapacitorWindow).Capacitor;
+  if (typeof cap?.isNativePlatform === 'function') {
+    try {
+      return cap.isNativePlatform();
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+export function isStandaloneApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  const nav = navigator as NavigatorWithUAData;
+  return (
+    isRunningInNativeApp() ||
+    window.matchMedia('(display-mode: standalone)').matches ||
+    nav.standalone === true
+  );
+}
+
+export function detectMobilePlatform(): MobilePlatform {
+  if (typeof navigator === 'undefined') return 'desktop';
+  const nav = navigator as NavigatorWithUAData;
+  const ua = navigator.userAgent || '';
+  const uaPlatform = (nav.userAgentData?.platform ?? '').toLowerCase();
+
+  if (uaPlatform === 'android' || /android/i.test(ua)) {
+    return 'android';
+  }
+
+  if (
+    /iphone|ipad|ipod/i.test(ua) ||
+    (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+  ) {
+    return 'ios';
+  }
+
+  if (
+    nav.userAgentData?.mobile === true ||
+    /mobile|webos|blackberry|iemobile|opera mini/i.test(ua)
+  ) {
+    return 'other-mobile';
+  }
+
+  return 'desktop';
+}
+
 export function usePwaInstall() {
   const [canInstall, setCanInstall] = useState<boolean>(() => deferredPrompt !== null);
 
