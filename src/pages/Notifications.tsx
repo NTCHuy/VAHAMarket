@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, CheckCheck, Loader2, Search } from 'lucide-react';
+import { Bell, BellOff, CheckCheck, Loader2, Search } from 'lucide-react';
 import { useNotifications } from '@/context/NotificationContext';
 import { formatRelativeTime, listMyNotifications, NOTIFICATION_KIND_LABEL } from '@/lib/notifications';
 import { getErrorMessage } from '@/lib/errors';
@@ -23,7 +23,16 @@ const KIND_FILTERS: { id: 'ALL' | NotificationKind; label: string }[] = [
 export default function Notifications() {
   useDocumentTitle('Thông báo');
   const navigate = useNavigate();
-  const { markRead, dbUnreadCount, refreshDbNotifications } = useNotifications();
+  const {
+    browserSupported,
+    browserEnabled,
+    pushSubscribed,
+    pushBusy,
+    toggleBrowserNotifications,
+    markRead,
+    dbUnreadCount,
+    refreshDbNotifications,
+  } = useNotifications();
 
   const [onlyUnread, setOnlyUnread] = useState(false);
   const [kindFilter, setKindFilter] = useState<'ALL' | NotificationKind>('ALL');
@@ -104,6 +113,31 @@ export default function Notifications() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {browserSupported && (
+            <button
+              type="button"
+              disabled={pushBusy}
+              onClick={() => void toggleBrowserNotifications()}
+              className={`h-9 px-3 text-xs ${
+                browserEnabled
+                  ? 'btn-secondary border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-300'
+                  : 'btn-secondary'
+              }`}
+            >
+              {pushBusy ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : browserEnabled ? (
+                <Bell size={14} />
+              ) : (
+                <BellOff size={14} />
+              )}
+              {browserEnabled
+                ? pushSubscribed
+                  ? 'Đẩy nền: Đang bật'
+                  : 'Thông báo đẩy: Bật'
+                : 'Bật thông báo nền'}
+            </button>
+          )}
           <Link to="/alerts" className="btn-secondary h-9 px-3 text-xs">
             <Search size={14} /> Từ khóa săn kèo
           </Link>

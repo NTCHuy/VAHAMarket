@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Bell, BellRing } from 'lucide-react';
 import { useNotifications } from '@/context/NotificationContext';
+import { isIosDevice, isStandalonePwa } from '@/lib/push';
 
 interface NotificationHintProps {
   prominent?: boolean;
@@ -8,10 +9,11 @@ interface NotificationHintProps {
 }
 
 export default function NotificationHint({ prominent = false, className = '' }: NotificationHintProps) {
-  const { browserSupported, permission, requestBrowserPermission } = useNotifications();
+  const { browserSupported, permission, pushBusy, requestBrowserPermission } = useNotifications();
   const [requesting, setRequesting] = useState(false);
 
   const canQuickEnable = browserSupported && permission === 'default';
+  const showIosPwaTip = isIosDevice() && !isStandalonePwa();
 
   const onEnable = async () => {
     setRequesting(true);
@@ -36,7 +38,8 @@ export default function NotificationHint({ prominent = false, className = '' }: 
           <Bell size={15} strokeWidth={1.75} className="mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" />
           <span>
             <strong className="font-semibold text-neutral-900 dark:text-neutral-100">Mẹo:</strong> Bật{' '}
-            <strong>Thông báo trình duyệt</strong> (biểu tượng chuông) và kiểm tra email từ{' '}
+            <strong>Thông báo đẩy nền</strong> (trong biểu tượng chuông) để nhận tin nhắn, trả giá và cập nhật đơn hàng ngay cả khi đã đóng trình duyệt
+            {showIosPwaTip ? ' (trên iPhone/iPad: chọn Chia sẻ → Thêm vào Màn hình chính trước)' : ''}. Đồng thời kiểm tra email từ{' '}
             <code className="rounded border border-neutral-200 bg-white px-1 py-0.5 font-mono text-[11px] text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
               vahamarket.vn@gmail.com
             </code>{' '}
@@ -47,12 +50,12 @@ export default function NotificationHint({ prominent = false, className = '' }: 
         {canQuickEnable && (
           <button
             type="button"
-            disabled={requesting}
+            disabled={requesting || pushBusy}
             onClick={() => void onEnable()}
             className="btn-primary shrink-0 py-1.5 text-xs"
           >
             <BellRing size={14} strokeWidth={1.75} />
-            {requesting ? 'Đang bật...' : 'Bật thông báo'}
+            {requesting || pushBusy ? 'Đang bật...' : 'Bật thông báo nền'}
           </button>
         )}
       </div>

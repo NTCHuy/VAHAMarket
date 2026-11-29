@@ -8,6 +8,8 @@ export default function NotificationBell() {
   const {
     browserSupported,
     browserEnabled,
+    pushSubscribed,
+    pushBusy,
     toggleBrowserNotifications,
     dbNotifications,
     dbUnreadCount,
@@ -50,13 +52,11 @@ export default function NotificationBell() {
         className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
       >
         <Bell size={16} strokeWidth={1.75} />
-        {dbUnreadCount > 0 ? (
+        {dbUnreadCount > 0 && (
           <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold leading-none tabular-nums text-white">
             {dbUnreadCount > 99 ? '99+' : dbUnreadCount}
           </span>
-        ) : browserEnabled ? (
-          <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-        ) : null}
+        )}
       </button>
 
       {open && (
@@ -82,16 +82,29 @@ export default function NotificationBell() {
               {browserSupported && (
                 <button
                   type="button"
+                  disabled={pushBusy}
                   onClick={() => void toggleBrowserNotifications()}
-                  title={browserEnabled ? 'Tắt thông báo trình duyệt' : 'Bật thông báo trình duyệt'}
-                  className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium ${
+                  title={
+                    browserEnabled
+                      ? pushSubscribed
+                        ? 'Tắt thông báo đẩy nền (kể cả khi đóng tab)'
+                        : 'Tắt thông báo trình duyệt'
+                      : 'Bật thông báo đẩy nền (nhận ngay cả khi đóng tab)'
+                  }
+                  className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium disabled:opacity-60 ${
                     browserEnabled
                       ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300'
                       : 'border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800'
                   }`}
                 >
-                  {browserEnabled ? <Bell size={11} /> : <BellOff size={11} />}
-                  {browserEnabled ? 'Đang bật đẩy' : 'Bật đẩy'}
+                  {pushBusy ? (
+                    <Loader2 size={11} className="animate-spin" />
+                  ) : browserEnabled ? (
+                    <Bell size={11} />
+                  ) : (
+                    <BellOff size={11} />
+                  )}
+                  {browserEnabled ? (pushSubscribed ? 'Đẩy nền: Bật' : 'Đang bật đẩy') : 'Bật đẩy nền'}
                 </button>
               )}
             </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaha-market-shell-v211';
+const CACHE_NAME = 'vaha-market-shell-v212';
 const SHELL_ASSETS = ['/logo.png', '/favicon.svg', '/manifest.webmanifest', '/theme-init.js'];
 
 const OFFLINE_HTML = `<!doctype html>
@@ -81,4 +81,84 @@ self.addEventListener('fetch', (event) => {
       }),
     );
   }
+});
+
+// Nhận thông báo đẩy nền Web Push ngay cả khi người dùng đã đóng tab trình duyệt
+self.addEventListener('push', (event) => {
+  let data = {
+    title: 'VAHA Market',
+    body: 'Bạn có thông báo mới trên VAHA Market.',
+    href: '/notifications',
+    tag: 'vaha-push',
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      if (parsed && typeof parsed === 'object') {
+        data = {
+          title: typeof parsed.title === 'string' && parsed.title ? parsed.title : data.title,
+          body: typeof parsed.body === 'string' ? parsed.body : data.body,
+          href: typeof parsed.href === 'string' && parsed.href.startsWith('/') ? parsed.href : data.href,
+          tag: typeof parsed.tag === 'string' && parsed.tag ? parsed.tag : data.tag,
+        };
+      }
+    } catch {
+      const text = event.data.text();
+      if (text) data.body = text;
+    }
+  }
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then((windowClients) => {
+        // Luôn gọi showNotification() để tuân thủ userVisibleOnly: true (tránh bị Safari/Chrome thu hồi quyền đẩy).
+        // Nếu người dùng đang mở trực tiếp tab VAHA Market thì để silent: true để không kêu trùng.
+        const hasFocusedVisibleTab = windowClients.some(
+          (client) =>
+            client.url.startsWith(self.location.origin) &&
+            client.visibilityState === 'visible' &&
+            client.focused,
+        );
+
+        return self.registration.showNotification(data.title, {
+          body: data.body,
+          icon: '/logo.png',
+          badge: '/logo.png',
+          tag: data.tag,
+          renotify: !hasFocusedVisibleTab,
+          silent: hasFocusedVisibleTab,
+          data: { href: data.href },
+        });
+      }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const rawHref =
+    event.notification.data && typeof event.notification.data.href === 'string'
+      ? event.notification.data.href
+      : '/notifications';
+  const safeHref = rawHref.startsWith('/') && !rawHref.startsWith('//') ? rawHref : '/notifications';
+  const targetUrl = new URL(safeHref, self.location.origin).toString();
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: 'window', includeUncontrolled: true })
+      .then((windowClients) => {
+        for (const client of windowClients) {
+          if (client.url.startsWith(self.location.origin)) {
+            return client.focus().then((focused) => {
+              if (focused && 'navigate' in focused) {
+                return focused.navigate(targetUrl).catch(() => focused);
+              }
+              return focused;
+            });
+          }
+        }
+        return self.clients.openWindow(targetUrl);
+      }),
+  );
 });

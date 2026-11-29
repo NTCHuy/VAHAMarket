@@ -1,7 +1,7 @@
 {
   "name": "vaha-market",
   "private": true,
-  "version": "2.1.1",
+  "version": "2.1.2",
   "description": "VAHA Market — Sàn trung gian đồ âm thanh 0% phí, phi lợi nhuận của cộng đồng Hội người Việt nghiện tai nghe.",
   "license": "AGPL-3.0-only",
   "homepage": "https://vahamarket.vercel.app",
@@ -19,7 +19,8 @@
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "functions:deploy": "supabase functions deploy sepay-webhook --no-verify-jwt",
-    "functions:deploy:email": "supabase functions deploy send-order-email --no-verify-jwt"
+    "functions:deploy:email": "supabase functions deploy send-order-email --no-verify-jwt",
+    "functions:deploy:push": "supabase functions deploy send-web-push --no-verify-jwt"
   },
   "dependencies": {
     "@fingerprintjs/fingerprintjs": "^5.3.0",

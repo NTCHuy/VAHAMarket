@@ -2,6 +2,16 @@
 
 Tài liệu ghi nhận các thay đổi chính của dự án **VAHA Market**.
 
+## [2.1.2]
+
+### Thông báo nền Web Push (không cần mở tab) & Sửa chấm trên icon chuông
+- **Hệ thống thông báo nền Web Push (VAPID)** (`supabase/migrations/020_v212_web_push_notifications.sql`, `supabase/functions/send-web-push/index.ts`, `public/sw.js`, `src/lib/push.ts`, `NotificationContext.tsx`):
+  - Lưu đăng ký thiết bị vào `push_subscriptions` (tối đa 10 thiết bị/tài khoản, chống SSRF endpoint, tự dọn subscription hết hạn `404`/`410`).
+  - Tự động đẩy Web Push qua `pg_net` (`net.http_post`) + Edge Function `send-web-push` (Web Crypto RFC 8291 `aes128gcm` + RFC 8292 VAPID thuần gốc, không phụ thuộc polyfill Node) cho toàn bộ thông báo mới trên `user_notifications` (đơn hàng, duyệt/hết hạn tin, giảm giá, đánh giá, trả giá, săn kèo) và tin nhắn chat mới (`chat_messages`), giúp người dùng nhận thông báo ngay cả khi đã đóng trình duyệt hoặc tắt app PWA.
+  - Service Worker (`v212`) luôn hiển thị thông báo tuân thủ `userVisibleOnly` (tránh bị Safari/Chrome thu hồi quyền push, tắt tiếng khi đang mở trực tiếp tab) và mở thẳng đúng trang liên quan khi bấm vào thông báo.
+- **Sửa chấm trạng thái trên icon chuông** (`NotificationBell.tsx`):
+  - Bỏ dấu chấm xanh khi không có thông báo mới; biểu tượng chuông nay chỉ hiển thị dấu chấm/số đỏ khi thực sự có thông báo chưa đọc (`dbUnreadCount > 0`).
+
 ## [2.1.1]
 
 ### Sửa lỗi giao diện Mobile

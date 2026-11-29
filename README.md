@@ -126,7 +126,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
 
 ### Bước 2 — Thiết lập Supabase
 
-1. Vào **Supabase Dashboard → SQL Editor** và chạy lần lượt toàn bộ 19 file SQL theo đúng thứ tự:
+1. Vào **Supabase Dashboard → SQL Editor** và chạy lần lượt toàn bộ 20 file SQL theo đúng thứ tự:
    1. `supabase/schema.sql`
    2. `supabase/migrations/002_ui_fields.sql`
    3. `supabase/migrations/003_order_dispute_fields.sql`
@@ -146,6 +146,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
    17. `supabase/migrations/017_v207_verified_reviews.sql`
    18. `supabase/migrations/018_v208_chat_and_offers.sql`
    19. `supabase/migrations/019_v209_notifications_lifecycle_alerts.sql`
+   20. `supabase/migrations/020_v212_web_push_notifications.sql`
 
    *Lưu ý: nếu SQL Editor báo lỗi liên quan đến giá trị enum mới ở file `007`, hãy chạy riêng 2 câu lệnh `alter type public.listing_status add value ...` trước rồi chạy phần còn lại.*
 
@@ -210,6 +211,34 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
            secret_key   = excluded.secret_key,
            updated_at   = now();
      ```
+6. (Khuyến nghị) Bật thông báo đẩy nền **Web Push** (`send-web-push`, nhận thông báo ngay cả khi đóng tab):
+   - Tạo cặp khóa VAPID 1 lần:
+     ```bash
+     npx web-push generate-vapid-keys
+     ```
+   - Đặt secrets và deploy Edge Function `send-web-push`:
+     ```bash
+     npx supabase secrets set \
+       VAPID_PUBLIC_KEY="B..." \
+       VAPID_PRIVATE_KEY="..." \
+       VAPID_SUBJECT="mailto:your_email@gmail.com" \
+       SITE_URL="https://domain-cua-ban.vercel.app"
+     npm run functions:deploy:push
+     ```
+   - Chạy SQL 1 lần trong **SQL Editor** để database trigger gọi `send-web-push`:
+     ```sql
+     insert into public.internal_push_config (id, function_url, secret_key)
+     values (
+       1,
+       'https://<PROJECT_REF>.supabase.co/functions/v1/send-web-push',
+       'sb_secret_xxx'
+     )
+     on conflict (id) do update
+       set function_url = excluded.function_url,
+           secret_key   = excluded.secret_key,
+           updated_at   = now();
+     ```
+   - Thêm biến `VITE_VAPID_PUBLIC_KEY` (chỉ Public Key) vào `.env` và **Vercel Environment Variables**.
 
 ### Bước 5 — Kết nối Webhook SePay.vn
 

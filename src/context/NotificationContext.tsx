@@ -4,6 +4,14 @@ import { ArrowRight, Bell, CheckCircle2, Package, ShieldAlert, Truck, Wallet, X 
 import { supabase } from '@/lib/supabase';
 import { formatVND } from '@/lib/money';
 import { listMyNotifications, markNotificationsRead } from '@/lib/notifications';
+import {
+  getCurrentPushSubscription,
+  hasVapidPublicKey,
+  isWebPushSupported,
+  subscribeDevicePush,
+  syncExistingPushSubscription,
+  unsubscribeDevicePush,
+} from '@/lib/push';
 import { useAuth } from './AuthContext';
 import type { Listing, Order, UserNotification } from '@/types';
 
@@ -24,6 +32,10 @@ interface NotificationContextValue {
   browserSupported: boolean;
   permission: BrowserPermission;
   browserEnabled: boolean;
+  pushSupported: boolean;
+  pushConfigured: boolean;
+  pushSubscribed: boolean;
+  pushBusy: boolean;
   requestBrowserPermission: () => Promise<BrowserPermission>;
   toggleBrowserNotifications: () => Promise<void>;
   pushToast: (toast: Omit<AppToast, 'id'>, browserTag?: string) => void;
@@ -62,8 +74,12 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
 
   const browserSupported = isBrowserNotificationSupported();
+  const pushSupported = isWebPushSupported();
+  const pushConfigured = hasVapidPublicKey();
   const [permission, setPermission] = useState<BrowserPermission>(getInitialPermission);
   const [prefEnabled, setPrefEnabled] = useState<boolean>(getSavedPreference);
+  const [pushSubscribed, setPushSubscribed] = useState<boolean>(false);
+  const [pushBusy, setPushBusy] = useState<boolean>(false);
   const [toasts, setToasts] = useState<AppToast[]>([]);
   const [dbNotifications, setDbNotifications] = useState<UserNotification[]>([]);
   const [dbUnreadCount, setDbUnreadCount] = useState(0);
@@ -73,6 +89,27 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const dedupeRef = useRef<Map<string, number>>(new Map());
 
   const browserEnabled = browserSupported && permission === 'granted' && prefEnabled;
+
+  // Đồng bộ trạng thái Web Push của thiết bị khi đăng nhập
+  useEffect(() => {
+    if (!userId) {
+      setPushSubscribed(false);
+      return;
+    }
+    let alive = true;
+    if (browserEnabled && pushSupported && pushConfigured) {
+      syncExistingPushSubscription().then((ok) => {
+        if (alive) setPushSubscribed(ok);
+      });
+    } else if (pushSupported) {
+      getCurrentPushSubscription().then((sub) => {
+        if (alive) setPushSubscribed(Boolean(sub && browserEnabled));
+      });
+    }
+    return () => {
+      alive = false;
+    };
+  }, [userId, browserEnabled, pushSupported, pushConfigured]);
 
   const dismissToast = useCallback((id: string) => {
     const t = timersRef.current.get(id);
@@ -101,12 +138,12 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       }, TOAST_DURATION_MS);
       timersRef.current.set(id, timer);
 
-      if (browserEnabled) {
+      if (browserEnabled && !pushSubscribed) {
         try {
           const n = new Notification(toast.title, {
             body: toast.body,
-            icon: '/favicon.svg',
-            badge: '/favicon.svg',
+            icon: '/logo.png',
+            badge: '/logo.png',
             tag: browserTag ?? id,
           });
           n.onclick = () => {
@@ -119,70 +156,96 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [browserEnabled, navigate],
+    [browserEnabled, pushSubscribed, navigate],
   );
 
   const requestBrowserPermission = useCallback(async (): Promise<BrowserPermission> => {
     if (!browserSupported) {
       pushToast({
         title: 'Trình duyệt không hỗ trợ',
-        body: 'Trình duyệt này không hỗ trợ thông báo.',
+        body: 'Trình duyệt này không hỗ trợ thông báo đẩy.',
         kind: 'warning',
       });
       return 'unsupported';
     }
 
-    let nextPerm: NotificationPermission = Notification.permission;
-    if (nextPerm === 'default') {
-      try {
-        nextPerm = await Notification.requestPermission();
-      } catch {
-        nextPerm = 'denied';
+    setPushBusy(true);
+    try {
+      let nextPerm: NotificationPermission = Notification.permission;
+      if (nextPerm === 'default') {
+        try {
+          nextPerm = await Notification.requestPermission();
+        } catch {
+          nextPerm = 'denied';
+        }
       }
-    }
-    setPermission(nextPerm);
+      setPermission(nextPerm);
 
-    if (nextPerm === 'granted') {
-      setPrefEnabled(true);
-      try {
-        localStorage.setItem(STORAGE_KEY, 'on');
-      } catch {
-        // ignore
+      if (nextPerm === 'granted') {
+        setPrefEnabled(true);
+        try {
+          localStorage.setItem(STORAGE_KEY, 'on');
+        } catch {
+          // ignore
+        }
+
+        let subscribed = false;
+        if (userId && pushSupported && pushConfigured) {
+          try {
+            subscribed = await subscribeDevicePush();
+          } catch {
+            subscribed = false;
+          }
+        }
+        setPushSubscribed(subscribed);
+
+        pushToast({
+          title: subscribed ? 'Đã bật thông báo nền' : 'Đã bật thông báo trình duyệt',
+          body: subscribed
+            ? 'Bạn vẫn nhận được thông báo ngay cả khi đã đóng trình duyệt.'
+            : 'Bạn sẽ nhận thông báo khi đơn hàng, tin nhắn hoặc tin đăng có cập nhật.',
+          kind: 'success',
+        });
+      } else {
+        setPrefEnabled(false);
+        setPushSubscribed(false);
+        try {
+          localStorage.setItem(STORAGE_KEY, 'off');
+        } catch {
+          // ignore
+        }
+        pushToast({
+          title: 'Trình duyệt đang chặn thông báo',
+          body: 'Bấm biểu tượng ổ khóa trên thanh địa chỉ và bật quyền Thông báo.',
+          kind: 'warning',
+        });
       }
-      pushToast({
-        title: 'Đã bật thông báo',
-        body: 'Bạn sẽ nhận thông báo ngay khi đơn hàng hoặc tin đăng thay đổi.',
-        kind: 'success',
-      });
-    } else {
-      setPrefEnabled(false);
-      try {
-        localStorage.setItem(STORAGE_KEY, 'off');
-      } catch {
-        // ignore
-      }
-      pushToast({
-        title: 'Trình duyệt đang chặn thông báo',
-        body: 'Bấm biểu tượng ổ khóa trên thanh địa chỉ và bật quyền Thông báo.',
-        kind: 'warning',
-      });
+      return nextPerm;
+    } finally {
+      setPushBusy(false);
     }
-    return nextPerm;
-  }, [browserSupported, pushToast]);
+  }, [browserSupported, userId, pushSupported, pushConfigured, pushToast]);
 
   const toggleBrowserNotifications = useCallback(async () => {
     if (browserEnabled) {
-      setPrefEnabled(false);
+      setPushBusy(true);
       try {
-        localStorage.setItem(STORAGE_KEY, 'off');
-      } catch {
-        // ignore
+        await unsubscribeDevicePush();
+        setPushSubscribed(false);
+        setPrefEnabled(false);
+        try {
+          localStorage.setItem(STORAGE_KEY, 'off');
+        } catch {
+          // ignore
+        }
+        pushToast({
+          title: 'Đã tắt thông báo đẩy',
+          body: 'Bạn vẫn xem được thông báo mới trong hộp chuông khi mở trang.',
+          kind: 'info',
+        });
+      } finally {
+        setPushBusy(false);
       }
-      pushToast({
-        title: 'Đã tắt thông báo trình duyệt',
-        body: 'Bạn vẫn nhận thông báo khi đang mở trang.',
-        kind: 'info',
-      });
       return;
     }
     await requestBrowserPermission();
@@ -424,6 +487,10 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       browserSupported,
       permission,
       browserEnabled,
+      pushSupported,
+      pushConfigured,
+      pushSubscribed,
+      pushBusy,
       requestBrowserPermission,
       toggleBrowserNotifications,
       pushToast,
@@ -438,6 +505,10 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       browserSupported,
       permission,
       browserEnabled,
+      pushSupported,
+      pushConfigured,
+      pushSubscribed,
+      pushBusy,
       requestBrowserPermission,
       toggleBrowserNotifications,
       pushToast,

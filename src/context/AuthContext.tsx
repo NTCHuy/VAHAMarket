@@ -4,6 +4,7 @@ import { supabase } from '@/lib/supabase';
 import { getSession, onAuthChange, signInWithGoogle, signOut as doSignOut } from '@/lib/auth';
 import { getErrorMessage } from '@/lib/errors';
 import { getVisitorId } from '@/lib/fingerprint';
+import { unsubscribeDevicePush } from '@/lib/push';
 import type { Profile, ProfileContact } from '@/types';
 
 interface AuthContextValue {
@@ -184,6 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    await unsubscribeDevicePush().catch(() => undefined);
     await doSignOut();
   }, []);
 
