@@ -24,14 +24,17 @@ export default function AdminChatViewerModal({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const targetType = target.type;
+  const targetId = target.type === 'dispute' ? target.orderId : target.reportId;
+
   useEffect(() => {
     let alive = true;
     setLoading(true);
     setError(null);
     const req =
-      target.type === 'dispute'
-        ? getDisputeConversation(target.orderId)
-        : getReportedConversation(target.reportId);
+      targetType === 'dispute'
+        ? getDisputeConversation(targetId)
+        : getReportedConversation(targetId);
 
     req
       .then((res) => {
@@ -47,7 +50,7 @@ export default function AdminChatViewerModal({
     return () => {
       alive = false;
     };
-  }, [target]);
+  }, [targetType, targetId]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

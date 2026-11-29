@@ -268,10 +268,10 @@ function DisputeCard({ order, buyer, seller, buyerContact, sellerContact, onInsp
               <AlertTriangle className="h-4 w-4" /> Cảnh báo người bán
             </button>
           )}
-          <button type="button" className="btn-secondary text-red-700 dark:text-red-400" disabled={!noteValid} onClick={() => setPending('REFUND_TO_BUYER')}>
+          <button type="button" className="btn-secondary text-red-700 dark:text-red-400" disabled={busy || !noteValid} onClick={() => setPending('REFUND_TO_BUYER')}>
             <Undo2 className="h-4 w-4" /> Hoàn tiền cho người mua
           </button>
-          <button type="button" className="btn-primary" disabled={!noteValid} onClick={() => setPending('RELEASE_TO_SELLER')}>
+          <button type="button" className="btn-primary" disabled={busy || !noteValid} onClick={() => setPending('RELEASE_TO_SELLER')}>
             <ShieldCheck className="h-4 w-4" /> Bác bỏ khiếu nại &amp; Giải ngân cho người bán
           </button>
         </div>

@@ -29,7 +29,7 @@ import { Alert, Avatar, Field, PageLoader } from '@/components/ui';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import type { Order, OrderPayout, OrderRefundAccount, OrderStatus, Profile } from '@/types';
 
-const URL_RE = /^https?:\/\/[^\s]+$/i;
+const URL_RE = /^https:\/\/[^\s]+$/i;
 
 const STEPS = ['Đặt mua', 'Thanh toán', 'Đang giao', 'Hoàn tất'] as const;
 const STEP_INDEX: Partial<Record<OrderStatus, number>> = {
@@ -76,8 +76,10 @@ function OrderDetailContent() {
   const fetchOrder = useCallback(async () => {
     if (!id || !isUuid(id)) {
       setOrder(null);
+      setLoadError(null);
       return;
     }
+    setLoadError(null);
     const { data, error } = await supabase.from('orders').select('*').eq('id', id).maybeSingle();
     if (error) {
       setLoadError(getErrorMessage(error));
@@ -325,7 +327,12 @@ function OrderDetailContent() {
           ) : (
             <dl className="divide-y divide-neutral-100 dark:divide-neutral-800 text-sm">
               <Row label="Giá sản phẩm gốc" value={formatVND(order.list_price)} />
-              {isSeller && <Row label="Phí trung gian" value="Miễn phí (0%)" />}
+              {isSeller && (
+                <Row
+                  label="Phí trung gian"
+                  value={order.seller_fee === 0 ? 'Miễn phí (0%)' : formatVND(order.seller_fee)}
+                />
+              )}
               {isSeller && <Row label="Bạn thực nhận" value={formatVND(order.seller_payout)} strong />}
               {!isSeller && <Row label="Người mua chuyển" value={formatVND(order.amount)} />}
               {!isSeller && <Row label="Phí sàn" value={formatVND(order.platform_fee)} />}
@@ -338,7 +345,7 @@ function OrderDetailContent() {
               0% phí trung gian · Sàn cộng đồng
             </span>
           )}
-          {(order.status === 'COMPLETED' || order.status === 'PAID_OUT') && (
+          {(order.status === 'COMPLETED' || order.status === 'PAID_OUT') && order.platform_fee === 0 && (
             <p className="rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2 text-xs text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-200">
               Giao dịch hoàn tất với <strong>0% phí</strong>! Nếu thấy VAHA Market hữu ích, bạn có thể{' '}
               <Link to="/support" className="font-semibold underline">
@@ -462,8 +469,11 @@ function PaymentPanel({ order, secondsLeft, busy, onCancel }: {
 }) {
   const [confirming, setConfirming] = useState(false);
   const [qrFailed, setQrFailed] = useState(false);
+  const isPartialPaid = order.paid_amount > 0 && order.paid_amount < order.amount;
+  const remainingAmount = Math.max(0, order.amount - order.paid_amount);
+  const amountToTransfer = isPartialPaid ? remainingAmount : order.amount;
   // tryBuild không ném lỗi: nếu dữ liệu tài khoản sai, chỉ hiện hướng dẫn chuyển khoản thủ công thay vì trắng trang
-  const qrUrl = useMemo(() => tryBuildEscrowQrUrl({ amount: order.amount, paymentCode: order.payment_code }), [order.amount, order.payment_code]);
+  const qrUrl = useMemo(() => tryBuildEscrowQrUrl({ amount: amountToTransfer, paymentCode: order.payment_code }), [amountToTransfer, order.payment_code]);
   const info = getEscrowTransferInfo();
   const expired = secondsLeft === 0;
   const urgent = secondsLeft !== null && secondsLeft <= 120;
@@ -478,11 +488,29 @@ function PaymentPanel({ order, secondsLeft, busy, onCancel }: {
         </span>
       </div>
 
-      {expired ? (
+      {isPartialPaid && (
+        <div
+          role="status"
+          className="flex gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2.5 text-sm text-amber-950 dark:border-amber-800/70 dark:bg-amber-950/40 dark:text-amber-200"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <div className="min-w-0 flex-1">
+            Hệ thống đã ghi nhận bạn chuyển trước <strong>{formatVND(order.paid_amount)}</strong> trên tổng{' '}
+            <strong>{formatVND(order.amount)}</strong>. Bạn chỉ cần chuyển bổ sung đúng{' '}
+            <strong>{formatVND(remainingAmount)}</strong> kèm nội dung <code>{order.payment_code}</code> (hoặc liên hệ Admin nếu muốn hủy hoàn phần đã chuyển).
+          </div>
+        </div>
+      )}
+
+      {expired && !isPartialPaid ? (
         <Alert kind="info">Đã quá hạn thanh toán. Hệ thống đang đóng đơn — vui lòng <strong>không chuyển khoản</strong>.</Alert>
       ) : (
         <>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">Quét mã bằng ứng dụng ngân hàng hoặc chuyển khoản thủ công. Hệ thống tự xác nhận khi nhận tiền.</p>
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
+            {isPartialPaid
+              ? 'Quét mã bên dưới để chuyển nốt số tiền còn thiếu. Hệ thống tự cộng dồn và xác nhận ngay.'
+              : 'Quét mã bằng ứng dụng ngân hàng hoặc chuyển khoản thủ công. Hệ thống tự xác nhận khi nhận tiền.'}
+          </p>
           <div className="grid gap-4 sm:grid-cols-[220px_1fr]">
             <div className="mx-auto w-[220px]">
               {qrFailed || !qrUrl ? (
@@ -495,7 +523,11 @@ function PaymentPanel({ order, secondsLeft, busy, onCancel }: {
               <CopyRow label="Ngân hàng" value={info.bankName} />
               <CopyRow label="Số tài khoản" value={info.accountNo} mono />
               {info.accountName && <CopyRow label="Chủ tài khoản" value={info.accountName} />}
-              <CopyRow label="Số tiền" value={String(order.amount)} display={formatVND(order.amount)} />
+              <CopyRow
+                label={isPartialPaid ? 'Số tiền cần chuyển thêm' : 'Số tiền'}
+                value={String(amountToTransfer)}
+                display={formatVND(amountToTransfer)}
+              />
               <CopyRow label="Nội dung CK" value={order.payment_code} mono />
             </dl>
           </div>
@@ -503,22 +535,26 @@ function PaymentPanel({ order, secondsLeft, busy, onCancel }: {
         </>
       )}
 
-      <div className="flex flex-wrap items-center justify-end gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-3">
-        {confirming ? (
-          <>
-            <span className="text-sm text-neutral-600 dark:text-neutral-400">Hủy đơn này?</span>
-            <button type="button" className="btn-ghost" onClick={() => setConfirming(false)} disabled={busy}>Không</button>
-            <button type="button" className="btn bg-red-600 text-white hover:bg-red-700" disabled={busy} onClick={async () => { await onCancel(); setConfirming(false); }}>
-              {busy && <Loader2 className="h-4 w-4 animate-spin" />} Xác nhận hủy
-            </button>
-          </>
-        ) : (
-          <button type="button" className="btn-ghost text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60" onClick={() => setConfirming(true)} disabled={busy}>
-            <XCircle className="h-4 w-4" /> Hủy đơn hàng
-          </button>
-        )}
-      </div>
-      <p className="text-xs text-neutral-500 dark:text-neutral-400">Chỉ hủy được khi chưa chuyển tiền. Nếu đã chuyển khoản, hãy chờ hệ thống xác nhận.</p>
+      {!isPartialPaid && (
+        <>
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-neutral-100 dark:border-neutral-800 pt-3">
+            {confirming ? (
+              <>
+                <span className="text-sm text-neutral-600 dark:text-neutral-400">Hủy đơn này?</span>
+                <button type="button" className="btn-ghost" onClick={() => setConfirming(false)} disabled={busy}>Không</button>
+                <button type="button" className="btn bg-red-600 text-white hover:bg-red-700" disabled={busy} onClick={async () => { await onCancel(); setConfirming(false); }}>
+                  {busy && <Loader2 className="h-4 w-4 animate-spin" />} Xác nhận hủy
+                </button>
+              </>
+            ) : (
+              <button type="button" className="btn-ghost text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/60" onClick={() => setConfirming(true)} disabled={busy}>
+                <XCircle className="h-4 w-4" /> Hủy đơn hàng
+              </button>
+            )}
+          </div>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">Chỉ hủy được khi chưa chuyển tiền. Nếu đã chuyển khoản, hãy chờ hệ thống xác nhận.</p>
+        </>
+      )}
     </section>
   );
 }
@@ -554,7 +590,7 @@ function ShipForm({ order, busy, onSubmit }: {
     const next: Record<string, string> = {};
     if (finalCarrier.length < 2) next.carrier = 'Chọn hoặc nhập đơn vị vận chuyển.';
     if (tracking.trim().length < 3) next.tracking = 'Nhập mã vận đơn (tối thiểu 3 ký tự).';
-    if (!URL_RE.test(video.trim())) next.video = 'Dán link video (bắt đầu bằng http:// hoặc https://).';
+    if (!URL_RE.test(video.trim())) next.video = 'Dán link video bắt đầu bằng https://.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     await onSubmit({ carrier: finalCarrier, trackingCode: tracking.trim(), packingVideoUrl: video.trim() });
@@ -631,7 +667,7 @@ function ShippedPanel({ order, isBuyer, busy, onConfirm, onDispute }: {
     e.preventDefault();
     const next: Record<string, string> = {};
     if (reason.trim().length < 10) next.reason = 'Mô tả lý do ít nhất 10 ký tự.';
-    if (!URL_RE.test(video.trim())) next.video = 'Dán link video mở hộp (bắt đầu bằng http:// hoặc https://).';
+    if (!URL_RE.test(video.trim())) next.video = 'Dán link video mở hộp bắt đầu bằng https://.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     await onDispute(reason.trim(), video.trim());
@@ -756,10 +792,20 @@ function BuyerPaidHeldPanel({
   onCancelOverdue: () => Promise<boolean>;
 }) {
   const [confirming, setConfirming] = useState(false);
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const deadlineIso =
     order.ship_deadline_at ??
     (order.paid_at ? new Date(new Date(order.paid_at).getTime() + 48 * 3600_000).toISOString() : null);
-  const isOverdue = Boolean(deadlineIso && Date.now() > new Date(deadlineIso).getTime());
+
+  useEffect(() => {
+    if (!deadlineIso) return;
+    const deadlineMs = new Date(deadlineIso).getTime();
+    if (Date.now() > deadlineMs) return;
+    const id = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(id);
+  }, [deadlineIso]);
+
+  const isOverdue = Boolean(deadlineIso && nowMs > new Date(deadlineIso).getTime());
 
   return (
     <div className="space-y-3">

@@ -48,6 +48,13 @@ import type { Listing, PriceOffer, Profile } from '@/types';
 const ListingModerationModal = lazy(() => import('./admin/ListingModerationModal'));
 const MemberDetailModal = lazy(() => import('./admin/MemberDetailModal'));
 
+const PUBLIC_LISTING_COLUMNS =
+  'id,seller_id,title,description,price,original_price,fee_payer,category,condition,brand,province,box_status,ship_cod,images,bank_account_id,status,verification_image_url,approved_at,reviewed_at,bumped_at,bump_count,expires_at,expired_at,created_at,updated_at';
+const AUTH_LISTING_COLUMNS = `${PUBLIC_LISTING_COLUMNS},moderation_note,rejection_reason,reviewed_by`;
+const PUBLIC_PROFILE_COLUMNS =
+  'id,display_name,avatar_url,bio,sold_count,bought_count,is_mod,facebook_url,is_banned,seller_rating_avg,seller_rating_count,created_at,updated_at';
+const AUTH_PROFILE_COLUMNS = `${PUBLIC_PROFILE_COLUMNS},warning_count,banned_at,ban_reason`;
+
 const STATUS_TEXT: Partial<Record<Listing['status'], string>> = {
   pending_review: 'Tin đang chờ duyệt, chưa hiển thị công khai.',
   rejected: 'Tin chưa được duyệt. Bấm "Sửa tin" để xem lý do và gửi lại.',
@@ -81,10 +88,16 @@ export default function ListingDetail() {
   const [adminNotice, setAdminNotice] = useState<string | null>(null);
   const [related, setRelated] = useState<Pick<Listing, 'id' | 'title' | 'price' | 'province' | 'condition' | 'images'>[]>([]);
 
+  const isSignedIn = Boolean(user);
+
   useEffect(() => {
     if (!id) return;
     if (!isUuid(id)) {
       setListing(null);
+      setSeller(null);
+      setAcceptedOffer(null);
+      setUseAcceptedOfferInBuy(false);
+      setLightbox(null);
       setLoading(false);
       return;
     }
@@ -93,16 +106,28 @@ export default function ListingDetail() {
     setError(null);
     setGalleryTab('product');
     setActive(0);
+    setLightbox(null);
+    setAcceptedOffer(null);
+    setUseAcceptedOfferInBuy(false);
+    setSeller(null);
     (async () => {
       try {
-        const res = await supabase.from('listings').select('*').eq('id', id).maybeSingle();
+        const res = await supabase
+          .from('listings')
+          .select(isSignedIn ? AUTH_LISTING_COLUMNS : PUBLIC_LISTING_COLUMNS)
+          .eq('id', id)
+          .maybeSingle();
         if (res.error) throw res.error;
         const l = res.data as Listing | null;
         if (!alive) return;
         setListing(l);
         if (l) {
           const [p, fb, rel] = await Promise.all([
-            supabase.from('profiles').select('*').eq('id', l.seller_id).maybeSingle(),
+            supabase
+              .from('profiles')
+              .select(isSignedIn ? AUTH_PROFILE_COLUMNS : PUBLIC_PROFILE_COLUMNS)
+              .eq('id', l.seller_id)
+              .maybeSingle(),
             getSellerFacebook(l.seller_id),
             supabase
               .from('listings')
@@ -127,10 +152,10 @@ export default function ListingDetail() {
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, isSignedIn]);
 
   useEffect(() => {
-    if (lightbox === null || !listing) return;
+    if (lightbox === null || !listing || listing.images.length === 0) return;
     const count = listing.images.length;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightbox(null);
@@ -733,7 +758,7 @@ export default function ListingDetail() {
       )}
 
       {/* Lightbox */}
-      {lightbox !== null && (
+      {lightbox !== null && images.length > 0 && images[lightbox] && (
         <div
           role="dialog"
           aria-modal="true"

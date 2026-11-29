@@ -63,7 +63,7 @@ export default function ListingsTab({
         if (UUID_RE.test(debounced)) {
           q = q.eq('id', debounced);
         } else {
-          const safe = debounced.replace(/[,()]/g, ' ').trim();
+          const safe = debounced.replace(/[,()"]/g, ' ').trim();
           if (safe) {
             const esc = safe.replace(/[\\%_]/g, (c) => `\\${c}`);
             q = q.or(`title.ilike.%${esc}%,brand.ilike.%${esc}%`);

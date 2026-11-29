@@ -2,6 +2,27 @@
 
 Tài liệu ghi nhận các thay đổi chính của dự án **VAHA Market**.
 
+## [2.1.3]
+
+### Vá bảo mật toàn diện, chống lạm dụng & ổn định giao diện sau kiểm toán
+- **CSDL & Bảo mật lõi** (`supabase/migrations/021_v213_audit_security_fixes.sql`):
+  - **Sửa lỗi gửi email giao dịch**: sửa cú pháp `extensions.net.http_post` thành `net.http_post`, kiểm tra URL `https://`, che số tài khoản ngân hàng trong email giải ngân/hoàn tiền, sửa số tiền hoàn với đơn `UNDERPAID` và bỏ qua email duyệt tin nếu tài khoản người bán đã bị khóa.
+  - **Chống vượt khóa định danh & hậu kiểm**: bổ sung trạng thái `hidden` (khi đã từng duyệt) vào `identity_locked`, thêm trigger khóa đổi/xóa `profile_contacts.phone`, chặn xóa tài khoản ngân hàng cuối cùng khi đang bị khóa định danh, bổ sung kiểm duyệt `province`/`category` và mở rộng kiểm tra cột thay đổi để tránh lách duyệt lại tin.
+  - **Chống DoS giữ chỗ, kẹt đơn & lạm dụng Escrow**: giới hạn tối đa 3 đơn `PENDING_PAYMENT` đồng thời (8 đơn/giờ, cooldown 5 phút sau hủy cùng tin); mở rộng `admin_force_refund_order` để cứu các đơn thanh toán thiếu đang treo tiền; kiểm tra trạng thái Ban của cả người bán trong `create_order`/`admin_review_listing`, không hồi sinh tin của người bán bị Ban khi đơn hết hạn/hủy, và chặn `mark_shipped` sau hạn 48 giờ hoặc từ tài khoản bị Ban.
+  - **Thanh toán & Kế toán**: kiểm tra `expires_at` trong `process_bank_transaction`, tự đóng cảnh báo `UNDERPAID` cũ khi đơn thanh toán đủ, và điều chỉnh `paid_amount` khi xử lý `OVERPAID` để tránh hoàn tiền trùng.
+  - **Chống đầu độc Blacklist & ẩn dữ liệu nhạy cảm**: chặn tài khoản bị khóa bơm `visitor_id` vào `banned_entities`; không tự động Ban oan chỉ dựa vào trùng fingerprint (ghi cờ `SUSPECTED_BANNED_DEVICE` cho Admin xác minh); chuẩn hóa SĐT (`+84`/`0`) và URL Facebook (`m.`/`fb.com`/query); thu hẹp quyền `SELECT` cột với `anon` (ẩn `ban_reason`, `warning_count`, `banned_by`, `reviewed_by`, `updated_by`); đóng nhánh `is_admin()` khỏi RLS đọc chat trực tiếp (bắt buộc qua RPC có Audit Log) và đồng bộ lại tên sự kiện `admin_list_audit_logs`.
+- **Edge Functions, API & PWA**:
+  - `send-web-push`: áp dụng allowlist máy chủ Push hợp lệ (FCM, Mozilla, Apple, Windows), đặt `redirect: 'error'`, `AbortSignal.timeout(8000)`, hủy luồng body chống OOM và tự xóa cache khóa VAPID nếu khởi tạo lỗi.
+  - `sepay-webhook`: từ chối giao dịch `amount <= 0` và áp dụng cơ chế fail-closed (HTTP 500) nếu chưa đặt `SEPAY_ALLOWED_ACCOUNTS`.
+  - `send-order-email`: che số tài khoản phòng ngừa, thêm timeout kết nối SMTP và gọi `transporter.close()` sau khi gửi.
+  - `api/og-listing.ts`: tương thích khóa mới `sb_publishable_` (chỉ gửi `Authorization: Bearer` khi khóa là JWT 3 phần), thêm timeout 4 giây và đặt `Cache-Control: no-store` khi lỗi/fallback.
+  - `public/sw.js`: nâng cache lên `v213` và chặn chuyển hướng `\\` / ngoài origin.
+- **Giao diện Frontend & Trải nghiệm**:
+  - Vá rò rỉ danh sách tài khoản ngân hàng người dùng khi Admin mở `/settings` và lỗi đăng tin tại `/sell` (`AccountSettings.tsx`, `CreateListing.tsx`).
+  - Loại bỏ `localStorage`-first bypass ở `fingerprint.ts` và nạp động `@fingerprintjs/fingerprintjs` để giảm kích thước bundle khởi đầu.
+  - Vá lỗi HTML5 `step` chặn nhập giá trả giá / giá săn kèo (`Messages.tsx`, `SavedSearches.tsx`); sửa hiển thị phí động ở `PriceBreakdown.tsx`, `CreateListing.tsx`, `OrderDetail.tsx` và lỗi giá gạch ngang Mod giả ở `money.ts`.
+  - Sửa UX chuyển bổ sung cho đơn `UNDERPAID` (`OrderDetail.tsx`); vá race condition đổi hội thoại và giữ lịch sử tin cũ khi nhận tin Realtime (`Messages.tsx`); vá bão tái kết nối Realtime trong `NotificationContext.tsx`; sửa kẹt nút sau khi cảnh báo ở `ReviewTab.tsx`; ngừng lặp Audit Log trong `AdminChatViewerModal.tsx`; bổ sung xác nhận 2 bước khi Gỡ khóa (`BansTab.tsx`, `MemberDetailModal.tsx`) và đồng bộ URL tìm kiếm trên `Home.tsx`.
+
 ## [2.1.2]
 
 ### Thông báo nền Web Push (không cần mở tab) & Sửa chấm trên icon chuông

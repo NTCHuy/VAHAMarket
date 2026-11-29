@@ -6,8 +6,8 @@ Cảm ơn bạn đã góp phần giữ an toàn cho cộng đồng **VAHA Market
 
 | Phiên bản | Trạng thái |
 | --- | --- |
-| `2.0.x` | Đang hỗ trợ vá lỗi bảo mật |
-| `< 2.0.0` | Ngừng hỗ trợ |
+| `2.1.x` | Đang hỗ trợ vá lỗi bảo mật |
+| `< 2.1.0` | Ngừng hỗ trợ |
 
 ## Cách báo cáo lỗ hổng bảo mật
 

@@ -36,12 +36,16 @@ const ACTION_LABELS: Record<string, string> = {
   UNBAN_USER: 'Gỡ khóa tài khoản',
   ISSUE_WARNING: 'Cảnh báo thành viên',
   AUTO_BAN_3_STRIKES: 'Tự động khóa (3/3)',
+  AUTO_BAN_BLACKLISTED_DEVICE: 'Tự động khóa (trùng danh sách đen)',
+  SUSPECTED_BANNED_DEVICE: 'Nghi vấn trùng thiết bị cấm',
   ADD_BANNED_ENTITY: 'Thêm danh sách đen',
   REMOVE_BANNED_ENTITY: 'Gỡ danh sách đen',
   MARK_PAID_OUT: 'Xác nhận giải ngân',
   MARK_REFUNDED: 'Xác nhận hoàn tiền',
   FORCE_REFUND_ORDER: 'Cưỡng chế hoàn tiền',
+  ADMIN_FORCE_REFUND: 'Cưỡng chế hoàn tiền',
   FORCE_COMPLETE_SHIPPED: 'Xác nhận giao >14 ngày',
+  ADMIN_FORCE_COMPLETE_SHIPPED: 'Xác nhận giao >14 ngày',
   RESOLVE_DISPUTE_RELEASE_TO_SELLER: 'Phân xử: giải ngân',
   RESOLVE_DISPUTE_REFUND_TO_BUYER: 'Phân xử: hoàn tiền',
   MANUAL_CONFIRM_PAYMENT: 'Duyệt thanh toán tay',
@@ -53,6 +57,7 @@ const ACTION_LABELS: Record<string, string> = {
   UPDATE_MEMBER_IDENTITY: 'Sửa định danh thành viên',
   SET_GLOBAL_FEE_RATE: 'Đổi phí sàn',
   SET_FEE_CAP: 'Đổi trần phí',
+  SET_FEE_CAP_VND: 'Đổi trần phí',
 };
 
 export default function AuditLogTab({

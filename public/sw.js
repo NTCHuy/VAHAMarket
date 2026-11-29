@@ -1,5 +1,20 @@
-const CACHE_NAME = 'vaha-market-shell-v212';
+const CACHE_NAME = 'vaha-market-shell-v213';
 const SHELL_ASSETS = ['/logo.png', '/favicon.svg', '/manifest.webmanifest', '/theme-init.js'];
+
+function sanitizeHref(raw) {
+  if (typeof raw !== 'string') return '/notifications';
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return '/notifications';
+  }
+  try {
+    const resolved = new URL(trimmed, self.location.origin);
+    if (resolved.origin !== self.location.origin) return '/notifications';
+    return resolved.pathname + resolved.search + resolved.hash;
+  } catch {
+    return '/notifications';
+  }
+}
 
 const OFFLINE_HTML = `<!doctype html>
 <html lang="vi">
@@ -99,7 +114,7 @@ self.addEventListener('push', (event) => {
         data = {
           title: typeof parsed.title === 'string' && parsed.title ? parsed.title : data.title,
           body: typeof parsed.body === 'string' ? parsed.body : data.body,
-          href: typeof parsed.href === 'string' && parsed.href.startsWith('/') ? parsed.href : data.href,
+          href: sanitizeHref(parsed.href),
           tag: typeof parsed.tag === 'string' && parsed.tag ? parsed.tag : data.tag,
         };
       }
@@ -141,7 +156,7 @@ self.addEventListener('notificationclick', (event) => {
     event.notification.data && typeof event.notification.data.href === 'string'
       ? event.notification.data.href
       : '/notifications';
-  const safeHref = rawHref.startsWith('/') && !rawHref.startsWith('//') ? rawHref : '/notifications';
+  const safeHref = sanitizeHref(rawHref);
   const targetUrl = new URL(safeHref, self.location.origin).toString();
 
   event.waitUntil(

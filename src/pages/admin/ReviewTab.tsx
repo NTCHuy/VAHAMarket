@@ -110,6 +110,7 @@ function ReviewCard({ listing, seller, contact, bank, onInspectMember, onDone }:
       await onDone();
     } catch (e) {
       setError(getErrorMessage(e));
+    } finally {
       setBusy(null);
     }
   };
@@ -130,6 +131,7 @@ function ReviewCard({ listing, seller, contact, bank, onInspectMember, onDone }:
       await onDone();
     } catch (e) {
       setError(getErrorMessage(e));
+    } finally {
       setBusy(null);
     }
   };

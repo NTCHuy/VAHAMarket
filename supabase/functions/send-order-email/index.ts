@@ -103,6 +103,13 @@ function toSafeHttpUrl(raw?: string): string | null {
   return null;
 }
 
+function maskBankAccount(raw?: string): string {
+  const s = (raw ?? '').trim();
+  if (!s) return '';
+  if (s.includes('*') || s.length <= 4) return s;
+  return `${'*'.repeat(s.length - 4)}${s.slice(-4)}`;
+}
+
 function formatVnd(value?: number): string {
   if (typeof value !== 'number' || !Number.isFinite(value)) return '—';
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND', maximumFractionDigits: 0 }).format(value);
@@ -351,7 +358,7 @@ function buildEmail(payload: EmailPayload): { subject: string; html: string; tex
     case 'ORDER_REFUND_COMPLETED': {
       const ctaLabel = 'Xem đơn hàng';
       const rawBank = payload.bankName?.trim() || 'Tài khoản đã lưu';
-      const rawAccNo = payload.accountNumber?.trim() || '';
+      const rawAccNo = maskBankAccount(payload.accountNumber);
       const rawAccName = payload.accountName?.trim() || '';
       const rawRef = payload.reference?.trim() || '';
       const refHtml = rawRef ? `<div style="margin-top:4px;"><strong>Mã giao dịch:</strong> ${escapeHtml(rawRef)}</div>` : '';
@@ -394,7 +401,7 @@ function buildEmail(payload: EmailPayload): { subject: string; html: string; tex
 
     case 'PAYOUT_DONE': {
       const rawBank = payload.bankName?.trim() || 'Tài khoản đã lưu';
-      const rawAccNo = payload.accountNumber?.trim() || '';
+      const rawAccNo = maskBankAccount(payload.accountNumber);
       const rawAccName = payload.accountName?.trim() || '';
       const rawRef = payload.reference?.trim() || '';
       const refHtml = rawRef ? `<div style="margin-top:4px;"><strong>Mã giao dịch:</strong> ${escapeHtml(rawRef)}</div>` : '';
@@ -518,17 +525,20 @@ Deno.serve(async (req) => {
 
   const { subject, html, text } = buildEmail(payload);
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true,
-      auth: {
-        user: GMAIL_USER,
-        pass: GMAIL_APP_PASSWORD,
-      },
-    });
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+    auth: {
+      user: GMAIL_USER,
+      pass: GMAIL_APP_PASSWORD,
+    },
+  });
 
+  try {
     const info = await transporter.sendMail({
       from: `VAHA Market <${GMAIL_USER}>`,
       replyTo: GMAIL_USER,
@@ -542,5 +552,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     console.error('[send-order-email] SMTP error:', err);
     return json({ success: false, message: 'SMTP send failed' }, 500);
+  } finally {
+    transporter.close();
   }
 });

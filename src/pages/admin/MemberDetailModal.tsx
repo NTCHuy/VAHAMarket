@@ -77,6 +77,7 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
 
   // Form thao tác nhanh
   const [actionMode, setActionMode] = useState<'warn' | 'ban' | 'edit_identity' | null>(null);
+  const [confirmUnban, setConfirmUnban] = useState(false);
   const [actionReason, setActionReason] = useState('');
   const [editFb, setEditFb] = useState('');
   const [editPhone, setEditPhone] = useState('');
@@ -106,6 +107,7 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
   useEffect(() => {
     setActiveTab('overview');
     setActionMode(null);
+    setConfirmUnban(false);
     setNotice(null);
     void load();
   }, [load]);
@@ -372,14 +374,38 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
                     </>
                   )}
                   {p.is_banned && (
-                    <button
-                      type="button"
-                      disabled={busyAction}
-                      onClick={() => void handleUnban()}
-                      className="btn-secondary px-3 py-1.5 text-xs text-emerald-700 dark:text-emerald-400"
-                    >
-                      <Unlock className="h-3.5 w-3.5" /> Gỡ khóa
-                    </button>
+                    confirmUnban ? (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={busyAction}
+                          onClick={() => setConfirmUnban(false)}
+                          className="btn-ghost px-2.5 py-1.5 text-xs"
+                        >
+                          Hủy
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyAction}
+                          onClick={() => {
+                            setConfirmUnban(false);
+                            void handleUnban();
+                          }}
+                          className="btn bg-emerald-600 px-3 py-1.5 text-xs text-white hover:bg-emerald-700"
+                        >
+                          <Unlock className="h-3.5 w-3.5" /> Xác nhận gỡ khóa
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busyAction}
+                        onClick={() => setConfirmUnban(true)}
+                        className="btn-secondary px-3 py-1.5 text-xs text-emerald-700 dark:text-emerald-400"
+                      >
+                        <Unlock className="h-3.5 w-3.5" /> Gỡ khóa
+                      </button>
+                    )
                   )}
                 </div>
               </div>

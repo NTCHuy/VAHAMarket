@@ -103,6 +103,8 @@ function ListingForm({ listingId }: { listingId?: string }) {
   imagesRef.current = images;
   const verificationRef = useRef<VerificationItem | null>(null);
   verificationRef.current = verification;
+  const verificationReqIdRef = useRef(0);
+  const saveLockRef = useRef(false);
 
   // Giải phóng object URL khi rời trang
   useEffect(
@@ -122,6 +124,7 @@ function ListingForm({ listingId }: { listingId?: string }) {
         const bankRes = await supabase
           .from('bank_accounts')
           .select('*')
+          .eq('user_id', user.id)
           .order('is_default', { ascending: false })
           .order('created_at', { ascending: true });
         if (bankRes.error) throw bankRes.error;
@@ -266,21 +269,29 @@ function ListingForm({ listingId }: { listingId?: string }) {
       setVerificationNotice(invalid);
       return;
     }
+    const reqId = ++verificationReqIdRef.current;
     setVerificationNotice(null);
     if (verificationRef.current?.isObjectUrl) URL.revokeObjectURL(verificationRef.current.preview);
     setVerification({ url: null, preview: URL.createObjectURL(file), progress: 0, state: 'uploading', isObjectUrl: true });
     try {
       const r = await uploadImage(file, {
         folder: 'verification',
-        onProgress: (p) => setVerification((v) => (v ? { ...v, progress: p } : v)),
+        onProgress: (p) => {
+          if (verificationReqIdRef.current === reqId) {
+            setVerification((v) => (v ? { ...v, progress: p } : v));
+          }
+        },
       });
+      if (verificationReqIdRef.current !== reqId) return;
       setVerification((v) => (v ? { ...v, url: r.url, state: 'done', progress: 100 } : v));
     } catch (err) {
+      if (verificationReqIdRef.current !== reqId) return;
       setVerification((v) => (v ? { ...v, state: 'error', error: getErrorMessage(err) } : v));
     }
   };
 
   const removeVerification = () => {
+    verificationReqIdRef.current += 1;
     if (verificationRef.current?.isObjectUrl) URL.revokeObjectURL(verificationRef.current.preview);
     setVerification(null);
   };
@@ -330,10 +341,12 @@ function ListingForm({ listingId }: { listingId?: string }) {
   const publishStatus: ListingStatus = canAutoApprove ? 'active' : 'pending_review';
 
   const save = async (targetStatus: ListingStatus, mode: 'publish' | 'draft' | 'save') => {
+    if (saveLockRef.current) return;
     setSubmitted(true);
     setSaveError(null);
     if (Object.keys(errors).length > 0 || !condition) return;
 
+    saveLockRef.current = true;
     setSaving(mode);
     try {
       const payload = {
@@ -360,6 +373,7 @@ function ListingForm({ listingId }: { listingId?: string }) {
     } catch (e) {
       setSaveError(getErrorMessage(e));
     } finally {
+      saveLockRef.current = false;
       setSaving(null);
     }
   };
@@ -633,9 +647,16 @@ function ListingForm({ listingId }: { listingId?: string }) {
           <Alert kind="info">Tin này đang có giá ưu đãi do Admin đặt. Nếu bạn đổi giá bán, giá ưu đãi (gạch ngang) sẽ tự động được gỡ.</Alert>
         )}
 
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-200">
-          <strong>Miễn phí 0%:</strong> Người bán nhận đủ 100% giá bán, người mua trả đúng giá niêm yết.
-        </div>
+        {(!fees || fees.platformFee === 0) ? (
+          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900 dark:border-emerald-800/70 dark:bg-emerald-950/40 dark:text-emerald-200">
+            <strong>Miễn phí 0%:</strong> Người bán nhận đủ 100% giá bán, người mua trả đúng giá niêm yết.
+          </div>
+        ) : (
+          <div className="rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 dark:border-blue-800/70 dark:bg-blue-950/40 dark:text-blue-200">
+            <strong>Phí trung gian hiện hành {(fees.feeRateBp / 100).toFixed(fees.feeRateBp % 100 === 0 ? 0 : 2)}%:</strong>{' '}
+            {fees.isFeeCapped ? `Đã áp trần tối đa ${formatVND(fees.feeCapVnd)}.` : 'Tính theo cấu hình sàn hiện tại.'}
+          </div>
+        )}
 
         <dl className="divide-y divide-neutral-100 rounded-lg border border-neutral-200 bg-neutral-50 text-sm tabular-nums dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-800/60">
           <div className="flex justify-between px-4 py-2.5">
@@ -643,16 +664,18 @@ function ListingForm({ listingId }: { listingId?: string }) {
             <dd className="font-medium text-neutral-900 dark:text-neutral-100">{fees ? formatVND(fees.listPrice) : '—'}</dd>
           </div>
           <div className="flex justify-between gap-2 px-4 py-2.5">
-            <dt className="text-neutral-600 dark:text-neutral-400">Phí trung gian</dt>
-            <dd className="font-medium text-emerald-700 dark:text-emerald-400">Miễn phí (0₫)</dd>
+            <dt className="text-neutral-600 dark:text-neutral-400">Phí trung gian bạn chịu</dt>
+            <dd className={`font-medium ${!fees || fees.sellerFee === 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-neutral-900 dark:text-neutral-100'}`}>
+              {!fees || fees.sellerFee === 0 ? 'Miễn phí (0₫)' : formatVND(fees.sellerFee)}
+            </dd>
           </div>
           <div className="flex justify-between px-4 py-3">
             <dt className="font-medium text-neutral-900 dark:text-neutral-100">Bạn thực nhận</dt>
-            <dd className="text-base font-semibold text-brand-800 dark:text-brand-300">{fees ? formatVND(fees.listPrice) : '—'}</dd>
+            <dd className="text-base font-semibold text-brand-800 dark:text-brand-300">{fees ? formatVND(fees.sellerReceives) : '—'}</dd>
           </div>
         </dl>
         <p className="text-xs text-neutral-500 dark:text-neutral-400">
-          Người mua chuyển tiền vào tài khoản trung gian. Sau khi họ xác nhận nhận hàng, sàn chuyển đủ 100% giá bán cho bạn.
+          Người mua chuyển tiền vào tài khoản trung gian. Sau khi họ xác nhận nhận hàng, sàn chuyển số tiền thực nhận cho bạn.
         </p>
       </section>
 

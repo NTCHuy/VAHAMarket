@@ -17,7 +17,10 @@ export function hasVapidPublicKey(): boolean {
 
 export function isIosDevice(): boolean {
   if (typeof navigator === 'undefined') return false;
-  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+  return (
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  );
 }
 
 export function isStandalonePwa(): boolean {
@@ -125,7 +128,8 @@ export async function unsubscribeDevicePush(): Promise<void> {
   try {
     const sub = await getCurrentPushSubscription();
     if (!sub) return;
-    await supabase.rpc('delete_push_subscription', { p_endpoint: sub.endpoint });
+    const { error } = await supabase.rpc('delete_push_subscription', { p_endpoint: sub.endpoint });
+    if (error) throw error;
     await sub.unsubscribe();
   } catch {
     // Bỏ qua nếu trình duyệt hoặc DB đã xóa trước đó

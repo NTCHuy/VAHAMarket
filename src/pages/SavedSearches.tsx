@@ -139,7 +139,7 @@ export default function SavedSearches() {
         </Link>
       </div>
 
-      <form onSubmit={(e) => void handleCreate(e)} className="card space-y-3 p-4">
+      <form onSubmit={(e) => void handleCreate(e)} noValidate className="card space-y-3 p-4">
         <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
           Thêm từ khóa mới
         </p>
@@ -203,7 +203,7 @@ export default function SavedSearches() {
               type="number"
               min={10000}
               max={1000000000}
-              step={50000}
+              step={1}
               value={maxPriceText}
               onChange={(e) => setMaxPriceText(e.target.value)}
               placeholder="Ví dụ: 5000000"

@@ -66,6 +66,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [visitorId, setVisitorId] = useState<string | null>(null);
   const [deviceBan, setDeviceBan] = useState<DeviceBanState>({ deviceBanned: false, reason: null });
+  const [accountBanOverride, setAccountBanOverride] = useState<{
+    isBanned: boolean;
+    banReason: string | null;
+    bannedAt: string | null;
+    warningCount: number;
+  } | null>(null);
 
   // 0) Lấy Device Fingerprint và kiểm tra danh sách đen ngay cả khi chưa đăng nhập
   useEffect(() => {
@@ -110,6 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // 2) Tải profile / contact / quyền admin mỗi khi đổi người dùng.
   const userId = user?.id ?? null;
   useEffect(() => {
+    setAccountBanOverride(null);
     if (!userId) {
       setData({ profile: null, contact: null, isAdmin: false });
       setError(null);
@@ -148,6 +155,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!active || rpcErr || !res || typeof res !== 'object') return;
         const r = res as { is_banned?: boolean; ban_reason?: string | null; banned_at?: string | null; warning_count?: number; auto_banned?: boolean };
         if (r.is_banned) {
+          setAccountBanOverride({
+            isBanned: true,
+            banReason: r.ban_reason ?? null,
+            bannedAt: r.banned_at ?? null,
+            warningCount: typeof r.warning_count === 'number' ? r.warning_count : 0,
+          });
           setData((prev) =>
             prev.profile
               ? {
@@ -189,11 +202,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await doSignOut();
   }, []);
 
-  const isBanned = !data.isAdmin && Boolean(data.profile?.is_banned);
+  const isBanned = !data.isAdmin && (Boolean(data.profile?.is_banned) || Boolean(accountBanOverride?.isBanned));
   const deviceBanned = !data.isAdmin && deviceBan.deviceBanned;
-  const banReason = isBanned ? (data.profile?.ban_reason ?? deviceBan.reason) : deviceBan.reason;
-  const bannedAt = data.profile?.banned_at ?? null;
-  const warningCount = data.profile?.warning_count ?? 0;
+  const banReason = isBanned
+    ? (data.profile?.ban_reason ?? accountBanOverride?.banReason ?? deviceBan.reason)
+    : deviceBan.reason;
+  const bannedAt = data.profile?.banned_at ?? accountBanOverride?.bannedAt ?? null;
+  const warningCount = Math.max(data.profile?.warning_count ?? 0, accountBanOverride?.warningCount ?? 0);
 
   const value = useMemo<AuthContextValue>(
     () => ({
@@ -216,6 +231,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [
       user,
       data,
+      accountBanOverride,
       isBanned,
       deviceBanned,
       banReason,

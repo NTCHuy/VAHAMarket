@@ -54,15 +54,18 @@ export default async function handler(req: Request): Promise<Response> {
   let description =
     'Sàn trung gian đồ âm thanh 0% phí của Hội người Việt nghiện tai nghe. Thanh toán VietQR tự động.';
   let image = FALLBACK_IMAGE;
+  let matched = false;
 
   if (validId && supabaseUrl && supabaseKey) {
     try {
       const apiUrl = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/listings?id=eq.${encodeURIComponent(id)}&status=eq.active&select=title,price,province,images&limit=1`;
+      const headers: Record<string, string> = { apikey: supabaseKey };
+      if (supabaseKey.split('.').length === 3) {
+        headers.Authorization = `Bearer ${supabaseKey}`;
+      }
       const res = await fetch(apiUrl, {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
-        },
+        headers,
+        signal: AbortSignal.timeout(4000),
       });
       if (res.ok) {
         const rows = (await res.json()) as Array<{
@@ -73,6 +76,7 @@ export default async function handler(req: Request): Promise<Response> {
         }>;
         const item = rows[0];
         if (item?.title) {
+          matched = true;
           const priceStr = typeof item.price === 'number' && Number.isFinite(item.price) ? formatVnd(item.price) : '';
           title = priceStr ? `${item.title} — ${priceStr} | VAHA Market` : `${item.title} | VAHA Market`;
           description = `${priceStr ? `Giá ${priceStr} · ` : ''}${item.province ? `${item.province} · ` : ''}Trung gian 0% phí tại VAHA Market.`;
@@ -112,11 +116,14 @@ export default async function handler(req: Request): Promise<Response> {
   </body>
 </html>`;
 
+  const cacheControl =
+    !validId || matched ? 'public, s-maxage=300, stale-while-revalidate=600' : 'no-store';
+
   return new Response(html, {
     status: 200,
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+      'Cache-Control': cacheControl,
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

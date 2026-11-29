@@ -104,6 +104,17 @@ export default function Home() {
   const [maxText, setMaxText] = useState(max);
   const [showMoreFilters, setShowMoreFilters] = useState(false);
 
+  // Đồng bộ lại ô nhập liệu khi URL thay đổi từ bên ngoài (Back/Forward, bấm logo, link từ Săn kèo)
+  useEffect(() => {
+    setSearchText(q);
+  }, [q]);
+  useEffect(() => {
+    setMinText(min);
+  }, [min]);
+  useEffect(() => {
+    setMaxText(max);
+  }, [max]);
+
   const setParam = useCallback(
     (key: string, value: string) => {
       setParams(
@@ -163,9 +174,9 @@ export default function Home() {
       if (minVal !== null) query = query.gte('price', minVal);
       if (maxVal !== null) query = query.lte('price', maxVal);
 
-      if (sort === 'price_asc') query = query.order('price', { ascending: true });
-      else if (sort === 'price_desc') query = query.order('price', { ascending: false });
-      else query = query.order('bumped_at', { ascending: false });
+      if (sort === 'price_asc') query = query.order('price', { ascending: true }).order('id', { ascending: false });
+      else if (sort === 'price_desc') query = query.order('price', { ascending: false }).order('id', { ascending: false });
+      else query = query.order('bumped_at', { ascending: false }).order('id', { ascending: false });
 
       return query.range(offset, offset + PAGE_SIZE - 1);
     },

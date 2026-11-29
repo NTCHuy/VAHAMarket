@@ -87,10 +87,15 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const dedupeRef = useRef<Map<string, number>>(new Map());
-
   const browserEnabled = browserSupported && permission === 'granted' && prefEnabled;
+  const browserEnabledRef = useRef(browserEnabled);
+  browserEnabledRef.current = browserEnabled;
+  const pushSubscribedRef = useRef(pushSubscribed);
+  pushSubscribedRef.current = pushSubscribed;
+  const dbNotificationsRef = useRef<UserNotification[]>(dbNotifications);
+  dbNotificationsRef.current = dbNotifications;
 
-  // Đồng bộ trạng thái Web Push của thiết bị khi đăng nhập
+  // Đồng bộ trạng thái Web Push của thiết bị khi đăng nhập (và dọn subscription cũ nếu user đã tắt)
   useEffect(() => {
     if (!userId) {
       setPushSubscribed(false);
@@ -103,13 +108,20 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       });
     } else if (pushSupported) {
       getCurrentPushSubscription().then((sub) => {
-        if (alive) setPushSubscribed(Boolean(sub && browserEnabled));
+        if (!alive) return;
+        if (sub && !prefEnabled) {
+          void unsubscribeDevicePush().finally(() => {
+            if (alive) setPushSubscribed(false);
+          });
+        } else {
+          setPushSubscribed(Boolean(sub && browserEnabled));
+        }
       });
     }
     return () => {
       alive = false;
     };
-  }, [userId, browserEnabled, pushSupported, pushConfigured]);
+  }, [userId, browserEnabled, prefEnabled, pushSupported, pushConfigured]);
 
   const dismissToast = useCallback((id: string) => {
     const t = timersRef.current.get(id);
@@ -123,6 +135,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const pushToast = useCallback(
     (toast: Omit<AppToast, 'id'>, browserTag?: string) => {
       const now = Date.now();
+      if (dedupeRef.current.size > 100) {
+        dedupeRef.current.forEach((ts, key) => {
+          if (now - ts > 60_000) dedupeRef.current.delete(key);
+        });
+      }
       if (browserTag) {
         const last = dedupeRef.current.get(browserTag);
         if (last && now - last < 4000) return;
@@ -138,7 +155,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       }, TOAST_DURATION_MS);
       timersRef.current.set(id, timer);
 
-      if (browserEnabled && !pushSubscribed) {
+      if (browserEnabledRef.current && !pushSubscribedRef.current) {
         try {
           const n = new Notification(toast.title, {
             body: toast.body,
@@ -156,7 +173,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [browserEnabled, pushSubscribed, navigate],
+    [navigate],
   );
 
   const requestBrowserPermission = useCallback(async (): Promise<BrowserPermission> => {
@@ -231,6 +248,8 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       setPushBusy(true);
       try {
         await unsubscribeDevicePush();
+        browserEnabledRef.current = false;
+        pushSubscribedRef.current = false;
         setPushSubscribed(false);
         setPrefEnabled(false);
         try {
@@ -285,10 +304,14 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         setDbNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
         setDbUnreadCount(0);
       } else {
+        const target = dbNotificationsRef.current.find((n) => n.id === notificationId);
+        const shouldDecrement = target ? !target.is_read : true;
         setDbNotifications((prev) =>
           prev.map((n) => (n.id === notificationId ? { ...n, is_read: true } : n)),
         );
-        setDbUnreadCount((c) => Math.max(0, c - 1));
+        if (shouldDecrement) {
+          setDbUnreadCount((c) => Math.max(0, c - 1));
+        }
       }
       try {
         const remaining = await markNotificationsRead(notificationId);

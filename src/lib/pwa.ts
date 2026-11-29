@@ -30,11 +30,17 @@ export function registerServiceWorker(): void {
     return;
   }
 
-  window.addEventListener('load', () => {
+  const doRegister = () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Bỏ qua nếu trình duyệt không hỗ trợ hoặc đang chặn Service Worker
     });
-  });
+  };
+
+  if (document.readyState === 'complete') {
+    doRegister();
+  } else {
+    window.addEventListener('load', doRegister, { once: true });
+  }
 }
 
 export function usePwaInstall() {

@@ -434,6 +434,7 @@ function FlaggedUserCard({
   onError: (msg: string) => void;
 }) {
   const [actionMode, setActionMode] = useState<'warn' | 'ban' | null>(null);
+  const [confirmUnban, setConfirmUnban] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -546,14 +547,35 @@ function FlaggedUserCard({
             </>
           )}
           {profile.is_banned && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void runUnban()}
-              className="btn-secondary px-3 py-1.5 text-xs text-emerald-700 dark:text-emerald-400"
-            >
-              {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Unlock className="h-3.5 w-3.5" />} Gỡ khóa
-            </button>
+            confirmUnban ? (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setConfirmUnban(false)}
+                  className="btn-ghost px-2.5 py-1.5 text-xs"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void runUnban()}
+                  className="btn bg-emerald-600 px-3 py-1.5 text-xs text-white hover:bg-emerald-700"
+                >
+                  {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Unlock className="h-3.5 w-3.5" />} Xác nhận gỡ khóa
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => setConfirmUnban(true)}
+                className="btn-secondary px-3 py-1.5 text-xs text-emerald-700 dark:text-emerald-400"
+              >
+                <Unlock className="h-3.5 w-3.5" /> Gỡ khóa
+              </button>
+            )
           )}
         </div>
       </div>

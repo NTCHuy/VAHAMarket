@@ -1,5 +1,3 @@
-import FingerprintJS from '@fingerprintjs/fingerprintjs';
-
 const STORAGE_KEY = 'vaha-visitor-id';
 const VALID_VID_RE = /^[A-Za-z0-9_-]{16,128}$/;
 let pendingPromise: Promise<string | null> | null = null;
@@ -43,17 +41,15 @@ function saveCachedId(id: string): void {
 
 /**
  * Lấy mã định danh thiết bị ổn định (`visitorId`):
- * 1. Ưu tiên cache trong `localStorage` (bỏ qua mã `fb_*` cũ).
- * 2. Gọi `@fingerprintjs/fingerprintjs`.
- * 3. Nếu bị chặn, tạo mã ngẫu nhiên lưu riêng trên trình duyệt đó (tránh trùng lặp giữa người dùng).
+ * 1. Luôn tính từ `@fingerprintjs/fingerprintjs` (nạp động) để không bị qua mặt bằng chỉnh `localStorage`.
+ * 2. Chỉ dùng cache hoặc tạo mã ngẫu nhiên riêng khi thư viện bị chặn hoặc lỗi.
  */
 export function getVisitorId(): Promise<string | null> {
-  const cached = readCachedId();
-  if (cached) return Promise.resolve(cached);
-
   if (!pendingPromise) {
     pendingPromise = (async () => {
       try {
+        const mod = await import('@fingerprintjs/fingerprintjs');
+        const FingerprintJS = mod.default ?? mod;
         const fp = await FingerprintJS.load();
         const result = await fp.get();
         const id = result.visitorId?.trim() ?? '';
@@ -64,6 +60,8 @@ export function getVisitorId(): Promise<string | null> {
       } catch {
         // Trình duyệt chặn FingerprintJS
       }
+      const cached = readCachedId();
+      if (cached) return cached;
       const randomId = generateRandomBrowserId();
       if (randomId) saveCachedId(randomId);
       return randomId;

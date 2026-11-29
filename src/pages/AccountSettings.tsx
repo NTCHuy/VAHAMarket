@@ -343,9 +343,11 @@ function BankAccountsSection({
   const [adding, setAdding] = useState(false);
 
   const load = async () => {
+    if (!user) return;
     const { data, error } = await supabase
       .from('bank_accounts')
       .select('*')
+      .eq('user_id', user.id)
       .order('is_default', { ascending: false })
       .order('created_at', { ascending: true });
     if (error) throw error;
@@ -355,6 +357,10 @@ function BankAccountsSection({
   };
 
   useEffect(() => {
+    if (!user?.id) {
+      setLoading(false);
+      return;
+    }
     let active = true;
     load()
       .catch((e) => {
@@ -367,7 +373,7 @@ function BankAccountsSection({
     return () => {
       active = false;
     };
-  }, []);
+  }, [user?.id]);
 
   const resetForm = () => {
     setBankBin('');

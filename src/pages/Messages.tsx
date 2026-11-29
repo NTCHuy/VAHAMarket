@@ -109,6 +109,7 @@ export default function Messages() {
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const shouldScrollBottomRef = useRef(true);
+  const detailRequestIdRef = useRef(0);
 
   useEffect(() => {
     setActiveConversationId(activeId);
@@ -116,20 +117,39 @@ export default function Messages() {
   }, [activeId, setActiveConversationId]);
 
   const loadDetail = useCallback(async (id: string, silent = false) => {
+    const reqId = ++detailRequestIdRef.current;
     if (!silent) {
       setDetailLoading(true);
       setDetailError(null);
     }
     try {
       const res = await getConversationDetail(id, { limit: 60 });
-      shouldScrollBottomRef.current = true;
-      setDetail(res);
+      if (detailRequestIdRef.current !== reqId) return;
+      if (silent) {
+        setDetail((prev) => {
+          if (!prev || prev.conversation.id !== id) return res;
+          const byId = new Map(prev.messages.map((m) => [m.id, m]));
+          for (const m of res.messages) byId.set(m.id, m);
+          const mergedMessages = Array.from(byId.values()).sort(
+            (a, b) => Date.parse(a.created_at) - Date.parse(b.created_at),
+          );
+          return {
+            ...res,
+            messages: mergedMessages,
+            has_more: prev.messages.length > res.messages.length ? prev.has_more : res.has_more,
+          };
+        });
+      } else {
+        shouldScrollBottomRef.current = true;
+        setDetail(res);
+      }
       await markConversationRead(id);
       void refreshInbox();
     } catch (err) {
+      if (detailRequestIdRef.current !== reqId) return;
       if (!silent) setDetailError(getErrorMessage(err));
     } finally {
-      if (!silent) setDetailLoading(false);
+      if (!silent && detailRequestIdRef.current === reqId) setDetailLoading(false);
     }
   }, [refreshInbox]);
 
@@ -138,9 +158,10 @@ export default function Messages() {
     setActionNotice(null);
     setReportOpen(false);
     setOfferOpen(false);
+    setDetail(null);
+    setDetailError(null);
     if (!activeId) {
-      setDetail(null);
-      setDetailError(null);
+      detailRequestIdRef.current += 1;
       return;
     }
     void loadDetail(activeId);
@@ -148,13 +169,14 @@ export default function Messages() {
 
   // Mở sẵn form trả giá nếu điều hướng từ nút "Trả giá" (?offer=1)
   useEffect(() => {
-    if (!detail || searchParams.get('offer') !== '1') return;
-    if (detail.listing.status === 'active' && detail.listing.ship_cod && !detail.conversation.is_blocked) {
+    if (!detail || detail.conversation.id !== activeId || searchParams.get('offer') !== '1') return;
+    const minPrice = calcMinOfferPrice(detail.listing.price);
+    if (detail.listing.status === 'active' && detail.listing.ship_cod && !detail.conversation.is_blocked && detail.listing.price > minPrice) {
       const suggested = Math.max(
-        calcMinOfferPrice(detail.listing.price),
+        minPrice,
         Math.round((detail.listing.price * 0.9) / 10_000) * 10_000,
       );
-      setOfferPriceText(String(Math.min(suggested, detail.listing.price - 10_000)));
+      setOfferPriceText(String(Math.max(minPrice, Math.min(suggested, detail.listing.price - 1))));
       setOfferOpen(true);
     }
     setSearchParams(
@@ -165,7 +187,7 @@ export default function Messages() {
       },
       { replace: true },
     );
-  }, [detail, searchParams, setSearchParams]);
+  }, [detail, activeId, searchParams, setSearchParams]);
 
   // Realtime tin nhắn trong phòng đang mở
   useEffect(() => {
@@ -688,9 +710,11 @@ export default function Messages() {
                         <span className="tabular-nums text-neutral-500 line-through dark:text-neutral-400">
                           {formatVND(detail.listing.price)}
                         </span>
-                        <span className="rounded bg-neutral-900/10 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-800 dark:bg-white/10 dark:text-neutral-200">
-                          -{Math.max(1, Math.round(((detail.listing.price - activeOffer.offered_price) / detail.listing.price) * 100))}%
-                        </span>
+                        {activeOffer.offered_price < detail.listing.price && (
+                          <span className="rounded bg-neutral-900/10 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-800 dark:bg-white/10 dark:text-neutral-200">
+                            -{Math.max(1, Math.round(((detail.listing.price - activeOffer.offered_price) / detail.listing.price) * 100))}%
+                          </span>
+                        )}
                       </div>
                       <span className="text-[11px] font-medium text-neutral-600 dark:text-neutral-300">
                         {formatTimeRemaining(activeOffer.expires_at)}
@@ -968,6 +992,7 @@ export default function Messages() {
                     {offerOpen && canNegotiate && (
                       <form
                         onSubmit={(e) => void handleCreateOffer(e)}
+                        noValidate
                         className="space-y-2.5 rounded-md border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950"
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -1011,8 +1036,8 @@ export default function Messages() {
                             <input
                               type="number"
                               min={minOfferPrice}
-                              max={detail.listing.price - 1}
-                              step={10000}
+                              max={Math.max(minOfferPrice, detail.listing.price - 1)}
+                              step={1}
                               value={offerPriceText}
                               onChange={(e) => setOfferPriceText(e.target.value)}
                               placeholder="Ví dụ: 2500000"
@@ -1073,7 +1098,7 @@ export default function Messages() {
                                 Math.round((detail.listing.price * 0.9) / 10_000) * 10_000,
                               );
                               setOfferPriceText(
-                                String(Math.min(suggested, detail.listing.price - 10_000)),
+                                String(Math.max(minOfferPrice, Math.min(suggested, detail.listing.price - 1))),
                               );
                             }
                             setOfferOpen((v) => !v);

@@ -22,7 +22,8 @@ const VAPID_SUBJECT = (Deno.env.get('VAPID_SUBJECT') ?? 'mailto:vahamarket.vn@gm
 const SITE_URL = (Deno.env.get('SITE_URL') ?? 'https://vahamarket.vercel.app').replace(/\/+$/, '');
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PRIVATE_HOST_RE = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.0\.0\.0|\[::1\]|172\.(1[6-9]|2\d|3[0-1])\.)/i;
+const PRIVATE_HOST_RE = /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.0\.0\.0|172\.(1[6-9]|2\d|3[0-1])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.|\[?::1\]?|\[?fd|\[?fe80:|\[?::ffff:)/i;
+const ALLOWED_PUSH_HOST_RE = /^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|push\.services\.mozilla\.com|[a-z0-9-]+\.push\.services\.mozilla\.com|[a-z0-9-]+\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)$/i;
 const TEXT_ENCODER = new TextEncoder();
 
 const admin = createClient(SUPABASE_URL, SECRET_KEY, {
@@ -100,7 +101,10 @@ function isSafeEndpoint(raw: string): boolean {
   try {
     const u = new URL(raw);
     if (u.protocol !== 'https:') return false;
-    if (PRIVATE_HOST_RE.test(u.hostname)) return false;
+    if (u.username || u.password) return false;
+    const host = u.hostname.toLowerCase();
+    if (PRIVATE_HOST_RE.test(host)) return false;
+    if (!ALLOWED_PUSH_HOST_RE.test(host)) return false;
     return true;
   } catch {
     return false;
@@ -110,7 +114,13 @@ function isSafeEndpoint(raw: string): boolean {
 function toSafeRelativePath(raw?: string): string {
   if (!raw || typeof raw !== 'string') return '/notifications';
   const trimmed = raw.trim();
-  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return '/notifications';
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) return '/notifications';
+  try {
+    const u = new URL(trimmed, 'https://vaha.local');
+    if (u.origin !== 'https://vaha.local') return '/notifications';
+  } catch {
+    return '/notifications';
+  }
   return trimmed.slice(0, 240);
 }
 
@@ -155,7 +165,10 @@ function getVapidSigningKey(): Promise<CryptoKey> {
         false,
         ['sign'],
       );
-    })();
+    })().catch((err) => {
+      cachedVapidSigningKey = null;
+      throw err;
+    });
   }
   return cachedVapidSigningKey;
 }
@@ -260,6 +273,8 @@ async function sendWebPushMessage(sub: SubscriptionRow, payloadJson: string): Pr
 
   const res = await fetch(sub.endpoint, {
     method: 'POST',
+    redirect: 'error',
+    signal: AbortSignal.timeout(8000),
     headers: {
       Authorization: authorization,
       'Content-Encoding': 'aes128gcm',
@@ -270,8 +285,8 @@ async function sendWebPushMessage(sub: SubscriptionRow, payloadJson: string): Pr
     body: encryptedBody,
   });
 
-  // Đọc hết body để giải phóng kết nối sạch trong Deno
-  await res.arrayBuffer().catch(() => undefined);
+  // Hủy luồng body để giải phóng kết nối sạch mà không đọc tràn bộ nhớ
+  await res.body?.cancel().catch(() => undefined);
   return { status: res.status };
 }
 

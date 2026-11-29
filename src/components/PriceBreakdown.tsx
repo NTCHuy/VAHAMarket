@@ -13,7 +13,25 @@ interface Props {
   feeSavedAmount?: number;
 }
 
-export default function PriceBreakdown({ listPrice, total }: Props) {
+export default function PriceBreakdown({
+  listPrice,
+  buyerFee,
+  total,
+  feePayer,
+  feeRateBp,
+  waivedReason,
+  isFeeCapped,
+  feeCapVnd,
+  feeSavedAmount,
+}: Props) {
+  const ratePct = (feeRateBp / 100).toFixed(feeRateBp % 100 === 0 ? 0 : 2);
+  const feeLabel =
+    feeRateBp <= 0
+      ? `Miễn phí (0%)${waivedReason ? ` · ${waivedReason}` : ''}`
+      : feePayer === 'SELLER' || buyerFee <= 0
+        ? 'Miễn phí (Người bán chịu)'
+        : `${formatVND(buyerFee)} (${ratePct}%${feePayer === 'SPLIT' ? ' chia đôi' : ''})`;
+
   return (
     <dl className="divide-y divide-neutral-200 rounded-md border border-neutral-200 bg-neutral-50 text-sm tabular-nums dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
       <div className="flex justify-between gap-3 px-3 py-2">
@@ -22,7 +40,19 @@ export default function PriceBreakdown({ listPrice, total }: Props) {
       </div>
       <div className="flex justify-between gap-3 px-3 py-2">
         <dt className="text-neutral-600 dark:text-neutral-400">Phí trung gian</dt>
-        <dd className="text-right font-medium text-emerald-700 dark:text-emerald-400">Miễn phí (0%)</dd>
+        <dd
+          className={`text-right font-medium ${
+            buyerFee <= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-neutral-900 dark:text-neutral-100'
+          }`}
+        >
+          <div>{feeLabel}</div>
+          {isFeeCapped && feeCapVnd && feeCapVnd > 0 && (
+            <div className="text-[11px] font-normal text-emerald-700 dark:text-emerald-400">
+              Áp trần phí tối đa {formatVND(feeCapVnd)}
+              {feeSavedAmount && feeSavedAmount > 0 ? ` (tiết kiệm ${formatVND(feeSavedAmount)})` : ''}
+            </div>
+          )}
+        </dd>
       </div>
       <div className="flex justify-between gap-3 px-3 py-2.5">
         <dt className="font-semibold text-neutral-950 dark:text-neutral-50">Tổng thanh toán</dt>

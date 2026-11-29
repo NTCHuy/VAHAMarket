@@ -3,8 +3,8 @@
 // (SePay không gửi JWT của Supabase nên phải tắt verify_jwt; xác thực bằng API Key riêng bên dưới.)
 //
 // Secrets cần đặt (KHÔNG commit):
-//   supabase secrets set SB_SECRET_KEY=sb_secret_xxx SEPAY_WEBHOOK_KEY=chuoi_bi_mat_ngau_nhien
-//   (Khuyến nghị) supabase secrets set SEPAY_ALLOWED_ACCOUNTS="96247VAHA"
+//   supabase secrets set SB_SECRET_KEY=sb_secret_xxx SEPAY_WEBHOOK_KEY=chuoi_bi_mat_ngau_nhien SEPAY_ALLOWED_ACCOUNTS="96247VAHA"
+//   (Bắt buộc đặt SEPAY_ALLOWED_ACCOUNTS để tránh nhận nhầm giao dịch từ tài khoản không thuộc Escrow.)
 // SePay → Cấu hình WebHooks → Kiểu chứng thực: API Key → nhập đúng SEPAY_WEBHOOK_KEY.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
@@ -99,6 +99,12 @@ Deno.serve(async (req) => {
     return json({ success: false, message: 'Invalid JSON' }, 400);
   }
 
+  // Fail-closed: bắt buộc cấu hình SEPAY_ALLOWED_ACCOUNTS để không nhận giao dịch từ tài khoản cá nhân/ngoài Escrow
+  if (ALLOWED_ACCOUNTS.length === 0) {
+    console.error('[sepay-webhook] SEPAY_ALLOWED_ACCOUNTS is not configured');
+    return json({ success: false, message: 'Server misconfigured: SEPAY_ALLOWED_ACCOUNTS required' }, 500);
+  }
+
   const txId = body.id !== undefined && body.id !== null ? String(body.id).trim() : '';
   const amount = Math.round(Number(body.transferAmount));
   if (
@@ -106,20 +112,17 @@ Deno.serve(async (req) => {
     txId.length > 100 ||
     (body.transferType !== 'in' && body.transferType !== 'out') ||
     !Number.isFinite(amount) ||
-    amount < 0 ||
+    amount <= 0 ||
     amount > MAX_AMOUNT_VND
   ) {
     return json({ success: false, message: 'Invalid or missing fields' }, 400);
   }
 
-  // Nếu đã cấu hình danh sách số tài khoản Escrow hợp lệ → bỏ qua giao dịch từ tài khoản khác (vd tài khoản ủng hộ)
-  if (ALLOWED_ACCOUNTS.length > 0) {
-    const candidates = [body.accountNumber, body.subAccount]
-      .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
-      .map((v) => v.trim().toUpperCase());
-    if (candidates.length === 0 || !candidates.some((acc) => ALLOWED_ACCOUNTS.includes(acc))) {
-      return json({ success: true, result: { result: 'IGNORED_ACCOUNT' } });
-    }
+  const candidates = [body.accountNumber, body.subAccount]
+    .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+    .map((v) => v.trim().toUpperCase());
+  if (candidates.length === 0 || !candidates.some((acc) => ALLOWED_ACCOUNTS.includes(acc))) {
+    return json({ success: true, result: { result: 'IGNORED_ACCOUNT' } });
   }
 
   const txDate = parseTransactionDate(body.transactionDate);

@@ -187,11 +187,26 @@ export default function Notifications() {
       {loading ? (
         <PageLoader />
       ) : visibleItems.length === 0 ? (
-        <div className="card flex flex-col items-center px-4 py-12 text-center">
-          <Bell className="h-8 w-8 text-neutral-300 dark:text-neutral-600" />
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
-            {onlyUnread ? 'Bạn đã đọc hết toàn bộ thông báo.' : 'Chưa có thông báo nào phù hợp.'}
-          </p>
+        <div className="space-y-3">
+          <div className="card flex flex-col items-center px-4 py-12 text-center">
+            <Bell className="h-8 w-8 text-neutral-300 dark:text-neutral-600" />
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {onlyUnread ? 'Bạn đã đọc hết toàn bộ thông báo trong trang đã tải.' : 'Chưa có thông báo nào phù hợp trong trang đã tải.'}
+            </p>
+          </div>
+          {items.length < total && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                disabled={loadingMore}
+                onClick={() => void loadMore()}
+                className="btn-secondary h-9 px-4 text-xs"
+              >
+                {loadingMore && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                Xem thêm ({items.length}/{total})
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="space-y-3">

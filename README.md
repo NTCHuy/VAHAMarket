@@ -78,7 +78,7 @@ vaha-market/
 
 - **Row Level Security (RLS) mặc định đóng**: Mọi chuyển đổi trạng thái đơn hàng và kiểm tra quyền hạn đều đi qua các hàm RPC `SECURITY DEFINER` (có `set search_path = ''`) hoặc `service_role`.
 - **Tách dữ liệu nhạy cảm**: Thông tin tài khoản ngân hàng giải ngân (`order_payouts`) và hoàn tiền (`order_refund_accounts`) được tách khỏi bảng `orders`, chỉ bên liên quan hợp lệ và Admin mới đọc được.
-- **Xác thực Webhook và nội bộ**: `sepay-webhook` so khớp API Key theo thời gian hằng số, giới hạn kích thước payload và hỗ trợ lọc số tài khoản nhận hợp lệ qua `SEPAY_ALLOWED_ACCOUNTS`; `send-order-email` chỉ chấp nhận khóa nội bộ `SB_SECRET_KEY`.
+- **Xác thực Webhook và nội bộ**: `sepay-webhook` so khớp API Key theo thời gian hằng số, giới hạn kích thước payload và **bắt buộc** kiểm tra số tài khoản nhận hợp lệ qua `SEPAY_ALLOWED_ACCOUNTS` (từ chối giao dịch nếu chưa cấu hình); `send-order-email` và `send-web-push` chỉ chấp nhận khóa nội bộ `SB_SECRET_KEY`.
 - **Kiểm soát đầu vào và tiêu đề HTTP**: Kiểm tra URL ảnh Cloudinary/avatar ở cả frontend lẫn DB trigger; tách script theme khỏi `index.html` để áp dụng Content Security Policy chặt chẽ, HSTS, `X-Frame-Options: DENY` và `X-Content-Type-Options: nosniff` trong `vercel.json`.
 
 ---
@@ -126,7 +126,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
 
 ### Bước 2 — Thiết lập Supabase
 
-1. Vào **Supabase Dashboard → SQL Editor** và chạy lần lượt toàn bộ 20 file SQL theo đúng thứ tự:
+1. Vào **Supabase Dashboard → SQL Editor** và chạy lần lượt toàn bộ 21 file SQL theo đúng thứ tự:
    1. `supabase/schema.sql`
    2. `supabase/migrations/002_ui_fields.sql`
    3. `supabase/migrations/003_order_dispute_fields.sql`
@@ -147,6 +147,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
    18. `supabase/migrations/018_v208_chat_and_offers.sql`
    19. `supabase/migrations/019_v209_notifications_lifecycle_alerts.sql`
    20. `supabase/migrations/020_v212_web_push_notifications.sql`
+   21. `supabase/migrations/021_v213_audit_security_fixes.sql`
 
    *Lưu ý: nếu SQL Editor báo lỗi liên quan đến giá trị enum mới ở file `007`, hãy chạy riêng 2 câu lệnh `alter type public.listing_status add value ...` trước rồi chạy phần còn lại.*
 
@@ -157,7 +158,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
    ```sql
    insert into public.admins (user_id) values ('UUID_CUA_BAN');
    ```
-5. (Khuyến nghị) Kích hoạt `pg_cron` theo phần 8 trong `supabase/schema.sql` để tự động hủy các đơn quá hạn thanh toán sau 15 phút và chạy `public.expire_stale_listings()` mỗi ngày để tự ẩn các tin quá 45 ngày.
+5. (Bắt buộc cho vận hành chuẩn) Kích hoạt `pg_cron` theo phần 8 trong `supabase/schema.sql` (`*/5 * * * *` cho `public.expire_pending_orders()`) và chạy `public.expire_stale_listings()` mỗi ngày lúc 02:00 UTC (`0 2 * * *`) để tự giải phóng đơn hết hạn và ẩn tin quá 45 ngày.
 
 ### Bước 3 — Cấu hình Cloudinary
 
@@ -179,7 +180,7 @@ Mở `http://localhost:5173`. Sau khi sửa `.env`, cần dừng và chạy lạ
      SEPAY_ALLOWED_ACCOUNTS="SO_TAI_KHOAN_ESCROW_CUA_BAN"
    npm run functions:deploy
    ```
-   Lệnh `functions:deploy` dùng `--no-verify-jwt` vì SePay không gửi JWT của Supabase mà xác thực bằng header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>`.
+   Lệnh `functions:deploy` dùng `--no-verify-jwt` vì SePay không gửi JWT của Supabase mà xác thực bằng header `Authorization: Apikey <SEPAY_WEBHOOK_KEY>`. Biến `SEPAY_ALLOWED_ACCOUNTS` là **bắt buộc** (nếu bỏ trống webhook sẽ trả 500 để tránh ghi nhận giao dịch từ tài khoản ngoài Escrow).
 4. Kiểm tra nhanh webhook (thay `<PROJECT_REF>`, key và số tài khoản phù hợp):
    ```bash
    curl -X POST "https://<PROJECT_REF>.supabase.co/functions/v1/sepay-webhook" \
