@@ -32,19 +32,19 @@ export default class ErrorBoundary extends Component<Props, State> {
 
     const fullscreen = this.props.variant === 'fullscreen';
     return (
-      <div className={fullscreen ? 'flex min-h-screen items-center justify-center bg-neutral-50 p-4 dark:bg-neutral-950' : 'flex justify-center py-10'}>
-        <div role="alert" className="w-full max-w-md rounded-lg border border-neutral-200 bg-white p-6 text-center dark:border-neutral-800 dark:bg-neutral-900">
+      <div className={fullscreen ? 'flex min-h-screen items-center justify-center bg-[#FBFBFD] p-4 dark:bg-[#000000]' : 'flex justify-center py-10'}>
+        <div role="alert" className="card w-full max-w-md rounded-3xl p-7 text-center">
           <AlertTriangle size={24} strokeWidth={1.75} className="mx-auto text-amber-600 dark:text-amber-400" />
-          <h1 className="mt-3 text-lg font-semibold text-neutral-900 dark:text-neutral-50">Có lỗi hiển thị</h1>
-          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+          <h1 className="mt-3 text-lg font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">Có lỗi hiển thị</h1>
+          <p className="mt-1 text-sm text-[#6E6E73] dark:text-[#86868B]">
             Trang gặp sự cố tạm thời. Dữ liệu và tiền của bạn vẫn an toàn. Hãy tải lại trang.
           </p>
-          <p className="mt-3 break-words rounded-lg bg-neutral-50 px-3 py-2 text-left font-mono text-xs text-neutral-500 dark:bg-neutral-950 dark:text-neutral-400">{error.message}</p>
-          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-center">
-            <button type="button" onClick={() => window.location.reload()} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500">
+          <p className="mt-3 break-words rounded-2xl border border-black/[0.06] bg-white px-3.5 py-2.5 text-left font-mono text-xs text-[#6E6E73] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#86868B]">{error.message}</p>
+          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+            <button type="button" onClick={() => window.location.reload()} className="btn-primary">
               <RefreshCw className="h-4 w-4" /> Tải lại trang
             </button>
-            <a href="/" className="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700">
+            <a href="/" className="btn-secondary">
               <Home className="h-4 w-4" /> Quay về trang chủ
             </a>
           </div>

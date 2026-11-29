@@ -115,16 +115,18 @@ function SellerChecklist({
 
   return (
     <section
-      className={`rounded-lg border p-4 sm:p-5 ${
-        ready ? 'border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/70 dark:bg-emerald-950/40' : 'border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/50'
+      className={`rounded-3xl border p-5 ${
+        ready
+          ? 'border-emerald-600/20 bg-emerald-600/[0.05] dark:border-emerald-400/25 dark:bg-emerald-400/10'
+          : 'border-amber-500/25 bg-amber-500/[0.06] dark:border-amber-400/25 dark:bg-amber-400/10'
       }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className={`text-sm font-semibold ${ready ? 'text-emerald-900 dark:text-emerald-200' : 'text-amber-900 dark:text-amber-200'}`}>
+          <h2 className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             {ready ? 'Hồ sơ đã đầy đủ' : 'Hoàn tất hồ sơ để đăng bán'}
           </h2>
-          <p className={`mt-0.5 text-xs ${ready ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}`}>
+          <p className="mt-0.5 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
             {ready
               ? 'Bạn đã đủ điều kiện đăng tin trên VAHA Market.'
               : 'Cần đủ 3 mục sau trước khi đăng bán.'}
@@ -137,15 +139,11 @@ function SellerChecklist({
         )}
       </div>
 
-      <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+      <ul className="mt-3.5 grid gap-2 sm:grid-cols-3">
         {items.map((item) => (
           <li
             key={item.label}
-            className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
-              item.done
-                ? 'border-emerald-200 dark:border-emerald-800/70 bg-white/80 dark:bg-neutral-900/80 text-emerald-900 dark:text-emerald-200'
-                : 'border-amber-200 dark:border-amber-800/70 bg-white/80 dark:bg-neutral-900/80 text-neutral-700 dark:text-neutral-200'
-            }`}
+            className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-3 py-2 text-xs font-medium text-[#1D1D1F] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#F5F5F7]"
           >
             {item.done ? (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
@@ -267,7 +265,7 @@ function ProfileSection({ identityLock }: { identityLock: IdentityLock }) {
       </Field>
 
       {fbLocked && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/50 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-500/[0.08] px-3.5 py-2.5 text-xs text-[#1D1D1F] dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-[#F5F5F7]">
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <p>
             Link Facebook đang bị khóa vì bạn có <strong>{formatLockSummary(identityLock)}</strong>. Thông tin định danh được giữ cố định để bảo vệ người mua; hãy liên hệ Admin nếu cần chỉnh sửa.
@@ -463,14 +461,14 @@ function BankAccountsSection({
         )}
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-lg border border-amber-300 dark:border-amber-700/80 bg-amber-50 dark:bg-amber-950/50 px-3.5 py-3 text-sm text-amber-950 dark:text-amber-100">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/25 bg-amber-500/[0.08] px-4 py-3 text-sm text-[#1D1D1F] dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-[#F5F5F7]">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <div className="space-y-1">
           <p className="font-medium">
             Tên chủ tài khoản ngân hàng phải là tên chính chủ, khớp với tên trên trang cá nhân Facebook của bạn để được giải ngân.
           </p>
           {identityLock.locked && (
-            <p className="text-xs text-amber-900 dark:text-amber-200">
+            <p className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
               Bạn đang có <strong>{formatLockSummary(identityLock)}</strong>: thông tin tài khoản ngân hàng đã lưu đang được khóa chỉnh sửa để chống gian lận. Liên hệ Admin nếu cần hỗ trợ.
             </p>
           )}
@@ -480,7 +478,7 @@ function BankAccountsSection({
       {notice && <Alert kind={notice.kind}>{notice.text}</Alert>}
 
       {showForm && (
-        <form onSubmit={onAdd} className="space-y-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-800/60 p-4" noValidate>
+        <form onSubmit={onAdd} className="space-y-4 rounded-2xl border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-black/40" noValidate>
           <Field label="Ngân hàng" htmlFor="bank" required error={formErrors.bank}>
             <select id="bank" className="input" value={bankBin} onChange={(e) => setBankBin(e.target.value)}>
               <option value="">— Chọn ngân hàng —</option>
@@ -532,15 +530,15 @@ function BankAccountsSection({
       ) : loadError ? (
         <Alert kind="error">{loadError}</Alert>
       ) : accounts.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 px-4 py-8 text-center">
-          <Landmark className="mx-auto h-7 w-7 text-neutral-300 dark:text-neutral-600" />
-          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Bạn chưa lưu tài khoản ngân hàng nào.</p>
+        <div className="rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-center dark:border-white/15 dark:bg-black/40">
+          <Landmark className="mx-auto h-7 w-7 text-[#86868B]" />
+          <p className="mt-2 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">Bạn chưa lưu tài khoản ngân hàng nào.</p>
           {!showForm && <button type="button" className="btn-primary mt-3" onClick={() => setShowForm(true)}><Plus className="h-4 w-4" /> Thêm tài khoản đầu tiên</button>}
         </div>
       ) : (
         <ul className="space-y-3">
           {accounts.map((a) => (
-            <li key={a.id} className="rounded-lg border border-neutral-200 dark:border-neutral-800 p-4">
+            <li key={a.id} className="rounded-2xl border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-black/40">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="flex flex-wrap items-center gap-2 font-medium text-neutral-900 dark:text-neutral-100">

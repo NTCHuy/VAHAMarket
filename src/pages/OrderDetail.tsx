@@ -341,21 +341,21 @@ function OrderDetailContent() {
           )}
 
           {order.fee_rate_bp === 0 && (
-            <span className="inline-flex items-center gap-1 rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <span className="badge border-transparent bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]">
               0% phí trung gian · Sàn cộng đồng
             </span>
           )}
           {(order.status === 'COMPLETED' || order.status === 'PAID_OUT') && order.platform_fee === 0 && (
-            <p className="rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2 text-xs text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-200">
+            <p className="rounded-2xl border border-[#0071E3]/15 bg-[#0071E3]/[0.06] px-3.5 py-2.5 text-xs text-[#1D1D1F] dark:border-[#2997FF]/20 dark:bg-[#2997FF]/10 dark:text-[#F5F5F7]">
               Giao dịch hoàn tất với <strong>0% phí</strong>! Nếu thấy VAHA Market hữu ích, bạn có thể{' '}
-              <Link to="/support" className="font-semibold underline">
+              <Link to="/support" className="font-semibold text-[#0071E3] underline dark:text-[#2997FF]">
                 ủng hộ duy trì sàn
               </Link>.
             </p>
           )}
           {isSeller && payout && (
-            <p className="rounded-lg bg-neutral-50 dark:bg-neutral-800/60 px-3 py-2 text-xs text-neutral-600 dark:text-neutral-400">
-              Tài khoản nhận: {payout.bank_name} ••••{payout.account_number.slice(-4)} · <strong>{PAYOUT_LABEL[payout.status]}</strong>
+            <p className="rounded-2xl border border-black/[0.06] bg-white px-3.5 py-2.5 text-xs text-[#6E6E73] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#A1A1A6]">
+              Tài khoản nhận: {payout.bank_name} ••••{payout.account_number.slice(-4)} · <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">{PAYOUT_LABEL[payout.status]}</strong>
             </p>
           )}
         </section>
@@ -514,9 +514,9 @@ function PaymentPanel({ order, secondsLeft, busy, onCancel }: {
           <div className="grid gap-4 sm:grid-cols-[220px_1fr]">
             <div className="mx-auto w-[220px]">
               {qrFailed || !qrUrl ? (
-                <div className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 p-3 text-center text-xs text-neutral-500 dark:text-neutral-400">Không tải được QR. Hãy chuyển khoản theo thông tin bên cạnh.</div>
+                <div className="flex aspect-square items-center justify-center rounded-2xl border border-dashed border-black/15 bg-white p-3 text-center text-xs text-[#6E6E73] dark:border-white/15 dark:bg-black/40 dark:text-[#86868B]">Không tải được QR. Hãy chuyển khoản theo thông tin bên cạnh.</div>
               ) : (
-                <div className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-700"><img src={qrUrl} alt="Mã VietQR thanh toán đơn hàng" className="w-full rounded-lg bg-white" onError={() => setQrFailed(true)} /></div>
+                <div className="rounded-2xl border border-black/[0.06] bg-white p-3 dark:border-white/[0.08]"><img src={qrUrl} alt="Mã VietQR thanh toán đơn hàng" className="w-full rounded-xl bg-white" onError={() => setQrFailed(true)} /></div>
               )}
             </div>
             <dl className="space-y-2 text-sm">

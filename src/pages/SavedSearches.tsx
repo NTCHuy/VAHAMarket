@@ -253,10 +253,10 @@ export default function SavedSearches() {
                       &ldquo;{item.keyword}&rdquo;
                     </span>
                     <span
-                      className={`badge ${
+                      className={`badge border-transparent ${
                         item.is_active
-                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                          : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
+                          ? 'bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
+                          : 'bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#86868B]'
                       }`}
                     >
                       {item.is_active ? 'Đang bật' : 'Tạm tắt'}

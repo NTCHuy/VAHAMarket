@@ -31,10 +31,10 @@ export default function CopyButton({ value, label = 'Chép' }: { value: string; 
     <button
       type="button"
       onClick={async () => setCopied(await copyText(value))}
-      className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2 py-1 text-xs font-medium text-neutral-600 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+      className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-xs font-medium text-[#6E6E73] transition-colors hover:border-black/[0.15] hover:text-[#1D1D1F] dark:border-white/[0.10] dark:bg-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-[#2A2A2D] dark:hover:text-[#F5F5F7]"
       aria-label={`${label}: ${value}`}
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check className="h-3.5 w-3.5 text-[#0071E3] dark:text-[#2997FF]" /> : <Copy className="h-3.5 w-3.5" />}
       {copied ? 'Đã chép' : label}
     </button>
   );

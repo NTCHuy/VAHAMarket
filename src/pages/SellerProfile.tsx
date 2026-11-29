@@ -154,23 +154,23 @@ export default function SellerProfile() {
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       {/* Khung thông tin công khai người bán */}
-      <section className="card space-y-4 p-5">
+      <section className="card space-y-4 rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-start gap-3.5">
             <Avatar name={profile.display_name} url={profile.avatar_url} size={56} />
             <div className="min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-neutral-50">
+                <h1 className="text-xl font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-2xl">
                   {profile.display_name}
                 </h1>
                 {profile.is_mod && <ModBadge full />}
                 {is_verified_seller && !profile.is_banned && (
-                  <span className="badge gap-1 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-400">
-                    <ShieldCheck size={12} strokeWidth={2} /> Đã đối chiếu FB &amp; NH
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
+                    <ShieldCheck size={13} strokeWidth={1.9} className="text-[#0071E3] dark:text-[#2997FF]" /> Đã đối chiếu FB &amp; NH
                   </span>
                 )}
                 {profile.is_banned && (
-                  <span className="badge gap-1 bg-red-600 text-white dark:bg-red-600 dark:text-white">
+                  <span className="badge gap-1 border-transparent bg-red-500/10 text-red-700 dark:bg-red-400/15 dark:text-red-300">
                     <ShieldBan size={12} strokeWidth={2} /> Tài khoản đã bị khóa
                   </span>
                 )}
@@ -583,10 +583,10 @@ function SellerReviewsSection({
             key={roleKey}
             type="button"
             onClick={() => onChangeRole(roleKey)}
-            className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
               reviewRole === roleKey
-                ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-300'
-                : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
             }`}
           >
             {label}
@@ -636,7 +636,7 @@ function SellerReviewsSection({
                           <span className="text-sm font-medium">Thành viên VAHA</span>
                         )}
                         {rev.reviewer?.is_mod && <ModBadge />}
-                        <span className="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-medium text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                        <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]">
                           {rev.reviewer_role === 'BUYER' ? 'Người mua' : 'Người bán'}
                         </span>
                       </div>
@@ -667,11 +667,11 @@ function SellerReviewsSection({
                 )}
 
                 {rev.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {rev.tags.map((code) => (
                       <span
                         key={code}
-                        className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                        className="rounded-full bg-white px-2.5 py-0.5 text-[11px] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]"
                       >
                         {getReviewTagLabel(code)}
                       </span>
@@ -680,13 +680,13 @@ function SellerReviewsSection({
                 )}
 
                 {rev.comment && (
-                  <p className="whitespace-pre-line text-sm text-neutral-800 dark:text-neutral-200">
+                  <p className="whitespace-pre-line text-sm text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
                     {rev.comment}
                   </p>
                 )}
 
                 {rev.reply_text && !replyingHere && (
-                  <div className="rounded-md border border-neutral-200 bg-neutral-50 p-2.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
+                  <div className="rounded-2xl border border-black/[0.06] bg-white p-3 text-xs dark:border-white/[0.08] dark:bg-black/40">
                     <div className="flex items-center justify-between gap-2">
                       <p className="font-semibold text-neutral-800 dark:text-neutral-200">
                         Phản hồi của {profileName}

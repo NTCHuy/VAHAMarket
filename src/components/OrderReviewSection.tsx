@@ -186,9 +186,9 @@ export default function OrderReviewSection({
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Đánh giá của tôi */}
-          <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+          <div className="rounded-2xl border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-black/40">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+              <p className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Đánh giá của bạn về {counterpartName}
               </p>
               {myReview && canEditMyReview && !editing && (
@@ -209,11 +209,11 @@ export default function OrderReviewSection({
             </div>
 
             {myReview && myReview.is_hidden && (
-              <div className="mb-3 rounded-md border border-amber-200 bg-amber-50 p-2.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-                <p className="flex items-center gap-1.5 font-medium">
+              <div className="mb-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-[#1D1D1F] dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-[#F5F5F7]">
+                <p className="flex items-center gap-1.5 font-medium text-amber-800 dark:text-amber-300">
                   <ShieldAlert size={13} /> Đánh giá này đã bị quản trị viên ẩn
                 </p>
-                {myReview.hidden_reason && <p className="mt-1">Lý do: {myReview.hidden_reason}</p>}
+                {myReview.hidden_reason && <p className="mt-1 text-[#6E6E73] dark:text-[#A1A1A6]">Lý do: {myReview.hidden_reason}</p>}
               </div>
             )}
 
@@ -239,10 +239,10 @@ export default function OrderReviewSection({
                           type="button"
                           disabled={savingReview}
                           onClick={() => toggleTag(tag.code)}
-                          className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                          className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                             active
-                              ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                              : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                              ? 'border-[#0071E3] bg-[#0071E3]/10 text-[#0071E3] dark:border-[#2997FF] dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
+                              : 'border-black/[0.08] bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:border-white/[0.10] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                           }`}
                         >
                           {tag.label}
@@ -316,11 +316,11 @@ export default function OrderReviewSection({
                   </span>
                 </div>
                 {myReview.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {myReview.tags.map((code) => (
                       <span
                         key={code}
-                        className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                        className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]"
                       >
                         {getReviewTagLabel(code)}
                       </span>
@@ -328,37 +328,37 @@ export default function OrderReviewSection({
                   </div>
                 )}
                 {myReview.comment && (
-                  <p className="whitespace-pre-line text-sm text-neutral-700 dark:text-neutral-300">
+                  <p className="whitespace-pre-line text-sm text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
                     {myReview.comment}
                   </p>
                 )}
                 {myReview.reply_text && (
-                  <div className="rounded-md border border-neutral-200 bg-neutral-50 p-2.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
-                    <p className="font-semibold text-neutral-800 dark:text-neutral-200">
+                  <div className="rounded-xl border border-black/[0.06] bg-[#F5F5F7] p-3 text-xs dark:border-white/[0.08] dark:bg-[#161617]">
+                    <p className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                       Phản hồi từ {counterpartName}
                     </p>
-                    <p className="mt-1 whitespace-pre-line text-neutral-600 dark:text-neutral-400">
+                    <p className="mt-1 whitespace-pre-line text-[#6E6E73] dark:text-[#A1A1A6]">
                       {myReview.reply_text}
                     </p>
                   </div>
                 )}
               </div>
             ) : (
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-[#6E6E73] dark:text-[#86868B]">
                 Chưa có đánh giá.
               </p>
             )}
           </div>
 
           {/* Đánh giá từ đối tác */}
-          <div className="rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
-            <p className="mb-3 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+          <div className="rounded-2xl border border-black/[0.06] bg-white p-4 dark:border-white/[0.08] dark:bg-black/40">
+            <p className="mb-3 text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
               Đánh giá từ {counterpartName}
             </p>
 
             {!otherReview ? (
-              <div className="flex items-start gap-2 rounded-md border border-dashed border-neutral-200 p-3 text-xs text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-neutral-400" />
+              <div className="flex items-start gap-2 rounded-xl border border-dashed border-black/[0.10] p-3 text-xs text-[#6E6E73] dark:border-white/[0.12] dark:text-[#86868B]">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#86868B]" />
                 <span>{counterpartName} chưa gửi đánh giá cho giao dịch này.</span>
               </div>
             ) : (
@@ -372,20 +372,20 @@ export default function OrderReviewSection({
                     />
                   )}
                   <StarRow rating={otherReview.rating} size={15} />
-                  <span className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                  <span className="text-xs font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                     {otherReview.rating}/5
                   </span>
-                  <span className="ml-auto text-[11px] text-neutral-400">
+                  <span className="ml-auto text-[11px] text-[#86868B]">
                     {new Date(otherReview.created_at).toLocaleDateString('vi-VN')}
                   </span>
                 </div>
 
                 {otherReview.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {otherReview.tags.map((code) => (
                       <span
                         key={code}
-                        className="rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                        className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]"
                       >
                         {getReviewTagLabel(code)}
                       </span>
@@ -394,17 +394,17 @@ export default function OrderReviewSection({
                 )}
 
                 {otherReview.comment ? (
-                  <p className="whitespace-pre-line text-sm text-neutral-700 dark:text-neutral-300">
+                  <p className="whitespace-pre-line text-sm text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
                     {otherReview.comment}
                   </p>
                 ) : (
-                  <p className="text-xs italic text-neutral-400">Không kèm nhận xét chữ.</p>
+                  <p className="text-xs italic text-[#86868B]">Không kèm nhận xét chữ.</p>
                 )}
 
                 {otherReview.reply_text && !replyOpen && (
-                  <div className="rounded-md border border-neutral-200 bg-neutral-50 p-2.5 text-xs dark:border-neutral-800 dark:bg-neutral-900">
+                  <div className="rounded-xl border border-black/[0.06] bg-[#F5F5F7] p-3 text-xs dark:border-white/[0.08] dark:bg-[#161617]">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-semibold text-neutral-800 dark:text-neutral-200">
+                      <p className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                         Phản hồi của bạn
                       </p>
                       {canReplyOther && (
@@ -415,13 +415,13 @@ export default function OrderReviewSection({
                             setReplyError(null);
                             setReplyOpen(true);
                           }}
-                          className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+                          className="text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
                         >
                           Sửa
                         </button>
                       )}
                     </div>
-                    <p className="mt-1 whitespace-pre-line text-neutral-600 dark:text-neutral-400">
+                    <p className="mt-1 whitespace-pre-line text-[#6E6E73] dark:text-[#A1A1A6]">
                       {otherReview.reply_text}
                     </p>
                   </div>

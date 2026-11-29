@@ -155,7 +155,7 @@ export default function SavedListings() {
                         <span className="text-xs text-neutral-400 line-through dark:text-neutral-500">
                           {formatVND(item.saved_price)}
                         </span>
-                        <span className="badge gap-1 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-400">
+                        <span className="badge gap-1 border-transparent bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]">
                           <TrendingDown size={12} /> Giảm {formatVND(item.price_drop)}
                         </span>
                       </>

@@ -113,19 +113,19 @@ export default function Orders() {
           {orders.map((o) => (
             <li key={o.id}>
               <Link to={`/orders/${o.id}`} className="card flex gap-3 p-3 transition-colors hover:border-neutral-400 dark:hover:border-neutral-600 sm:gap-4 sm:p-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-800">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-white dark:bg-black/40">
                   {o.listing_snapshot.image && <img src={cldUrl(o.listing_snapshot.image, { width: 200, height: 200, crop: 'fill' })} alt="" className="h-full w-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-2 text-sm font-medium text-neutral-900 dark:text-neutral-100">{o.listing_snapshot.title}</p>
-                  <p className="mt-0.5 text-sm text-neutral-600 dark:text-neutral-400">
+                  <p className="line-clamp-2 text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{o.listing_snapshot.title}</p>
+                  <p className="mt-0.5 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
                     {tab === 'buy' ? 'Số tiền: ' : 'Thực nhận: '}
-                    <strong className="text-neutral-900 dark:text-neutral-100">{formatVND(tab === 'buy' ? o.amount : o.seller_payout)}</strong>
+                    <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">{formatVND(tab === 'buy' ? o.amount : o.seller_payout)}</strong>
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     <OrderStatusBadge status={o.status} />
                     {(o.status === 'COMPLETED' || o.status === 'PAID_OUT') && pendingReviewIds.has(o.id) && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 dark:bg-amber-400/15 dark:text-amber-300">
                         <Star size={11} strokeWidth={1.75} className="fill-amber-500 text-amber-500" />
                         Chờ đánh giá
                       </span>

@@ -397,14 +397,14 @@ export default function Messages() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <div className="grid min-h-[72vh] overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 lg:grid-cols-[320px_1fr]">
+      <div className="grid min-h-[72vh] overflow-hidden rounded-3xl border border-black/[0.06] bg-[#F5F5F7] dark:border-white/[0.08] dark:bg-[#161617] lg:grid-cols-[320px_1fr]">
         {/* CỘT TRÁI: Danh sách hội thoại */}
         <aside
-          className={`flex flex-col border-neutral-200 dark:border-neutral-800 lg:border-r ${
+          className={`flex flex-col border-black/[0.06] dark:border-white/[0.08] lg:border-r ${
             activeId ? 'hidden lg:flex' : 'flex'
           }`}
         >
-          <div className="space-y-3 border-b border-neutral-200 p-3.5 dark:border-neutral-800">
+          <div className="space-y-3 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
             <div className="flex items-center justify-between gap-2">
               <h1 className="text-base font-semibold text-neutral-950 dark:text-neutral-50">
                 Hộp thư
@@ -520,10 +520,10 @@ export default function Messages() {
 
                       {c.active_offer && (
                         <span
-                          className={`mt-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                          className={`mt-1 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
                             c.active_offer.status === 'ACCEPTED'
-                              ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                              ? 'bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
+                              : 'bg-amber-500/10 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300'
                           }`}
                         >
                           <Tag size={10} />
@@ -574,12 +574,12 @@ export default function Messages() {
           ) : detail ? (
             <>
               {/* Header đối tác & sản phẩm */}
-              <div className="space-y-2.5 border-b border-neutral-200 p-3.5 dark:border-neutral-800">
+              <div className="space-y-2.5 border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <Link
                       to="/messages"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:text-neutral-300 lg:hidden"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7] lg:hidden"
                       aria-label="Quay lại danh sách"
                     >
                       <ArrowLeft size={15} />
@@ -677,13 +677,13 @@ export default function Messages() {
 
                 {/* Thông báo đơn hàng hiện có giữa 2 người */}
                 {detail.latest_order && (
-                  <div className="flex items-center justify-between gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                  <div className="flex items-center justify-between gap-2 rounded-2xl border border-emerald-600/20 bg-emerald-600/[0.06] px-3.5 py-2.5 text-xs text-[#1D1D1F] dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-[#F5F5F7]">
                     <span>
                       Đơn hàng liên quan: <strong className="font-mono">{detail.latest_order.payment_code}</strong> ({formatVND(detail.latest_order.amount)})
                     </span>
                     <Link
                       to={`/orders/${detail.latest_order.id}`}
-                      className="font-semibold text-emerald-800 underline dark:text-emerald-300"
+                      className="font-semibold text-[#0071E3] underline dark:text-[#2997FF]"
                     >
                       Mở đơn hàng
                     </Link>
@@ -693,10 +693,10 @@ export default function Messages() {
                 {/* Banner Trả giá đang hoạt động (Sticky Offer Banner) */}
                 {activeOffer && (
                   <div
-                    className={`space-y-2 rounded-md border p-3 text-xs ${
+                    className={`space-y-2 rounded-2xl border p-3.5 text-xs ${
                       activeOffer.status === 'ACCEPTED'
-                        ? 'border-emerald-300 bg-emerald-50/80 dark:border-emerald-800 dark:bg-emerald-950/30'
-                        : 'border-amber-300 bg-amber-50/80 dark:border-amber-800 dark:bg-amber-950/30'
+                        ? 'border-[#0071E3]/25 bg-[#0071E3]/[0.06] dark:border-[#2997FF]/30 dark:bg-[#2997FF]/10'
+                        : 'border-amber-500/25 bg-amber-500/[0.08] dark:border-amber-400/25 dark:bg-amber-400/10'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -818,7 +818,7 @@ export default function Messages() {
                 {reportOpen && (
                   <form
                     onSubmit={(e) => void handleSubmitReport(e)}
-                    className="space-y-2 rounded-md border border-red-200 bg-red-50/50 p-3 dark:border-red-900/60 dark:bg-red-950/20"
+                    className="space-y-2 rounded-2xl border border-red-500/20 bg-red-500/[0.05] p-3.5 dark:border-red-400/25 dark:bg-red-500/10"
                   >
                     <p className="text-xs font-semibold text-red-900 dark:text-red-200">
                       Báo cáo cuộc trò chuyện vi phạm
@@ -854,7 +854,7 @@ export default function Messages() {
               </div>
 
               {/* Luồng tin nhắn */}
-              <div className="max-h-[54vh] min-h-[300px] flex-1 space-y-2.5 overflow-y-auto bg-neutral-50/50 p-4 dark:bg-neutral-950/40">
+              <div className="max-h-[54vh] min-h-[300px] flex-1 space-y-2.5 overflow-y-auto bg-[#FBFBFD] p-4 dark:bg-[#000000]/60">
                 {detail.has_more && (
                   <div className="flex justify-center pb-2">
                     <button
@@ -870,7 +870,7 @@ export default function Messages() {
                 )}
 
                 {detail.messages.length === 0 ? (
-                  <p className="py-10 text-center text-xs text-neutral-500 dark:text-neutral-400">
+                  <p className="py-10 text-center text-xs text-[#6E6E73] dark:text-[#86868B]">
                     Chưa có tin nhắn nào. Hãy gửi lời chào hoặc đề nghị mức giá phù hợp.
                   </p>
                 ) : (
@@ -881,14 +881,14 @@ export default function Messages() {
                     if (m.message_type === 'SYSTEM') {
                       return (
                         <div key={m.id} className="flex justify-center py-1">
-                          <div className="rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-center text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+                          <div className="rounded-full border border-black/[0.06] bg-[#F5F5F7] px-3.5 py-1 text-center text-[11px] text-[#6E6E73] dark:border-white/[0.08] dark:bg-[#161617] dark:text-[#A1A1A6]">
                             <span>{m.body}</span>
                             {m.order_id && (
                               <>
                                 {' · '}
                                 <Link
                                   to={`/orders/${m.order_id}`}
-                                  className="font-semibold text-blue-700 hover:underline dark:text-blue-400"
+                                  className="font-semibold text-[#0071E3] hover:underline dark:text-[#2997FF]"
                                 >
                                   Xem đơn hàng
                                 </Link>
@@ -913,32 +913,32 @@ export default function Messages() {
                           key={m.id}
                           className={`flex ${mine ? 'justify-end' : 'justify-start'}`}
                         >
-                          <div className="w-full max-w-xs space-y-1.5 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs dark:border-amber-800 dark:bg-amber-950/40">
+                          <div className="w-full max-w-xs space-y-1.5 rounded-2xl border border-amber-500/25 bg-amber-500/[0.08] p-3.5 text-xs dark:border-amber-400/25 dark:bg-amber-400/10">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="flex items-center gap-1 font-semibold text-amber-900 dark:text-amber-200">
+                              <span className="flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-300">
                                 <Tag size={12} /> {mine ? 'Bạn đề nghị giá' : 'Đề nghị giá mới'}
                               </span>
-                              <span className="rounded bg-white/80 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
+                              <span className="rounded-full bg-white/80 px-2 py-0.5 text-[10px] font-medium text-[#6E6E73] dark:bg-black/40 dark:text-[#A1A1A6]">
                                 {OFFER_STATUS_LABEL[linkedOffer.status]}
                               </span>
                             </div>
                             <div className="flex items-baseline gap-2 tabular-nums">
-                              <span className="text-base font-bold text-neutral-950 dark:text-neutral-50">
+                              <span className="text-base font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                                 {formatVND(linkedOffer.offered_price)}
                               </span>
-                              <span className="text-neutral-500 line-through dark:text-neutral-400">
+                              <span className="text-[#86868B] line-through">
                                 {formatVND(linkedOffer.original_price)}
                               </span>
-                              <span className="font-semibold text-red-600 dark:text-red-400">
-                                -{pct}%
+                              <span className="font-medium text-[#0071E3] dark:text-[#2997FF]">
+                                −{pct}%
                               </span>
                             </div>
                             {linkedOffer.note && (
-                              <p className="text-neutral-700 dark:text-neutral-300">
+                              <p className="text-[#1D1D1F]/80 dark:text-[#F5F5F7]/80">
                                 {linkedOffer.note}
                               </p>
                             )}
-                            <p className="text-[10px] tabular-nums text-neutral-400">
+                            <p className="text-[10px] tabular-nums text-[#86868B]">
                               {new Date(m.created_at).toLocaleString('vi-VN')}
                             </p>
                           </div>
@@ -949,16 +949,16 @@ export default function Messages() {
                     return (
                       <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                         <div
-                          className={`max-w-[82%] rounded-lg px-3.5 py-2 text-sm sm:max-w-[70%] ${
+                          className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-sm sm:max-w-[70%] ${
                             mine
-                              ? 'bg-blue-700 text-white dark:bg-blue-600'
-                              : 'border border-neutral-200 bg-white text-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100'
+                              ? 'bg-[#0071E3] text-white'
+                              : 'border border-black/[0.06] bg-white text-[#1D1D1F] dark:border-white/[0.08] dark:bg-[#2A2A2D] dark:text-[#F5F5F7]'
                           }`}
                         >
                           <p className="whitespace-pre-line break-words">{m.body}</p>
                           <p
                             className={`mt-1 text-right text-[10px] tabular-nums ${
-                              mine ? 'text-blue-100' : 'text-neutral-400'
+                              mine ? 'text-white/75' : 'text-[#86868B]'
                             }`}
                           >
                             {new Date(m.created_at).toLocaleTimeString('vi-VN', {
@@ -975,7 +975,7 @@ export default function Messages() {
               </div>
 
               {/* Cảnh báo lỗi/thành công & Form Trả giá + Nhập tin nhắn */}
-              <div className="space-y-2.5 border-t border-neutral-200 p-3.5 dark:border-neutral-800">
+              <div className="space-y-2.5 border-t border-black/[0.06] p-4 dark:border-white/[0.08]">
                 {actionError && <Alert kind="error">{actionError}</Alert>}
                 {actionNotice && <Alert kind="success">{actionNotice}</Alert>}
 
@@ -993,17 +993,17 @@ export default function Messages() {
                       <form
                         onSubmit={(e) => void handleCreateOffer(e)}
                         noValidate
-                        className="space-y-2.5 rounded-md border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950"
+                        className="space-y-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 dark:border-white/[0.08] dark:bg-black/40"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-                            <Tag size={13} className="text-blue-700 dark:text-blue-400" />
+                          <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                            <Tag size={13} className="text-[#0071E3] dark:text-[#2997FF]" />
                             Đề nghị mức giá mới (giá gốc {formatVND(detail.listing.price)})
                           </p>
                           <button
                             type="button"
                             onClick={() => setOfferOpen(false)}
-                            className="text-neutral-400 hover:text-neutral-600"
+                            className="rounded-full p-1 text-[#86868B] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                             aria-label="Đóng khung trả giá"
                           >
                             <X size={15} />
@@ -1020,9 +1020,9 @@ export default function Messages() {
                                 key={ratio}
                                 type="button"
                                 onClick={() => setOfferPriceText(String(preset))}
-                                className="rounded border border-neutral-200 bg-white px-2 py-1 text-[11px] font-medium tabular-nums text-neutral-700 hover:border-blue-500 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
+                                className="rounded-full border border-black/[0.08] bg-[#F5F5F7] px-2.5 py-1 text-[11px] font-medium tabular-nums text-[#1D1D1F] transition-colors hover:border-[#0071E3] dark:border-white/[0.10] dark:bg-[#161617] dark:text-[#F5F5F7] dark:hover:border-[#2997FF]"
                               >
-                                -{pct}% ({formatVND(preset)})
+                                −{pct}% ({formatVND(preset)})
                               </button>
                             );
                           })}

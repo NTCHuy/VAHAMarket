@@ -36,3 +36,8 @@
   .label { @apply mb-1.5 block text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]; }
   .badge { @apply inline-flex items-center rounded-full border border-black/[0.06] bg-white/80 px-2.5 py-0.5 text-xs font-medium text-[#6E6E73] dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-[#A1A1A6]; }
 }
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

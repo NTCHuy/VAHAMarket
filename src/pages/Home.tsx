@@ -324,8 +324,8 @@ export default function Home() {
           )}
         </div>
 
-        {/* Dải nút lọc danh mục */}
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Dải nút lọc danh mục: trượt ngang gọn gàng trên mobile như Apple Store */}
+        <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
           {QUICK_CATEGORIES.map((c) => {
             const active = category === c.id;
             return (
@@ -333,7 +333,7 @@ export default function Home() {
                 key={c.id || 'all'}
                 type="button"
                 onClick={() => setParam('category', c.id)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
                     ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
                     : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#ECECF0] dark:bg-[#161617] dark:text-[#F5F5F7] dark:hover:bg-[#2A2A2D]'
@@ -344,7 +344,7 @@ export default function Home() {
             );
           })}
           <select
-            className="h-[30px] rounded-full border border-black/[0.08] bg-white px-3 text-xs text-[#6E6E73] focus:border-[#0071E3] dark:border-white/[0.10] dark:bg-[#161617] dark:text-[#A1A1A6] dark:focus:border-[#2997FF]"
+            className="h-[30px] shrink-0 rounded-full border border-black/[0.08] bg-white px-3 text-xs text-[#6E6E73] focus:border-[#0071E3] dark:border-white/[0.10] dark:bg-[#161617] dark:text-[#A1A1A6] dark:focus:border-[#2997FF]"
             value={QUICK_CATEGORIES.some((c) => c.id === category) ? '' : category}
             onChange={(e) => setParam('category', e.target.value)}
             aria-label="Danh mục khác"
@@ -358,8 +358,8 @@ export default function Home() {
 
         {/* Lọc nhanh tầm giá & từ khóa phổ biến */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[#6E6E73] dark:text-[#86868B]">Tầm giá:</span>
+          <div className="no-scrollbar -mx-4 flex items-center gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+            <span className="shrink-0 text-[#6E6E73] dark:text-[#86868B]">Tầm giá:</span>
             {QUICK_PRICE_RANGES.map((r) => {
               const active = min === r.min && max === r.max;
               return (
@@ -367,7 +367,7 @@ export default function Home() {
                   key={r.id}
                   type="button"
                   onClick={() => applyPriceRange(r.min, r.max)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
+                  className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
                     active
                       ? 'border-[#0071E3]/30 bg-[#0071E3]/10 text-[#0071E3] dark:border-[#2997FF]/35 dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
                       : 'border-black/[0.06] bg-white text-[#6E6E73] hover:text-[#1D1D1F] dark:border-white/[0.08] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'

@@ -103,7 +103,7 @@ export function StarInput({
               aria-checked={value === n}
               aria-label={`${n} sao`}
               onClick={() => onChange(n)}
-              className="rounded-md p-1 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-full p-1 transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#0071E3] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Star
                 size={24}

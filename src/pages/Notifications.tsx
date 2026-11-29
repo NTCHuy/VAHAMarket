@@ -118,9 +118,9 @@ export default function Notifications() {
               type="button"
               disabled={pushBusy}
               onClick={() => void toggleBrowserNotifications()}
-              className={`h-9 px-3 text-xs ${
+              className={`h-9 px-3.5 text-xs ${
                 browserEnabled
-                  ? 'btn-secondary border-emerald-300 text-emerald-700 dark:border-emerald-800 dark:text-emerald-300'
+                  ? 'btn-secondary border-[#0071E3]/30 text-[#0071E3] dark:border-[#2997FF]/35 dark:text-[#2997FF]'
                   : 'btn-secondary'
               }`}
             >
