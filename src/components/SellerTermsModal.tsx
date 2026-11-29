@@ -77,22 +77,22 @@ export default function SellerTermsModal({ open, onAccept, onCancel }: Props) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="seller-terms-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/60 p-3 backdrop-blur-[2px] sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-md sm:p-4"
       onClick={onCancel}
     >
       <div
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-black/[0.08] bg-[#FBFBFD] dark:border-white/[0.10] dark:bg-[#161617]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-neutral-200 px-4 py-3.5 dark:border-neutral-800 sm:px-5 sm:py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-black/[0.06] px-5 py-4 dark:border-white/[0.08] sm:px-6">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-neutral-900 dark:text-neutral-100">
-              <ShieldAlert size={18} strokeWidth={1.75} className="shrink-0 text-red-600 dark:text-red-400" />
-              <h2 id="seller-terms-title" className="text-sm font-semibold tracking-tight sm:text-base">
+            <div className="flex items-center gap-2 text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <ShieldAlert size={18} strokeWidth={1.75} className="shrink-0 text-[#0071E3] dark:text-[#2997FF]" />
+              <h2 id="seller-terms-title" className="text-base font-semibold tracking-[-0.03em]">
                 Quy định trước khi đăng bán
               </h2>
             </div>
-            <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="mt-0.5 text-xs text-[#6E6E73] dark:text-[#86868B]">
               Tóm tắt quy định bắt buộc dành cho người bán.
             </p>
           </div>
@@ -100,43 +100,43 @@ export default function SellerTermsModal({ open, onAccept, onCancel }: Props) {
             type="button"
             onClick={onCancel}
             aria-label="Đóng"
-            className="shrink-0 rounded-md p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+            className="btn-ghost h-8 w-8 shrink-0 px-0"
           >
             <X size={18} strokeWidth={1.75} />
           </button>
         </div>
 
-        <div className="divide-y divide-neutral-200 border-b border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800">
+        <div className="divide-y divide-black/[0.06] border-b border-black/[0.06] dark:divide-white/[0.08] dark:border-white/[0.08]">
           {RULES.map((rule) => (
-            <div key={rule.num} className="flex gap-3 px-4 py-3 dark:border-neutral-800 sm:px-5 sm:py-3.5">
-              <span className="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-neutral-400 dark:text-neutral-500">
+            <div key={rule.num} className="flex gap-3 px-5 py-3.5 sm:px-6">
+              <span className="mt-0.5 shrink-0 font-mono text-xs font-semibold tabular-nums text-[#86868B]">
                 {rule.num}
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">{rule.title}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">{rule.body}</p>
+                <p className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">{rule.title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6]">{rule.body}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="space-y-4 px-4 py-4 sm:px-5">
+        <div className="space-y-4 px-5 py-4 sm:px-6">
           <Link
             to="/terms"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
           >
             Xem toàn bộ Điều khoản sử dụng
             <ExternalLink size={13} strokeWidth={1.75} />
           </Link>
 
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-neutral-200 bg-neutral-50 p-3 text-xs leading-relaxed text-neutral-800 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-200">
+          <label className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-black/[0.06] bg-white p-3.5 text-xs leading-relaxed text-[#1D1D1F] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#F5F5F7]">
             <input
               type="checkbox"
               checked={checked}
               onChange={(e) => setChecked(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-neutral-300 text-blue-700 focus:ring-blue-600 dark:border-neutral-700"
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-black/20 accent-[#0071E3] dark:border-white/20"
             />
             <span>Tôi đã đọc và đồng ý tuân thủ quy định trên VAHA Market.</span>
           </label>

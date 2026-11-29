@@ -74,26 +74,26 @@ export default function Support() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <header className="card space-y-3 p-5 sm:p-6">
-        <div className="inline-flex items-center gap-1.5 rounded border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300">
-          <Heart size={14} strokeWidth={1.75} /> 0% Phí · Của Cộng Đồng, Vì Cộng Đồng
-        </div>
-        <h1 className="text-xl font-semibold tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-2xl">
+      <header className="card space-y-2.5 rounded-3xl p-6 sm:p-7">
+        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0071E3] dark:text-[#2997FF]">
+          <Heart size={13} strokeWidth={1.75} /> 0% Phí · Của Cộng Đồng, Vì Cộng Đồng
+        </p>
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-3xl">
           Ủng hộ duy trì {BRAND_NAME}
         </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-          {BRAND_NAME} hoạt động phi lợi nhuận với <strong className="font-semibold text-neutral-900 dark:text-neutral-100">0% phí giao dịch</strong>. Mọi đóng góp tự nguyện giúp duy trì máy chủ để sàn luôn ổn định và miễn phí.
+        <p className="max-w-2xl text-sm leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
+          {BRAND_NAME} hoạt động phi lợi nhuận với <strong className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">0% phí giao dịch</strong>. Mọi đóng góp tự nguyện giúp duy trì máy chủ để sàn luôn ổn định và miễn phí.
         </p>
       </header>
 
       <div className="grid min-w-0 gap-6 lg:grid-cols-[1.15fr_1fr]">
-        <section className="card min-w-0 space-y-5 p-5 sm:p-6">
+        <section className="card min-w-0 space-y-5 rounded-3xl p-6">
           <div className="space-y-1">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-neutral-950 dark:text-neutral-50">
-              <Sparkles size={17} strokeWidth={1.75} className="text-blue-700 dark:text-blue-400" />
+            <h2 className="flex items-center gap-2 text-base font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <Sparkles size={17} strokeWidth={1.75} className="text-[#0071E3] dark:text-[#2997FF]" />
               Chọn mức ủng hộ
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs text-[#6E6E73] dark:text-[#86868B]">
               Chọn mức gợi ý, nhập số tiền khác hoặc tự nhập trên ứng dụng ngân hàng.
             </p>
           </div>
@@ -109,10 +109,10 @@ export default function Support() {
                     setSelectedPreset(val);
                     setCustomAmount('');
                   }}
-                  className={`rounded-md border px-3 py-2 text-sm font-medium tabular-nums transition-colors ${
+                  className={`rounded-full border px-3 py-2 text-xs sm:text-sm font-medium tabular-nums transition-colors ${
                     active
-                      ? 'border-blue-700 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                      : 'border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800'
+                      ? 'border-[#0071E3] bg-[#0071E3] text-white'
+                      : 'border-black/[0.08] bg-white text-[#1D1D1F] hover:border-black/[0.16] dark:border-white/[0.10] dark:bg-black/40 dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   {formatVND(val)}
@@ -122,10 +122,10 @@ export default function Support() {
             <button
               type="button"
               onClick={() => setSelectedPreset(null)}
-              className={`rounded-md border px-3 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full border px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                 selectedPreset === null
-                  ? 'border-blue-700 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                  : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                  ? 'border-[#0071E3] bg-[#0071E3] text-white'
+                  : 'border-black/[0.08] bg-white text-[#6E6E73] hover:text-[#1D1D1F] dark:border-white/[0.10] dark:bg-black/40 dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
               }`}
             >
               Tùy chọn
@@ -179,13 +179,13 @@ export default function Support() {
           </div>
         </section>
 
-        <section className="card flex min-w-0 flex-col items-center justify-between space-y-4 p-5 sm:p-6">
+        <section className="card flex min-w-0 flex-col items-center justify-between space-y-4 rounded-3xl p-6">
           <div className="w-full space-y-1 text-center">
-            <h2 className="flex items-center justify-center gap-2 text-base font-semibold text-neutral-950 dark:text-neutral-50">
-              <QrCode size={17} strokeWidth={1.75} className="text-blue-700 dark:text-blue-400" />
+            <h2 className="flex items-center justify-center gap-2 text-base font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <QrCode size={17} strokeWidth={1.75} className="text-[#0071E3] dark:text-[#2997FF]" />
               Mã VietQR ủng hộ
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs text-[#6E6E73] dark:text-[#86868B]">
               Quét bằng ứng dụng ngân hàng hoặc ví điện tử.
             </p>
           </div>
@@ -210,7 +210,7 @@ export default function Support() {
             </div>
           ) : (
             <>
-              <div className="rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800">
+              <div className="rounded-2xl border border-black/[0.06] bg-white p-3 dark:border-white/[0.08]">
                 <img
                   src={qrUrl}
                   alt="Mã VietQR ủng hộ VAHA Market"
@@ -218,7 +218,7 @@ export default function Support() {
                 />
               </div>
 
-              <dl className="w-full divide-y divide-neutral-200 rounded-md border border-neutral-200 bg-neutral-50 text-xs tabular-nums dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
+              <dl className="w-full divide-y divide-black/[0.06] rounded-2xl border border-black/[0.06] bg-white text-xs tabular-nums dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-black/40">
                 <div className="flex items-center justify-between gap-2 px-3 py-2">
                   <dt className="text-neutral-500 dark:text-neutral-400">Ngân hàng</dt>
                   <dd className="font-medium text-neutral-900 dark:text-neutral-100">{SUPPORT_ACCOUNT.bankName}</dd>

@@ -3,15 +3,15 @@ import { ExternalLink, Heart, ShieldCheck } from 'lucide-react';
 import { DISCORD_SERVER_URL, GROUP_URL } from '@/constants/links';
 
 const linkCls =
-  'inline-flex items-center gap-1 text-xs font-medium text-neutral-700 hover:text-blue-700 hover:underline dark:text-neutral-300 dark:hover:text-blue-400';
+  'inline-flex items-center gap-1 text-xs font-medium text-[#6E6E73] transition-colors hover:text-[#0071E3] hover:underline dark:text-[#A1A1A6] dark:hover:text-[#2997FF]';
 
 export default function TrustBadge({ compact = false }: { compact?: boolean }) {
   return (
     <div className="space-y-2">
-      <p className={`flex items-start gap-2 ${compact ? 'text-xs' : 'text-sm'} leading-relaxed text-neutral-600 dark:text-neutral-400`}>
-        <ShieldCheck size={16} strokeWidth={1.75} className="mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" />
+      <p className={`flex items-start gap-2 ${compact ? 'text-xs' : 'text-sm'} leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6]`}>
+        <ShieldCheck size={16} strokeWidth={1.75} className="mt-0.5 shrink-0 text-[#0071E3] dark:text-[#2997FF]" />
         <span>
-          <strong className="font-medium text-neutral-900 dark:text-neutral-100">VAHA Market</strong> — Sàn trung gian 0% phí của Hội người Việt nghiện tai nghe, vận hành phi lợi nhuận.
+          <strong className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">VAHA Market</strong> — Sàn trung gian 0% phí của Hội người Việt nghiện tai nghe, vận hành phi lợi nhuận.
         </span>
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-6">

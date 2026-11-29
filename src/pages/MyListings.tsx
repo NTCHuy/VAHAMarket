@@ -20,14 +20,14 @@ import { discountPercent } from '@/lib/money';
 import type { Listing, ListingStatus } from '@/types';
 
 const STATUS_BADGE: Record<ListingStatus, { label: string; cls: string }> = {
-  active: { label: 'Đang bán', cls: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400' },
-  draft: { label: 'Nháp', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-200' },
-  pending_review: { label: 'Chờ duyệt', cls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' },
-  rejected: { label: 'Từ chối', cls: 'bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400' },
-  hidden: { label: 'Đang ẩn', cls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300' },
-  reserved: { label: 'Đang giữ chỗ', cls: 'bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300' },
-  sold: { label: 'Đã bán', cls: 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400' },
-  removed: { label: 'Đã gỡ', cls: 'bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-400' },
+  active: { label: 'Đang bán', cls: 'border-transparent bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300' },
+  draft: { label: 'Nháp', cls: 'border-transparent bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]' },
+  pending_review: { label: 'Chờ duyệt', cls: 'border-transparent bg-amber-500/10 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300' },
+  rejected: { label: 'Từ chối', cls: 'border-transparent bg-red-500/10 text-red-700 dark:bg-red-400/15 dark:text-red-300' },
+  hidden: { label: 'Đang ẩn', cls: 'border-transparent bg-amber-500/10 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300' },
+  reserved: { label: 'Đang giữ chỗ', cls: 'border-transparent bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]' },
+  sold: { label: 'Đã bán', cls: 'border-transparent bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]' },
+  removed: { label: 'Đã gỡ', cls: 'border-transparent bg-red-500/10 text-red-700 dark:bg-red-400/15 dark:text-red-300' },
 };
 
 const EDITABLE: ListingStatus[] = ['draft', 'pending_review', 'rejected', 'active', 'hidden'];

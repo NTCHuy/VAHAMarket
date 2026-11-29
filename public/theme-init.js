@@ -5,7 +5,7 @@
     var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', isDark);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#0a0a0a' : '#ffffff');
+    if (meta) meta.setAttribute('content', isDark ? '#000000' : '#FBFBFD');
   } catch (e) {
     // ignore storage errors
   }

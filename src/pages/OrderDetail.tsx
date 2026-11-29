@@ -722,15 +722,15 @@ function ShippedPanel({ order, isBuyer, busy, onConfirm, onDispute }: {
           </div>
         </form>
       ) : (
-        <div className="space-y-3 border-t border-neutral-100 dark:border-neutral-800 pt-4">
-          <div role="alert" className="flex gap-3 rounded-lg border-2 border-amber-400 dark:border-amber-600/80 bg-amber-50 dark:bg-amber-950/50 p-4 text-amber-950 dark:text-amber-100">
+        <div className="space-y-3 border-t border-black/[0.06] pt-4 dark:border-white/[0.08]">
+          <div role="alert" className="flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-[#1D1D1F] dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-[#F5F5F7]">
             <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-600 dark:text-amber-400" />
             <p className="text-sm font-semibold leading-relaxed sm:text-base">
               BẮT BUỘC: Quay video mở hộp liền mạch đủ 6 mặt từ lúc còn nguyên niêm phong đến lúc kiểm tra sản phẩm. Thiếu video mở hộp sẽ không đủ căn cứ hoàn tiền.
             </p>
           </div>
-          <label className="flex cursor-pointer items-start gap-2 text-sm text-neutral-700 dark:text-neutral-200">
-            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-neutral-300 dark:border-neutral-700 text-brand-700 dark:text-brand-400" />
+          <label className="flex cursor-pointer items-start gap-2 text-sm text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-black/20 accent-[#0071E3] dark:border-white/20" />
             <span>Tôi đã quay video mở hộp và kiểm tra sản phẩm đúng mô tả.</span>
           </label>
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">

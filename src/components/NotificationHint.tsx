@@ -27,20 +27,20 @@ export default function NotificationHint({ prominent = false, className = '' }: 
   return (
     <aside
       aria-label="Mẹo nhận thông báo nhanh"
-      className={`rounded-md border px-3.5 py-2.5 text-xs leading-relaxed ${
+      className={`rounded-2xl border px-4 py-3 text-xs leading-relaxed ${
         prominent
-          ? 'border-blue-200 bg-blue-50/60 text-neutral-800 dark:border-blue-900/70 dark:bg-blue-950/30 dark:text-neutral-200'
-          : 'border-neutral-200 bg-neutral-100/70 text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300'
+          ? 'border-[#0071E3]/20 bg-[#0071E3]/[0.05] text-[#1D1D1F] dark:border-[#2997FF]/25 dark:bg-[#2997FF]/10 dark:text-[#F5F5F7]'
+          : 'border-black/[0.06] bg-[#F5F5F7] text-[#6E6E73] dark:border-white/[0.08] dark:bg-[#161617] dark:text-[#A1A1A6]'
       } ${className}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <p className="flex min-w-0 flex-1 items-start gap-2">
-          <Bell size={15} strokeWidth={1.75} className="mt-0.5 shrink-0 text-blue-700 dark:text-blue-400" />
+          <Bell size={15} strokeWidth={1.75} className="mt-0.5 shrink-0 text-[#0071E3] dark:text-[#2997FF]" />
           <span>
-            <strong className="font-semibold text-neutral-900 dark:text-neutral-100">Mẹo:</strong> Bật{' '}
+            <strong className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Mẹo:</strong> Bật{' '}
             <strong>Thông báo đẩy nền</strong> (trong biểu tượng chuông) để nhận tin nhắn, trả giá và cập nhật đơn hàng ngay cả khi đã đóng trình duyệt
             {showIosPwaTip ? ' (trên iPhone/iPad: chọn Chia sẻ → Thêm vào Màn hình chính trước)' : ''}. Đồng thời kiểm tra email từ{' '}
-            <code className="rounded border border-neutral-200 bg-white px-1 py-0.5 font-mono text-[11px] text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200">
+            <code className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-mono text-[11px] text-[#1D1D1F] dark:border-white/[0.10] dark:bg-black/60 dark:text-[#F5F5F7]">
               vahamarket.vn@gmail.com
             </code>{' '}
             (kể cả mục <strong>Thư rác</strong>).

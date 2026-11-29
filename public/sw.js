@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaha-market-shell-v213';
+const CACHE_NAME = 'vaha-market-shell-v214';
 const SHELL_ASSETS = ['/logo.png', '/favicon.svg', '/manifest.webmanifest', '/theme-init.js'];
 
 function sanitizeHref(raw) {
@@ -23,11 +23,16 @@ const OFFLINE_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mất kết nối mạng — VAHA Market</title>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0a0a0a; color: #f5f5f5; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
-    .card { max-width: 380px; border: 1px solid #262626; border-radius: 10px; background: #171717; padding: 24px; text-align: center; }
-    h1 { margin: 0 0 8px; font-size: 18px; }
-    p { margin: 0 0 16px; font-size: 14px; color: #a3a3a3; line-height: 1.5; }
-    button, .btn { display: inline-block; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; font-size: 14px; font-weight: 600; padding: 10px 18px; cursor: pointer; text-decoration: none; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: #000000; color: #F5F5F7; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+    .card { max-width: 380px; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; background: #161617; padding: 28px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
+    p { margin: 0 0 18px; font-size: 14px; color: #86868B; line-height: 1.5; }
+    button, .btn { display: inline-block; border: 0; border-radius: 9999px; background: #0071E3; color: #fff; font-size: 14px; font-weight: 500; padding: 10px 20px; cursor: pointer; text-decoration: none; }
+    @media (prefers-color-scheme: light) {
+      body { background: #FBFBFD; color: #1D1D1F; }
+      .card { background: #F5F5F7; border-color: rgba(0,0,0,0.06); }
+      p { color: #6E6E73; }
+    }
   </style>
 </head>
 <body>

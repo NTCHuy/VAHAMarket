@@ -154,7 +154,7 @@ function ReviewCard({ listing, seller, contact, bank, onInspectMember, onDone }:
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Ảnh xác thực: nổi bật nhất */}
-        <div className="space-y-2 rounded-lg border-2 border-amber-300 dark:border-amber-700/80 bg-amber-50/60 dark:bg-amber-950/40 p-3">
+        <div className="space-y-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 dark:border-amber-400/30 dark:bg-amber-400/10">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-900 dark:text-amber-200"><BadgeCheck className="h-4 w-4" /> Ảnh xác thực giấy viết tay</p>
           {safeVerification ? (
             <a href={safeVerification} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-amber-200 dark:border-amber-800/70 bg-white dark:bg-neutral-900">

@@ -554,11 +554,11 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
 function ToastIcon({ kind, title }: { kind: ToastKind; title: string }) {
   if (title.includes('giải ngân')) return <Wallet className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />;
-  if (title.includes('đang giao')) return <Truck className="h-5 w-5 text-sky-600 dark:text-sky-400" />;
-  if (title.includes('thanh toán')) return <Package className="h-5 w-5 text-brand-700 dark:text-brand-400" />;
+  if (title.includes('đang giao')) return <Truck className="h-5 w-5 text-[#0071E3] dark:text-[#2997FF]" />;
+  if (title.includes('thanh toán')) return <Package className="h-5 w-5 text-[#0071E3] dark:text-[#2997FF]" />;
   if (kind === 'success') return <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />;
   if (kind === 'warning') return <ShieldAlert className="h-5 w-5 text-amber-600 dark:text-amber-400" />;
-  return <Bell className="h-5 w-5 text-brand-700 dark:text-brand-400" />;
+  return <Bell className="h-5 w-5 text-[#0071E3] dark:text-[#2997FF]" />;
 }
 
 function ToastContainer({
@@ -581,15 +581,15 @@ function ToastContainer({
         <div
           key={t.id}
           role="status"
-          className="pointer-events-auto overflow-hidden rounded-lg border border-neutral-200 bg-white p-4 transition-all dark:border-neutral-700 dark:bg-neutral-900"
+          className="pointer-events-auto overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 p-4 backdrop-blur-xl transition-all dark:border-white/[0.10] dark:bg-[#161617]/95"
         >
           <div className="flex items-start gap-3">
             <span className="mt-0.5 shrink-0">
               <ToastIcon kind={t.kind} title={t.title} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">{t.title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">{t.body}</p>
+              <p className="text-sm font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">{t.title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#6E6E73] dark:text-[#A1A1A6]">{t.body}</p>
               {t.href && (
                 <button
                   type="button"
@@ -597,7 +597,7 @@ function ToastContainer({
                     onNavigate(t.href!);
                     onDismiss(t.id);
                   }}
-                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-400"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
                 >
                   {t.actionLabel ?? 'Xem chi tiết'} <ArrowRight className="h-3.5 w-3.5" />
                 </button>
@@ -607,7 +607,7 @@ function ToastContainer({
               type="button"
               onClick={() => onDismiss(t.id)}
               aria-label="Đóng thông báo"
-              className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-200"
+              className="rounded-full p-1 text-[#86868B] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7]"
             >
               <X className="h-4 w-4" />
             </button>

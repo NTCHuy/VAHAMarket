@@ -40,25 +40,25 @@ export default function Terms() {
       {/* CẢNH BÁO PHÁP LÝ */}
       <section
         aria-label="Cảnh báo chống lừa đảo"
-        className="rounded-lg border-2 border-red-600 bg-red-50 p-5 text-red-950 dark:border-red-500/80 dark:bg-red-950/60 dark:text-red-50 sm:p-6"
+        className="rounded-3xl border border-red-500/25 bg-red-500/[0.05] p-5 text-[#1D1D1F] dark:border-red-400/25 dark:bg-red-500/10 dark:text-[#F5F5F7] sm:p-6"
       >
         <div className="flex items-start gap-2.5">
           <ShieldAlert size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-red-600 dark:text-red-400" />
           <div className="min-w-0 space-y-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-red-700 dark:text-red-300">
+              <p className="text-xs font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">
                 Cảnh báo pháp lý
               </p>
-              <h2 className="mt-0.5 text-lg font-bold text-red-900 dark:text-red-100">
+              <h2 className="mt-0.5 text-lg font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Xử lý lừa đảo &amp; Phối hợp cơ quan Công an
               </h2>
             </div>
 
-            <p className="text-sm leading-relaxed text-red-900 dark:text-red-100/95">
+            <p className="text-sm leading-relaxed text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
               Hành vi lừa đảo trên {BRAND_NAME} (bán hàng giả/hỏng cố ý, tráo hàng, làm giả ảnh xác thực, lừa đảo tay ba) sẽ bị <strong>khóa vĩnh viễn</strong>, <strong>giữ lại tiền giải ngân</strong> và cung cấp đầy đủ dữ liệu cho <strong>Cơ quan Công an</strong>:
             </p>
 
-            <ul className="grid gap-1.5 rounded-lg border border-red-200 bg-white/80 p-3.5 text-xs font-medium text-red-950 dark:border-red-800/80 dark:bg-red-950/80 dark:text-red-100 sm:grid-cols-2">
+            <ul className="grid gap-1.5 rounded-2xl border border-black/[0.06] bg-white/90 p-3.5 text-xs font-medium text-[#1D1D1F] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#F5F5F7] sm:grid-cols-2">
               <li>• Email Google đăng nhập</li>
               <li>• Số điện thoại liên hệ</li>
               <li>• Đường dẫn Facebook cá nhân</li>
@@ -67,17 +67,17 @@ export default function Terms() {
               <li>• Toàn bộ ảnh và video đối soát</li>
             </ul>
 
-            <div className="space-y-2 rounded-lg border border-red-300 bg-white p-4 text-xs leading-relaxed text-neutral-700 dark:border-red-800 dark:bg-neutral-950/90 dark:text-neutral-300 sm:text-sm">
-              <p className="flex items-center gap-1.5 font-semibold text-red-700 dark:text-red-400">
+            <div className="space-y-2 rounded-2xl border border-black/[0.06] bg-white p-4 text-xs leading-relaxed text-[#6E6E73] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#A1A1A6] sm:text-sm">
+              <p className="flex items-center gap-1.5 font-semibold text-red-600 dark:text-red-400">
                 <Scale className="h-4 w-4 shrink-0" /> Căn cứ Bộ luật Hình sự 2015 (sửa đổi 2017)
               </p>
               <p>
-                <strong className="text-neutral-900 dark:text-neutral-100">Điều 174 (Lừa đảo chiếm đoạt tài sản):</strong>{' '}
-                Chiếm đoạt từ <strong className="text-red-700 dark:text-red-400">2.000.000₫</strong> trở lên (hoặc dưới mức này nếu có tình tiết tăng nặng) bị xử lý hình sự, phạt tù từ <strong>6 tháng đến 20 năm hoặc chung thân</strong>.
+                <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">Điều 174 (Lừa đảo chiếm đoạt tài sản):</strong>{' '}
+                Chiếm đoạt từ <strong className="text-red-600 dark:text-red-400">2.000.000₫</strong> trở lên (hoặc dưới mức này nếu có tình tiết tăng nặng) bị xử lý hình sự, phạt tù từ <strong>6 tháng đến 20 năm hoặc chung thân</strong>.
               </p>
               <p>
-                <strong className="text-neutral-900 dark:text-neutral-100">Điều 175 (Lạm dụng tín nhiệm chiếm đoạt tài sản):</strong>{' '}
-                Gian dối, bỏ trốn để chiếm đoạt tài sản bị phạt tù từ <strong className="text-red-700 dark:text-red-400">6 tháng đến 20 năm</strong>.
+                <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">Điều 175 (Lạm dụng tín nhiệm chiếm đoạt tài sản):</strong>{' '}
+                Gian dối, bỏ trốn để chiếm đoạt tài sản bị phạt tù từ <strong className="text-red-600 dark:text-red-400">6 tháng đến 20 năm</strong>.
               </p>
             </div>
           </div>

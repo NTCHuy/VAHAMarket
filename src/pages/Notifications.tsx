@@ -160,10 +160,10 @@ export default function Notifications() {
               key={f.id}
               type="button"
               onClick={() => setKindFilter(f.id)}
-              className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-full px-3.5 py-1 text-xs font-medium transition-colors ${
                 kindFilter === f.id
-                  ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/50 dark:text-blue-300'
-                  : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                  ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                  : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
               }`}
             >
               {f.label}
@@ -171,12 +171,12 @@ export default function Notifications() {
           ))}
         </div>
 
-        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300">
+        <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">
           <input
             type="checkbox"
             checked={onlyUnread}
             onChange={(e) => setOnlyUnread(e.target.checked)}
-            className="h-4 w-4 rounded border-neutral-300 text-blue-700 dark:border-neutral-700"
+            className="h-4 w-4 rounded border-black/20 accent-[#0071E3] dark:border-white/20"
           />
           Chỉ xem chưa đọc
         </label>
@@ -210,25 +210,25 @@ export default function Notifications() {
         </div>
       ) : (
         <div className="space-y-3">
-          <ul className="card divide-y divide-neutral-100 overflow-hidden dark:divide-neutral-800">
+          <ul className="card divide-y divide-black/[0.06] overflow-hidden dark:divide-white/[0.08]">
             {visibleItems.map((n) => (
               <li key={n.id}>
                 <button
                   type="button"
                   onClick={() => void handleOpenItem(n)}
-                  className={`flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/60 ${
-                    !n.is_read ? 'bg-blue-50/40 dark:bg-blue-950/20' : ''
+                  className={`flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${
+                    !n.is_read ? 'bg-[#0071E3]/[0.04] dark:bg-[#2997FF]/[0.06]' : ''
                   }`}
                 >
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                      n.is_read ? 'bg-transparent' : 'bg-blue-600 dark:bg-blue-400'
+                      n.is_read ? 'bg-transparent' : 'bg-[#0071E3] dark:bg-[#2997FF]'
                     }`}
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded border border-neutral-200 bg-neutral-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]">
                         {NOTIFICATION_KIND_LABEL[n.kind]}
                       </span>
                       <span

@@ -2,6 +2,21 @@
 
 Tài liệu ghi nhận các thay đổi chính của dự án **VAHA Market**.
 
+## [2.1.4]
+
+### Thiết kế lại giao diện phong cách Apple Store tối giản
+- **Bảng màu & Typography đồng bộ** (`tailwind.config.js`, `src/index.css`, `index.html`, `public/theme-init.js`, `ThemeContext.tsx`, `manifest.webmanifest`):
+  - Chế độ Sáng dùng nền `#FBFBFD`, bề mặt `#F5F5F7`, chữ đen than `#1D1D1F`; chế độ Tối dùng nền `#000000`, bề mặt `#161617`, chữ `#F5F5F7`.
+  - Chuẩn hóa một màu nhấn duy nhất `#0071E3` (`#2997FF` trên nền tối), nén tracking tiêu đề (`-0.03em`), viền siêu mảnh thay cho khung dày hay đổ bóng nặng, bo góc lớn (`rounded-2xl`, `rounded-3xl`, `rounded-full`).
+- **Thanh điều hướng kính mờ & Chân trang** (`Navbar.tsx`, `Layout.tsx`, `NotificationBell.tsx`):
+  - Navbar kính mờ (`backdrop-blur-xl`), loại bỏ huy hiệu dư thừa và icon nhiều màu; giữ nguyên bố cục gọn trên màn hình nhỏ và quy tắc chấm thông báo chỉ hiện khi có thông báo chưa đọc.
+  - Mở rộng khoảng trắng trang chính và chân trang trên nền `#F5F5F7` / `#161617`.
+- **Trưng bày sản phẩm thoáng sạch** (`Home.tsx`, `ListingDetail.tsx`, `SellerProfile.tsx`, `Skeletons.tsx`):
+  - Tinh giản `ListingCard`: bỏ nhãn dán đè lên ảnh, bỏ thẻ giảm giá đỏ và hai dòng dấu tích xanh lặp lại; mở rộng khoảng cách lưới ảnh để ảnh sản phẩm nổi bật tự nhiên.
+  - Trang chi tiết `ListingDetail`: thư viện ảnh bo góc lớn `rounded-3xl` trên nền tương phản sạch, chuyển tab dạng viên thuốc, bảng giá và khung đặt mua tinh gọn.
+- **Đồng bộ thành phần phụ & trang thứ cấp** (`ui.tsx`, `PriceTag.tsx`, `PriceBreakdown.tsx`, `BuyerProtectionSteps.tsx`, `ModBadge.tsx`, `BuyDialog.tsx`, `SellerTermsModal.tsx`, `ReportListingModal.tsx`, `Support.tsx`, `Transparency.tsx`, `Terms.tsx`, `Messages.tsx`, `Orders.tsx`, `SavedListings.tsx`, `Notifications.tsx`, `public/sw.js`):
+  - Cập nhật hộp thoại kính mờ, nhãn trạng thái dịu mắt, thông báo nổi và trang ngoại tuyến `v214` theo cùng ngôn ngữ thiết kế.
+
 ## [2.1.3]
 
 ### Vá bảo mật toàn diện, chống lạm dụng & ổn định giao diện sau kiểm toán

@@ -33,30 +33,26 @@ export default function PriceBreakdown({
         : `${formatVND(buyerFee)} (${ratePct}%${feePayer === 'SPLIT' ? ' chia đôi' : ''})`;
 
   return (
-    <dl className="divide-y divide-neutral-200 rounded-md border border-neutral-200 bg-neutral-50 text-sm tabular-nums dark:divide-neutral-800 dark:border-neutral-800 dark:bg-neutral-950">
-      <div className="flex justify-between gap-3 px-3 py-2">
-        <dt className="text-neutral-600 dark:text-neutral-400">Giá sản phẩm</dt>
-        <dd className="font-medium text-neutral-900 dark:text-neutral-100">{formatVND(listPrice)}</dd>
+    <dl className="divide-y divide-black/[0.06] rounded-2xl border border-black/[0.06] bg-white text-sm tabular-nums dark:divide-white/[0.08] dark:border-white/[0.08] dark:bg-black/40">
+      <div className="flex justify-between gap-3 px-4 py-2.5">
+        <dt className="text-[#6E6E73] dark:text-[#86868B]">Giá sản phẩm</dt>
+        <dd className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{formatVND(listPrice)}</dd>
       </div>
-      <div className="flex justify-between gap-3 px-3 py-2">
-        <dt className="text-neutral-600 dark:text-neutral-400">Phí trung gian</dt>
-        <dd
-          className={`text-right font-medium ${
-            buyerFee <= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-neutral-900 dark:text-neutral-100'
-          }`}
-        >
+      <div className="flex justify-between gap-3 px-4 py-2.5">
+        <dt className="text-[#6E6E73] dark:text-[#86868B]">Phí trung gian</dt>
+        <dd className="text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
           <div>{feeLabel}</div>
           {isFeeCapped && feeCapVnd && feeCapVnd > 0 && (
-            <div className="text-[11px] font-normal text-emerald-700 dark:text-emerald-400">
+            <div className="text-[11px] font-normal text-[#6E6E73] dark:text-[#86868B]">
               Áp trần phí tối đa {formatVND(feeCapVnd)}
               {feeSavedAmount && feeSavedAmount > 0 ? ` (tiết kiệm ${formatVND(feeSavedAmount)})` : ''}
             </div>
           )}
         </dd>
       </div>
-      <div className="flex justify-between gap-3 px-3 py-2.5">
-        <dt className="font-semibold text-neutral-950 dark:text-neutral-50">Tổng thanh toán</dt>
-        <dd className="text-base font-semibold text-blue-700 dark:text-blue-400">{formatVND(total)}</dd>
+      <div className="flex justify-between gap-3 px-4 py-3">
+        <dt className="font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">Tổng thanh toán</dt>
+        <dd className="text-base font-semibold tracking-[-0.02em] text-[#0071E3] dark:text-[#2997FF]">{formatVND(total)}</dd>
       </div>
     </dl>
   );

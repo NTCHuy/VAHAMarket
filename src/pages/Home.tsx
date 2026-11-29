@@ -243,44 +243,40 @@ export default function Home() {
     );
   };
 
-  const feeSummary = 'Miễn phí 0%';
-
   return (
-    <div className="space-y-4">
-      {/* Compact Trust Strip — 1 dòng trạng thái nền tảng, không dùng Hero Banner */}
-      <div className="-mx-4 -mt-5 border-b border-neutral-200 bg-neutral-100 px-4 py-2.5 text-xs text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 sm:-mx-6 sm:-mt-6 sm:px-6">
-        <div className="mx-auto flex flex-col gap-1.5 lg:flex-row lg:items-center lg:justify-between">
-          <p className="leading-snug">
-            <strong className="font-semibold text-neutral-900 dark:text-neutral-100">VAHA Market</strong> — Sàn trung gian <strong>0% phí</strong> · Hội người Việt nghiện tai nghe.
+    <div className="space-y-6">
+      {/* Tiêu đề tối giản phong cách Apple Store */}
+      <header className="space-y-2 pb-1">
+        <h1 className="text-2xl font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-3xl">
+          VAHA Market
+        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-sm text-[#6E6E73] dark:text-[#86868B]">
+          <p className="leading-relaxed">
+            Sàn trung gian âm thanh <span className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">0% phí</span> của cộng đồng ·{' '}
+            <span className="tabular-nums">{total} sản phẩm đang mở bán</span>
           </p>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums text-neutral-600 dark:text-neutral-400">
-            <span className="font-medium text-neutral-900 dark:text-neutral-100">{total} tin đang bán</span>
-            <span aria-hidden="true">·</span>
-            <span className={feeBp < 500 ? 'font-medium text-emerald-700 dark:text-emerald-400' : ''}>{feeSummary}</span>
-            <span aria-hidden="true">·</span>
-            <Link to="/transparency" className="font-medium text-blue-700 hover:underline dark:text-blue-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium">
+            <Link to="/transparency" className="transition-colors hover:text-[#0071E3] hover:underline dark:hover:text-[#2997FF]">
               Minh bạch
             </Link>
-            <span aria-hidden="true">·</span>
-            <Link to="/support" className="font-medium text-rose-600 hover:underline dark:text-rose-400">
+            <Link to="/support" className="transition-colors hover:text-[#0071E3] hover:underline dark:hover:text-[#2997FF]">
               Ủng hộ
             </Link>
-            <span aria-hidden="true">·</span>
-            <Link to="/terms" className="font-medium text-blue-700 hover:underline dark:text-blue-400">
+            <Link to="/terms" className="transition-colors hover:text-[#0071E3] hover:underline dark:hover:text-[#2997FF]">
               Điều khoản
             </Link>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Thanh tìm kiếm & lọc ngang hàng mật độ cao */}
-      <section className="space-y-2.5" aria-label="Tìm kiếm và bộ lọc">
+      {/* Thanh tìm kiếm & bộ lọc tinh gọn */}
+      <section className="space-y-3.5" aria-label="Tìm kiếm và bộ lọc">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-full min-w-0 sm:min-w-[220px] sm:flex-1">
-            <Search size={16} strokeWidth={1.75} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
+          <div className="relative w-full min-w-0 sm:min-w-[240px] sm:flex-1">
+            <Search size={16} strokeWidth={1.75} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#86868B]" />
             <input
               type="search"
-              className="input h-9 pl-9"
+              className="input h-10 rounded-full pl-10 pr-4"
               placeholder="Tìm tai nghe, DAC/Amp, thương hiệu..."
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
@@ -289,7 +285,7 @@ export default function Home() {
           </div>
 
           <select
-            className="input h-9 min-w-0 flex-1 sm:w-auto sm:flex-none sm:min-w-[140px]"
+            className="input h-10 min-w-0 flex-1 rounded-full px-4 sm:w-auto sm:flex-none sm:min-w-[145px]"
             value={province}
             onChange={(e) => setParam('province', e.target.value)}
             aria-label="Khu vực"
@@ -301,7 +297,7 @@ export default function Home() {
           </select>
 
           <select
-            className="input h-9 min-w-0 flex-1 sm:w-auto sm:flex-none sm:min-w-[130px]"
+            className="input h-10 min-w-0 flex-1 rounded-full px-4 sm:w-auto sm:flex-none sm:min-w-[135px]"
             value={sort}
             onChange={(e) => setParam('sort', e.target.value)}
             aria-label="Sắp xếp"
@@ -313,7 +309,7 @@ export default function Home() {
 
           <button
             type="button"
-            className={`btn-secondary h-9 px-3 text-xs ${extraFilterCount > 0 ? 'border-blue-600 text-blue-700 dark:border-blue-500 dark:text-blue-400' : ''}`}
+            className={`btn-secondary h-10 px-4 text-xs ${extraFilterCount > 0 ? 'border-[#0071E3] text-[#0071E3] dark:border-[#2997FF] dark:text-[#2997FF]' : ''}`}
             onClick={() => setShowMoreFilters((v) => !v)}
             aria-expanded={showMoreFilters}
           >
@@ -322,14 +318,14 @@ export default function Home() {
           </button>
 
           {activeFilters > 0 && (
-            <button type="button" className="btn-ghost h-9 px-2.5 text-xs" onClick={clearFilters}>
+            <button type="button" className="btn-ghost h-10 px-3 text-xs" onClick={clearFilters}>
               <X size={14} strokeWidth={1.75} /> Xóa lọc
             </button>
           )}
         </div>
 
-        {/* Dải nút lọc danh mục ngang */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        {/* Dải nút lọc danh mục */}
+        <div className="flex flex-wrap items-center gap-2">
           {QUICK_CATEGORIES.map((c) => {
             const active = category === c.id;
             return (
@@ -337,10 +333,10 @@ export default function Home() {
                 key={c.id || 'all'}
                 type="button"
                 onClick={() => setParam('category', c.id)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active
-                    ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
-                    : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                    ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                    : 'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#ECECF0] dark:bg-[#161617] dark:text-[#F5F5F7] dark:hover:bg-[#2A2A2D]'
                 }`}
               >
                 {c.label}
@@ -348,7 +344,7 @@ export default function Home() {
             );
           })}
           <select
-            className="h-[26px] rounded-md border border-neutral-200 bg-white px-2 text-xs text-neutral-600 focus:border-blue-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+            className="h-[30px] rounded-full border border-black/[0.08] bg-white px-3 text-xs text-[#6E6E73] focus:border-[#0071E3] dark:border-white/[0.10] dark:bg-[#161617] dark:text-[#A1A1A6] dark:focus:border-[#2997FF]"
             value={QUICK_CATEGORIES.some((c) => c.id === category) ? '' : category}
             onChange={(e) => setParam('category', e.target.value)}
             aria-label="Danh mục khác"
@@ -361,9 +357,9 @@ export default function Home() {
         </div>
 
         {/* Lọc nhanh tầm giá & từ khóa phổ biến */}
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-neutral-500 dark:text-neutral-400">Tầm giá:</span>
+            <span className="text-[#6E6E73] dark:text-[#86868B]">Tầm giá:</span>
             {QUICK_PRICE_RANGES.map((r) => {
               const active = min === r.min && max === r.max;
               return (
@@ -371,10 +367,10 @@ export default function Home() {
                   key={r.id}
                   type="button"
                   onClick={() => applyPriceRange(r.min, r.max)}
-                  className={`rounded-md border px-2 py-0.5 text-xs font-medium tabular-nums transition-colors ${
+                  className={`rounded-full border px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
                     active
-                      ? 'border-blue-700 bg-blue-50 text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                      : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800'
+                      ? 'border-[#0071E3]/30 bg-[#0071E3]/10 text-[#0071E3] dark:border-[#2997FF]/35 dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
+                      : 'border-black/[0.06] bg-white text-[#6E6E73] hover:text-[#1D1D1F] dark:border-white/[0.08] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   {r.label}
@@ -384,8 +380,8 @@ export default function Home() {
           </div>
           {!q && (
             <div className="hidden flex-wrap items-center gap-1.5 sm:flex">
-              <span className="text-neutral-400 dark:text-neutral-600">|</span>
-              <span className="text-neutral-500 dark:text-neutral-400">Tìm nhanh:</span>
+              <span className="text-black/[0.15] dark:text-white/[0.15]">|</span>
+              <span className="text-[#6E6E73] dark:text-[#86868B]">Tìm nhanh:</span>
               {POPULAR_KEYWORDS.map((kw) => (
                 <button
                   key={kw}
@@ -394,7 +390,7 @@ export default function Home() {
                     setSearchText(kw);
                     setParam('q', kw);
                   }}
-                  className="rounded-md px-1.5 py-0.5 text-xs text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+                  className="rounded-full px-2.5 py-1 text-xs text-[#6E6E73] transition-colors hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]"
                 >
                   {kw}
                 </button>
@@ -405,7 +401,7 @@ export default function Home() {
 
         {/* Bộ lọc mở rộng (tình trạng, hộp, khoảng giá) */}
         {showMoreFilters && (
-          <div className="grid grid-cols-2 gap-2 rounded-lg border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900 sm:grid-cols-4">
+          <div className="card grid grid-cols-2 gap-3 p-4 sm:grid-cols-4">
             <select className="input h-9 text-xs" value={condition} onChange={(e) => setParam('condition', e.target.value)} aria-label="Tình trạng">
               <option value="">Mọi tình trạng</option>
               {LISTING_CONDITIONS.map((c) => (
@@ -440,8 +436,8 @@ export default function Home() {
 
       {/* Thanh theo dõi từ khóa nhanh khi người dùng đang tìm kiếm */}
       {q.trim().length >= 2 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-blue-200/80 bg-blue-50/70 px-3.5 py-2 text-xs dark:border-blue-900/60 dark:bg-blue-950/30">
-          <span className="text-neutral-700 dark:text-neutral-200">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#0071E3]/15 bg-[#0071E3]/[0.05] px-4 py-3 text-xs dark:border-[#2997FF]/20 dark:bg-[#2997FF]/10">
+          <span className="text-[#1D1D1F] dark:text-[#F5F5F7]">
             Muốn nhận thông báo tự động khi có tin mới khớp{' '}
             <strong className="font-semibold">&ldquo;{q.trim()}&rdquo;</strong>?
           </span>
@@ -455,7 +451,7 @@ export default function Home() {
               return (
                 <Link
                   to="/alerts"
-                  className="inline-flex items-center gap-1 font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                  className="inline-flex items-center gap-1 font-semibold text-[#0071E3] hover:underline dark:text-[#2997FF]"
                 >
                   <Check size={13} /> Đã lưu từ khóa · Quản lý
                 </Link>
@@ -492,7 +488,7 @@ export default function Home() {
                       });
                     }
                   }}
-                  className="btn-secondary h-7 px-2.5 text-xs font-medium"
+                  className="btn-secondary h-8 px-3 text-xs font-medium"
                 >
                   {savingHere ? <Loader2 size={12} className="animate-spin" /> : <Bell size={12} />}
                   {user ? 'Theo dõi từ khóa này' : 'Đăng nhập để theo dõi'}
@@ -510,20 +506,20 @@ export default function Home() {
         ) : error ? (
           <Alert kind="error">{error}</Alert>
         ) : items.length === 0 ? (
-          <div className="card px-4 py-12 text-center text-sm text-neutral-600 dark:text-neutral-400">
+          <div className="card px-4 py-14 text-center text-sm text-[#6E6E73] dark:text-[#86868B]">
             {q || activeFilters ? 'Không tìm thấy sản phẩm phù hợp.' : 'Chưa có sản phẩm nào đang bán.'}
           </div>
         ) : (
           <>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
               {items.map((l) => (
                 <ListingCard key={l.id} listing={l} feeBp={feeBp} feeCapVnd={feeCapVnd} />
               ))}
             </ul>
 
             {items.length < total && (
-              <div className="mt-6 flex justify-center">
-                <button type="button" className="btn-secondary" onClick={loadMore} disabled={loadingMore}>
+              <div className="mt-8 flex justify-center">
+                <button type="button" className="btn-secondary px-6" onClick={loadMore} disabled={loadingMore}>
                   {loadingMore && <Loader2 size={15} strokeWidth={1.75} className="animate-spin" />}
                   Xem thêm ({total - items.length} sản phẩm)
                 </button>
@@ -542,27 +538,23 @@ function ListingCard({ listing: l, feeBp, feeCapVnd }: { listing: ListingCardIte
   const saved = isSaved(l.id);
   const dp = getDisplayPrice(l, { isMod, globalBp: feeBp, feeCapVnd });
   const condTag = l.box_status === 'full' ? `${SHORT_CONDITION[l.condition] ?? l.condition} · Đủ hộp` : (SHORT_CONDITION[l.condition] ?? l.condition);
-  const feeSubline = 'Miễn phí 0%';
 
   return (
     <li className="min-w-0">
       <Link
         to={`/listing/${l.id}`}
-        className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-neutral-400 dark:hover:border-neutral-600"
+        className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-black/[0.14] dark:hover:border-white/[0.18]"
       >
-        {/* Khung ảnh 4:3 tràn viền trên */}
-        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+        {/* Khung ảnh 4:3 thoáng sạch, không dán nhãn chồng lên ảnh */}
+        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-white dark:bg-[#0A0A0C]">
           {l.images[0] && (
             <img
               src={cldUrl(l.images[0].url, { width: 520, height: 390, crop: 'fill' })}
               alt={l.title}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           )}
-          <span className="absolute left-2 top-2 max-w-[calc(100%-3rem)] truncate rounded bg-neutral-950/75 px-1.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-[2px]">
-            {condTag}
-          </span>
           <button
             type="button"
             aria-label={saved ? 'Bỏ lưu tin' : 'Lưu tin'}
@@ -571,61 +563,40 @@ function ListingCard({ listing: l, feeBp, feeCapVnd }: { listing: ListingCardIte
               e.stopPropagation();
               void toggleSave(l.id);
             }}
-            className={`absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+            className={`absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
               saved
-                ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-white/30 bg-neutral-950/65 text-white hover:bg-neutral-950/85'
+                ? 'bg-[#0071E3] text-white'
+                : 'bg-white/80 text-[#1D1D1F] hover:bg-white dark:bg-black/55 dark:text-white dark:hover:bg-black/75'
             }`}
           >
             <Bookmark size={14} strokeWidth={1.9} className={saved ? 'fill-current' : ''} />
           </button>
         </div>
 
-        {/* Thân thẻ 4 tầng thông tin: luôn căn thẳng hàng ngang nhau */}
-        <div className="flex flex-1 flex-col p-2.5 sm:p-3">
-          {/* Tầng 1: Khóa cứng chiều cao 2 dòng */}
-          <p className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-snug text-neutral-950 dark:text-neutral-100">
+        {/* Thân thẻ tối giản: Tiêu đề + Giá + Tình trạng + Người bán */}
+        <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+          <p className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
             {l.title}
           </p>
 
-          {/* Tầng 2: Giá bán + dòng phụ phí */}
-          <div className="mt-1.5">
-            <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
-              <span className="text-sm font-semibold tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-base">
-                {formatVND(dp.display)}
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-base">
+              {formatVND(dp.display)}
+            </span>
+            {dp.strike && (
+              <span className="text-xs text-[#86868B] line-through">
+                {formatVND(dp.strike)}
               </span>
-              {dp.strike && (
-                <span className="text-[11px] text-neutral-400 line-through dark:text-neutral-500 sm:text-xs">
-                  {formatVND(dp.strike)}
-                </span>
-              )}
-              {dp.percent > 0 && (
-                <span className="rounded bg-red-600 px-1 py-0.5 text-[10px] font-semibold leading-none text-white">
-                  −{dp.percent}%
-                </span>
-              )}
-            </div>
-            <p className="mt-0.5 truncate text-[11px] text-neutral-500 dark:text-neutral-400">{feeSubline}</p>
-          </div>
-
-          {/* Tầng 3: 2 dòng xác thực gọn gàng, không tụt hay cắt chữ trên mobile */}
-          <div className="mt-2 space-y-0.5 pb-2.5 text-[11px] font-medium leading-tight text-emerald-700 dark:text-emerald-400 sm:text-xs">
-            <div className="flex items-center gap-1 min-w-0">
-              <Check size={12} strokeWidth={2.25} className="shrink-0" />
-              <span className="truncate">Đã đối chiếu FB &amp; NH</span>
-            </div>
-            {l.verification_image_url && (
-              <div className="flex items-center gap-1 min-w-0">
-                <Check size={12} strokeWidth={2.25} className="shrink-0" />
-                <span className="truncate">Ảnh viết tay</span>
-              </div>
             )}
           </div>
 
-          {/* Tầng 4: Chân thẻ đẩy sát đáy bằng mt-auto */}
-          <div className="mt-auto flex items-center justify-between gap-2 border-t border-neutral-100 pt-2 text-[11px] text-neutral-500 dark:border-neutral-800 dark:text-neutral-400 sm:text-xs">
+          <p className="mt-1.5 mb-3 truncate text-xs text-[#6E6E73] dark:text-[#86868B]">
+            {condTag}
+          </p>
+
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[11px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#86868B] sm:text-xs">
             <div className="flex min-w-0 items-center gap-1.5">
-              <span className="min-w-0 truncate font-medium text-neutral-700 dark:text-neutral-300">
+              <span className="min-w-0 truncate font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {l.profiles?.display_name ?? 'Thành viên VAHA'}
               </span>
               <RatingSummaryBadge

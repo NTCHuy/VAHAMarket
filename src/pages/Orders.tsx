@@ -77,10 +77,10 @@ export default function Orders() {
 
       <NotificationHint />
 
-      <div role="tablist" className="grid grid-cols-2 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-1">
+      <div role="tablist" className="grid grid-cols-2 rounded-full border border-black/[0.06] bg-[#F5F5F7] p-1 dark:border-white/[0.08] dark:bg-[#161617]">
         {([['buy', 'Đơn mua'], ['sell', 'Đơn bán']] as const).map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} onClick={() => setParam('tab', id, 'buy')}
-            className={`inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors ${tab === id ? 'bg-brand-700 text-white' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition-colors ${tab === id ? 'bg-white text-[#1D1D1F] dark:bg-[#2A2A2D] dark:text-[#F5F5F7]' : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:text-[#F5F5F7]'}`}>
             {label}
             <CountBadge count={id === 'buy' ? alerts.buy : alerts.sell} />
           </button>
@@ -90,7 +90,7 @@ export default function Orders() {
       <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
         {ORDER_FILTERS.map((f) => (
           <button key={f.id} type="button" onClick={() => setParam('status', f.id, 'all')}
-            className={`shrink-0 rounded-md border px-3 py-1 text-xs font-medium ${filter.id === f.id ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/40 text-brand-800 dark:text-brand-300' : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800'}`}>
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${filter.id === f.id ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'}`}>
             {f.label}
           </button>
         ))}

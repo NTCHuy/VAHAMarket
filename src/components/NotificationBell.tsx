@@ -49,11 +49,11 @@ export default function NotificationBell() {
         aria-label={dbUnreadCount > 0 ? `Hộp thông báo (${dbUnreadCount} chưa đọc)` : 'Hộp thông báo'}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+        className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7]"
       >
         <Bell size={16} strokeWidth={1.75} />
         {dbUnreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold leading-none tabular-nums text-white">
+          <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0071E3] px-1 text-[10px] font-semibold leading-none tabular-nums text-white">
             {dbUnreadCount > 99 ? '99+' : dbUnreadCount}
           </span>
         )}
@@ -63,10 +63,10 @@ export default function NotificationBell() {
         <div
           role="dialog"
           aria-label="Thông báo gần đây"
-          className="fixed inset-x-3 top-16 z-50 overflow-hidden rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-1.5 sm:w-96"
+          className="fixed inset-x-3 top-16 z-50 overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 backdrop-blur-xl dark:border-white/[0.10] dark:bg-[#161617]/95 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-96"
         >
-          <div className="flex items-center justify-between gap-2 border-b border-neutral-100 px-3.5 py-2.5 dark:border-neutral-800">
-            <span className="text-sm font-semibold text-neutral-950 dark:text-neutral-50">
+          <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] px-4 py-3 dark:border-white/[0.08]">
+            <span className="text-sm font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Thông báo {dbUnreadCount > 0 ? `(${dbUnreadCount})` : ''}
             </span>
             <div className="flex items-center gap-2">
@@ -74,7 +74,7 @@ export default function NotificationBell() {
                 <button
                   type="button"
                   onClick={() => void markRead(null)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
                 >
                   <CheckCheck size={13} /> Đọc tất cả
                 </button>
@@ -91,10 +91,10 @@ export default function NotificationBell() {
                         : 'Tắt thông báo trình duyệt'
                       : 'Bật thông báo đẩy nền (nhận ngay cả khi đóng tab)'
                   }
-                  className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-medium disabled:opacity-60 ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors disabled:opacity-60 ${
                     browserEnabled
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-300'
-                      : 'border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                      ? 'border-[#0071E3]/25 bg-[#0071E3]/[0.08] text-[#0071E3] dark:border-[#2997FF]/30 dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
+                      : 'border-black/[0.08] text-[#6E6E73] hover:bg-black/[0.04] dark:border-white/[0.12] dark:text-[#A1A1A6] dark:hover:bg-white/[0.06]'
                   }`}
                 >
                   {pushBusy ? (
@@ -110,13 +110,13 @@ export default function NotificationBell() {
             </div>
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800">
+          <div className="max-h-80 overflow-y-auto divide-y divide-black/[0.06] dark:divide-white/[0.08]">
             {dbLoading && previewItems.length === 0 ? (
-              <div className="flex items-center justify-center py-8 text-xs text-neutral-500">
+              <div className="flex items-center justify-center py-8 text-xs text-[#6E6E73]">
                 <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Đang tải...
               </div>
             ) : previewItems.length === 0 ? (
-              <div className="px-4 py-8 text-center text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="px-4 py-8 text-center text-xs text-[#6E6E73] dark:text-[#86868B]">
                 Chưa có thông báo nào.
               </div>
             ) : (
@@ -129,30 +129,30 @@ export default function NotificationBell() {
                     setOpen(false);
                     navigate(n.href ?? '/notifications');
                   }}
-                  className={`flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/70 ${
-                    !n.is_read ? 'bg-blue-50/50 dark:bg-blue-950/20' : ''
+                  className={`flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${
+                    !n.is_read ? 'bg-[#0071E3]/[0.04] dark:bg-[#2997FF]/[0.06]' : ''
                   }`}
                 >
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                      n.is_read ? 'bg-transparent' : 'bg-blue-600 dark:bg-blue-400'
+                      n.is_read ? 'bg-transparent' : 'bg-[#0071E3] dark:bg-[#2997FF]'
                     }`}
                     aria-hidden="true"
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
+                      <span className="text-[10px] font-semibold uppercase tracking-wide text-[#0071E3] dark:text-[#2997FF]">
                         {NOTIFICATION_KIND_LABEL[n.kind]}
                       </span>
-                      <span className="text-[10px] tabular-nums text-neutral-400">
+                      <span className="text-[10px] tabular-nums text-[#86868B]">
                         {formatRelativeTime(n.created_at)}
                       </span>
                     </div>
-                    <p className="mt-0.5 line-clamp-1 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                    <p className="mt-0.5 line-clamp-1 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {n.title}
                     </p>
                     {n.body && (
-                      <p className="mt-0.5 line-clamp-2 text-xs text-neutral-600 dark:text-neutral-400">
+                      <p className="mt-0.5 line-clamp-2 text-xs text-[#6E6E73] dark:text-[#86868B]">
                         {n.body}
                       </p>
                     )}
@@ -162,18 +162,18 @@ export default function NotificationBell() {
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-neutral-100 bg-neutral-50/70 px-3.5 py-2 text-xs dark:border-neutral-800 dark:bg-neutral-950/50">
+          <div className="flex items-center justify-between border-t border-black/[0.06] bg-[#F5F5F7]/70 px-4 py-2.5 text-xs dark:border-white/[0.08] dark:bg-black/40">
             <Link
               to="/notifications"
               onClick={() => setOpen(false)}
-              className="font-medium text-blue-700 hover:underline dark:text-blue-400"
+              className="font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
             >
               Xem tất cả thông báo
             </Link>
             <Link
               to="/alerts"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1 font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-neutral-100"
+              className="inline-flex items-center gap-1 font-medium text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]"
             >
               <Search size={12} /> Từ khóa săn kèo
             </Link>

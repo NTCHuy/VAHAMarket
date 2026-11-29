@@ -10,19 +10,19 @@ export default function BannedScreen() {
     <div className="mx-auto my-8 max-w-xl">
       <div
         role="alert"
-        className="rounded-lg border-2 border-red-600 bg-red-50 p-6 text-red-950 dark:border-red-500/80 dark:bg-red-950/60 dark:text-red-50 sm:p-8"
+        className="rounded-3xl border border-red-500/25 bg-red-500/[0.05] p-6 text-[#1D1D1F] dark:border-red-400/25 dark:bg-red-500/10 dark:text-[#F5F5F7] sm:p-8"
       >
         <div className="flex flex-col items-center text-center">
           <ShieldBan size={28} strokeWidth={1.75} className="text-red-600 dark:text-red-400" />
-          <h1 className="mt-4 text-xl font-bold text-red-900 dark:text-red-100 sm:text-2xl">
+          <h1 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-red-700 dark:text-red-300 sm:text-2xl">
             {isBanned ? 'Tài khoản đã bị khóa vĩnh viễn' : 'Thiết bị này bị hạn chế truy cập'}
           </h1>
-          <p className="mt-2 text-sm text-red-800 dark:text-red-200">
+          <p className="mt-2 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
             Quyền đăng tin, đặt mua và sửa tài khoản đã bị tắt để bảo vệ cộng đồng.
           </p>
         </div>
 
-        <div className="mt-5 space-y-3 rounded-lg border border-red-200 bg-white p-4 text-sm text-neutral-900 dark:border-red-900/80 dark:bg-neutral-950/90 dark:text-neutral-100">
+        <div className="mt-5 space-y-3 rounded-2xl border border-black/[0.06] bg-white p-4 text-sm text-[#1D1D1F] dark:border-white/[0.08] dark:bg-black/40 dark:text-[#F5F5F7]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-red-700 dark:text-red-400">Lý do</p>
             <p className="mt-1 whitespace-pre-line font-medium text-neutral-900 dark:text-neutral-100">

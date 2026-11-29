@@ -437,10 +437,10 @@ export default function Messages() {
                   key={key}
                   type="button"
                   onClick={() => setInboxFilter(key)}
-                  className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
                     inboxFilter === key
-                      ? 'border-blue-600 bg-blue-50 text-blue-800 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
-                      : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                      ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                      : 'bg-white text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-black/40 dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   {label}
@@ -468,11 +468,11 @@ export default function Messages() {
                   <Link
                     key={c.id}
                     to={`/messages/${c.id}`}
-                    className={`flex gap-3 p-3 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/60 ${
-                      selected ? 'bg-blue-50/70 dark:bg-blue-950/30' : ''
+                    className={`flex gap-3 p-3.5 transition-colors hover:bg-black/[0.03] dark:hover:bg-white/[0.04] ${
+                      selected ? 'bg-[#0071E3]/[0.06] dark:bg-[#2997FF]/10' : ''
                     }`}
                   >
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-800">
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-black/[0.06] bg-white dark:border-white/[0.08] dark:bg-black/40">
                       {c.listing.image ? (
                         <img
                           src={cldUrl(c.listing.image, { width: 120, height: 120, crop: 'fill' })}
@@ -640,36 +640,36 @@ export default function Messages() {
                 {/* Thẻ sản phẩm đính kèm */}
                 <Link
                   to={`/listing/${detail.listing.id}`}
-                  className="flex items-center justify-between gap-3 rounded-md border border-neutral-200 bg-neutral-50 px-3 py-2 transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-neutral-700"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white px-3.5 py-2.5 transition-colors hover:border-black/[0.14] dark:border-white/[0.08] dark:bg-black/40 dark:hover:border-white/[0.16]"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     {detail.listing.images?.[0]?.url && (
                       <img
                         src={cldUrl(detail.listing.images[0].url, { width: 96, height: 96, crop: 'fill' })}
                         alt=""
-                        className="h-10 w-10 shrink-0 rounded object-cover"
+                        className="h-10 w-10 shrink-0 rounded-xl object-cover"
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                      <p className="truncate text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                         {detail.listing.title}
                       </p>
                       <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs tabular-nums">
-                        <span className="font-semibold text-blue-700 dark:text-blue-400">
+                        <span className="font-semibold text-[#0071E3] dark:text-[#2997FF]">
                           {formatVND(detail.listing.price)}
                         </span>
-                        <span className="rounded bg-neutral-200/80 px-1.5 py-0.5 text-[10px] font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+                        <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[10px] font-medium text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]">
                           {LISTING_STATUS_TEXT[detail.listing.status] ?? detail.listing.status}
                         </span>
                       </div>
                     </div>
                   </div>
-                  <ExternalLink size={14} className="shrink-0 text-neutral-400" />
+                  <ExternalLink size={14} className="shrink-0 text-[#86868B]" />
                 </Link>
 
                 {/* Nhắc nhở an toàn giao dịch */}
-                <div className="flex items-center gap-2 rounded-md border border-blue-200/80 bg-blue-50/70 px-3 py-1.5 text-[11px] text-blue-900 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-blue-200">
-                  <ShieldCheck size={14} className="shrink-0 text-blue-700 dark:text-blue-400" />
+                <div className="flex items-center gap-2 rounded-2xl border border-[#0071E3]/15 bg-[#0071E3]/[0.05] px-3.5 py-2 text-[11px] text-[#1D1D1F] dark:border-[#2997FF]/20 dark:bg-[#2997FF]/10 dark:text-[#F5F5F7]">
+                  <ShieldCheck size={14} className="shrink-0 text-[#0071E3] dark:text-[#2997FF]" />
                   <span>
                     Chỉ thanh toán qua tài khoản trung gian VAHA Market để được bảo vệ. Không chia sẻ SĐT/Zalo hoặc chuyển khoản riêng.
                   </span>

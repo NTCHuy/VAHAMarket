@@ -5,7 +5,6 @@ import {
   Bookmark,
   ChevronDown,
   Download,
-  Heart,
   LogIn,
   LogOut,
   Menu,
@@ -34,10 +33,10 @@ import SellerTermsModal, { hasAcceptedSellerTerms } from './SellerTermsModal';
 import { Avatar } from './ui';
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
+  `inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors ${
     isActive
-      ? 'bg-neutral-100 text-neutral-950 dark:bg-neutral-800 dark:text-neutral-50'
-      : 'text-neutral-600 hover:bg-neutral-100/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/70 dark:hover:text-neutral-50'
+      ? 'bg-black/[0.06] text-[#1D1D1F] dark:bg-white/[0.10] dark:text-[#F5F5F7]'
+      : 'text-[#6E6E73] hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F5F7]'
   }`;
 
 const THEME_LABEL: Record<ThemeMode, string> = {
@@ -55,7 +54,7 @@ function ThemeToggleButton({ className = '' }: { className?: string }) {
       onClick={cycleTheme}
       title={THEME_LABEL[theme]}
       aria-label={THEME_LABEL[theme]}
-      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 ${className}`}
+      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7] ${className}`}
     >
       <Icon size={16} strokeWidth={1.75} />
     </button>
@@ -135,14 +134,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-14 border-b border-neutral-200 bg-white/95 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/95">
+      <header className="sticky top-0 z-40 h-14 border-b border-black/[0.06] bg-[#FBFBFD]/80 backdrop-blur-xl backdrop-saturate-150 dark:border-white/[0.08] dark:bg-[#000000]/75">
         <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
-          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 tracking-tight text-neutral-950 dark:text-neutral-50">
-            <img src="/logo.png" alt="VAHA Market" className="h-7 w-7 shrink-0 rounded-md object-cover" />
-            <span className="whitespace-nowrap text-sm font-bold tracking-wider">VAHA MARKET</span>
-            <span className="hidden rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 xl:inline-block">
-              0% PHÍ
-            </span>
+          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2 text-[#1D1D1F] dark:text-[#F5F5F7]">
+            <img src="/logo.png" alt="VAHA Market" className="h-7 w-7 shrink-0 rounded-lg object-cover" />
+            <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-0.03em]">VAHA Market</span>
           </Link>
 
           <nav className="ml-2 hidden items-center gap-0.5 lg:flex">
@@ -166,7 +162,7 @@ export default function Navbar() {
               Minh bạch
             </NavLink>
             <NavLink to="/support" className={navLinkClass}>
-              <Heart size={14} strokeWidth={1.9} className="text-rose-500" /> Ủng hộ
+              Ủng hộ
             </NavLink>
             {isAdmin && (
               <NavLink to="/admin" className={navLinkClass}>
@@ -175,17 +171,17 @@ export default function Navbar() {
             )}
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-1.5">
             {user && (
               <Link
                 to="/messages"
                 title={chatUnread > 0 ? `Hộp thư (${chatUnread} chưa đọc)` : 'Hộp thư'}
                 aria-label={chatUnread > 0 ? `Hộp thư (${chatUnread} chưa đọc)` : 'Hộp thư'}
-                className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 lg:hidden"
+                className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7] lg:hidden"
               >
                 <MessageSquare size={16} strokeWidth={1.75} />
                 {chatUnread > 0 && (
-                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold leading-none tabular-nums text-white">
+                  <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#0071E3] px-1 text-[10px] font-semibold leading-none tabular-nums text-white">
                     {chatUnread > 99 ? '99+' : chatUnread}
                   </span>
                 )}
@@ -196,11 +192,11 @@ export default function Navbar() {
                 to="/saved"
                 title={priceDropCount > 0 ? `Tin đã lưu (${priceDropCount} tin giảm giá)` : `Tin đã lưu (${savedCount})`}
                 aria-label="Tin đã lưu"
-                className="relative hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 sm:inline-flex"
+                className="relative hidden h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.10] dark:hover:text-[#F5F5F7] sm:inline-flex"
               >
-                <Bookmark size={16} strokeWidth={1.75} className={savedCount > 0 ? 'text-blue-600 dark:text-blue-400' : ''} />
+                <Bookmark size={16} strokeWidth={1.75} className={savedCount > 0 ? 'text-[#0071E3] dark:text-[#2997FF]' : ''} />
                 {priceDropCount > 0 && (
-                  <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                  <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#0071E3] dark:bg-[#2997FF]" aria-hidden="true" />
                 )}
               </Link>
             )}
@@ -212,7 +208,7 @@ export default function Navbar() {
                 type="button"
                 onClick={handleSellClick}
                 aria-label="Đăng bán"
-                className="btn-primary inline-flex h-8 w-8 shrink-0 whitespace-nowrap px-0 text-xs sm:w-auto sm:px-3"
+                className="btn-primary inline-flex h-8 w-8 shrink-0 whitespace-nowrap px-0 text-xs sm:w-auto sm:px-3.5"
               >
                 <Plus size={15} strokeWidth={2} />
                 <span className="hidden sm:inline">Đăng bán</span>
@@ -220,7 +216,7 @@ export default function Navbar() {
             )}
 
             {loading ? (
-              <span className="h-8 w-8 animate-pulse rounded-full bg-neutral-100 dark:bg-neutral-800" />
+              <span className="h-8 w-8 animate-pulse rounded-full bg-black/[0.06] dark:bg-white/[0.10]" />
             ) : user ? (
               <div ref={menuRef} className="relative hidden lg:block">
                 <button
@@ -228,37 +224,37 @@ export default function Navbar() {
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-haspopup="menu"
                   aria-expanded={menuOpen}
-                  className="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                  className="flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
                 >
                   <Avatar name={displayName} url={profile?.avatar_url ?? null} size={28} />
-                  <ChevronDown size={14} strokeWidth={1.75} className="text-neutral-400" />
+                  <ChevronDown size={14} strokeWidth={1.75} className="text-[#86868B]" />
                 </button>
                 {menuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-1.5 w-56 overflow-hidden rounded-lg border border-neutral-200 bg-white py-1 dark:border-neutral-800 dark:bg-neutral-900"
+                    className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-black/[0.08] bg-white/95 py-1.5 backdrop-blur-xl dark:border-white/[0.10] dark:bg-[#161617]/95"
                   >
-                    <div className="border-b border-neutral-100 px-3 py-2 dark:border-neutral-800">
-                      <p className="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">{displayName}</p>
-                      <p className="truncate text-xs text-neutral-500 dark:text-neutral-400">{user.email}</p>
+                    <div className="border-b border-black/[0.06] px-3.5 py-2.5 dark:border-white/[0.08]">
+                      <p className="truncate text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{displayName}</p>
+                      <p className="truncate text-xs text-[#6E6E73] dark:text-[#86868B]">{user.email}</p>
                     </div>
                     <Link
                       role="menuitem"
                       to={`/u/${user.id}`}
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <Store size={15} strokeWidth={1.75} className="text-neutral-400" /> Trang cá nhân
+                      <Store size={15} strokeWidth={1.75} className="text-[#86868B]" /> Trang cá nhân
                     </Link>
                     <Link
                       role="menuitem"
                       to="/saved"
-                      className="flex items-center justify-between gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <span className="flex items-center gap-2">
-                        <Bookmark size={15} strokeWidth={1.75} className="text-neutral-400" /> Tin đã lưu
+                      <span className="flex items-center gap-2.5">
+                        <Bookmark size={15} strokeWidth={1.75} className="text-[#86868B]" /> Tin đã lưu
                       </span>
                       {savedCount > 0 && (
-                        <span className="rounded bg-neutral-100 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                        <span className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium tabular-nums text-[#6E6E73] dark:bg-white/[0.10] dark:text-[#A1A1A6]">
                           {savedCount}
                         </span>
                       )}
@@ -266,13 +262,13 @@ export default function Navbar() {
                     <Link
                       role="menuitem"
                       to="/notifications"
-                      className="flex items-center justify-between gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center justify-between gap-2 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <span className="flex items-center gap-2">
-                        <Bell size={15} strokeWidth={1.75} className="text-neutral-400" /> Thông báo
+                      <span className="flex items-center gap-2.5">
+                        <Bell size={15} strokeWidth={1.75} className="text-[#86868B]" /> Thông báo
                       </span>
                       {dbUnreadCount > 0 && (
-                        <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-white">
+                        <span className="rounded-full bg-[#0071E3] px-2 py-0.5 text-[11px] font-medium tabular-nums text-white">
                           {dbUnreadCount}
                         </span>
                       )}
@@ -280,23 +276,23 @@ export default function Navbar() {
                     <Link
                       role="menuitem"
                       to="/alerts"
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <Search size={15} strokeWidth={1.75} className="text-neutral-400" /> Từ khóa săn kèo
+                      <Search size={15} strokeWidth={1.75} className="text-[#86868B]" /> Từ khóa săn kèo
                     </Link>
                     <Link
                       role="menuitem"
                       to="/my-listings"
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <Tag size={15} strokeWidth={1.75} className="text-neutral-400" /> Tin của tôi
+                      <Tag size={15} strokeWidth={1.75} className="text-[#86868B]" /> Tin của tôi
                     </Link>
                     <Link
                       role="menuitem"
                       to="/settings"
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-sm text-[#1D1D1F] transition-colors hover:bg-black/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                     >
-                      <Settings size={15} strokeWidth={1.75} className="text-neutral-400" /> Cài đặt
+                      <Settings size={15} strokeWidth={1.75} className="text-[#86868B]" /> Cài đặt
                     </Link>
                     {canInstall && (
                       <button
@@ -306,7 +302,7 @@ export default function Navbar() {
                           setMenuOpen(false);
                           void promptInstall();
                         }}
-                        className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-blue-700 hover:bg-neutral-50 dark:text-blue-400 dark:hover:bg-neutral-800"
+                        className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm text-[#0071E3] transition-colors hover:bg-black/[0.04] dark:text-[#2997FF] dark:hover:bg-white/[0.06]"
                       >
                         <Download size={15} strokeWidth={1.75} /> Cài ứng dụng
                       </button>
@@ -315,15 +311,15 @@ export default function Navbar() {
                       role="menuitem"
                       type="button"
                       onClick={handleSignOut}
-                      className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-50 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                      className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-sm text-[#6E6E73] transition-colors hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F5F7]"
                     >
-                      <LogOut size={15} strokeWidth={1.75} className="text-neutral-400" /> Đăng xuất
+                      <LogOut size={15} strokeWidth={1.75} /> Đăng xuất
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <button type="button" onClick={handleSignIn} disabled={signingIn} className="btn-secondary hidden h-8 px-3 text-xs lg:inline-flex">
+              <button type="button" onClick={handleSignIn} disabled={signingIn} className="btn-secondary hidden h-8 px-3.5 text-xs lg:inline-flex">
                 <LogIn size={15} strokeWidth={1.75} /> Đăng nhập
               </button>
             )}
@@ -337,29 +333,27 @@ export default function Navbar() {
             >
               {mobileOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
               {!mobileOpen && alerts.total + chatUnread + dbUnreadCount > 0 && (
-                <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-600" aria-hidden="true" />
+                <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-[#0071E3]" aria-hidden="true" />
               )}
             </button>
           </div>
         </div>
 
         {mobileOpen && (
-          <div className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-neutral-200 bg-white px-4 pb-4 pt-2 dark:border-neutral-800 dark:bg-neutral-950 lg:hidden">
+          <div className="max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-black/[0.06] bg-[#FBFBFD]/95 px-4 pb-5 pt-3 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#000000]/95 lg:hidden">
             {!blocked && (
-              <button type="button" onClick={handleSellClick} className="btn-primary mb-2 w-full">
+              <button type="button" onClick={handleSellClick} className="btn-primary mb-3 w-full">
                 <Plus size={16} strokeWidth={1.75} /> Đăng bán
               </button>
             )}
-            <div className="flex flex-col gap-0.5">
+            <div className="flex flex-col gap-1">
               <NavLink to="/" end className={navLinkClass}>Khám phá</NavLink>
               <NavLink to="/transparency" className={navLinkClass}>Minh bạch</NavLink>
-              <NavLink to="/support" className={navLinkClass}>
-                <Heart size={15} strokeWidth={1.9} className="text-rose-500" /> Ủng hộ
-              </NavLink>
+              <NavLink to="/support" className={navLinkClass}>Ủng hộ</NavLink>
               <button
                 type="button"
                 onClick={cycleTheme}
-                className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800 sm:hidden"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[13px] font-medium text-[#6E6E73] transition-colors hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F5F7] sm:hidden"
               >
                 {theme === 'dark' ? (
                   <Moon size={15} strokeWidth={1.75} />
@@ -372,11 +366,11 @@ export default function Navbar() {
               </button>
               {user ? (
                 <>
-                  <div className="my-1 flex items-center gap-2 border-y border-neutral-100 py-2 dark:border-neutral-800">
+                  <div className="my-2 flex items-center gap-2.5 border-y border-black/[0.06] py-2.5 dark:border-white/[0.08]">
                     <Avatar name={displayName} url={profile?.avatar_url ?? null} size={32} />
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-neutral-900 dark:text-neutral-100">{displayName}</p>
-                      <p className="truncate text-xs text-neutral-500 dark:text-neutral-400">{user.email}</p>
+                      <p className="truncate text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{displayName}</p>
+                      <p className="truncate text-xs text-[#6E6E73] dark:text-[#86868B]">{user.email}</p>
                     </div>
                   </div>
                   <NavLink to="/messages" className={navLinkClass}>
@@ -398,7 +392,7 @@ export default function Navbar() {
                     <button
                       type="button"
                       onClick={() => void promptInstall()}
-                      className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-blue-700 hover:bg-neutral-100 dark:text-blue-400 dark:hover:bg-neutral-800"
+                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[13px] font-medium text-[#0071E3] transition-colors hover:bg-black/[0.04] dark:text-[#2997FF] dark:hover:bg-white/[0.06]"
                     >
                       <Download size={15} strokeWidth={1.75} /> Cài ứng dụng
                     </button>
@@ -406,7 +400,7 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-left text-sm font-medium text-neutral-600 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:bg-neutral-800"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-left text-[13px] font-medium text-[#6E6E73] transition-colors hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:bg-white/[0.06] dark:hover:text-[#F5F5F7]"
                   >
                     <LogOut size={15} strokeWidth={1.75} /> Đăng xuất
                   </button>

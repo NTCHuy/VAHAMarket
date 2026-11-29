@@ -1,15 +1,15 @@
 import type { OrderStatus } from '@/types';
 
 export const ORDER_STATUS_META: Record<OrderStatus, { label: string; cls: string }> = {
-  PENDING_PAYMENT: { label: 'Chờ thanh toán', cls: 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' },
-  PAID_HELD: { label: 'Chờ gửi hàng', cls: 'bg-brand-50 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300' },
-  SHIPPED: { label: 'Đang giao', cls: 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300' },
-  COMPLETED: { label: 'Đã nhận hàng', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
-  PAID_OUT: { label: 'Hoàn tất', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' },
-  CANCELLED: { label: 'Đã hủy', cls: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400' },
-  EXPIRED: { label: 'Hết hạn', cls: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400' },
-  DISPUTED: { label: 'Khiếu nại', cls: 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300' },
-  REFUNDED: { label: 'Hoàn tiền', cls: 'bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400' },
+  PENDING_PAYMENT: { label: 'Chờ thanh toán', cls: 'border-transparent bg-amber-500/10 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300' },
+  PAID_HELD: { label: 'Chờ gửi hàng', cls: 'border-transparent bg-[#0071E3]/10 text-[#0071E3] dark:bg-[#2997FF]/15 dark:text-[#2997FF]' },
+  SHIPPED: { label: 'Đang giao', cls: 'border-transparent bg-sky-500/10 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300' },
+  COMPLETED: { label: 'Đã nhận hàng', cls: 'border-transparent bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300' },
+  PAID_OUT: { label: 'Hoàn tất', cls: 'border-transparent bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300' },
+  CANCELLED: { label: 'Đã hủy', cls: 'border-transparent bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]' },
+  EXPIRED: { label: 'Hết hạn', cls: 'border-transparent bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]' },
+  DISPUTED: { label: 'Khiếu nại', cls: 'border-transparent bg-red-500/10 text-red-700 dark:bg-red-400/15 dark:text-red-300' },
+  REFUNDED: { label: 'Hoàn tiền', cls: 'border-transparent bg-black/[0.05] text-[#6E6E73] dark:bg-white/[0.08] dark:text-[#A1A1A6]' },
 };
 
 export interface OrderFilter {

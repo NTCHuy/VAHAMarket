@@ -49,21 +49,21 @@ export default function ReportListingModal({ listingId, listingTitle, onClose }:
       role="dialog"
       aria-modal="true"
       aria-label="Báo cáo tin đăng vi phạm"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-neutral-950/60 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-md sm:items-center sm:p-4"
       onClick={() => !busy && onClose()}
     >
       <div
-        className="max-h-[92vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-t-lg border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900 sm:rounded-lg"
+        className="max-h-[92vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-t-3xl border border-black/[0.08] bg-[#FBFBFD] p-5 dark:border-white/[0.10] dark:bg-[#161617] sm:rounded-3xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-neutral-200 pb-3 dark:border-neutral-800">
+        <div className="flex items-start justify-between gap-3 border-b border-black/[0.06] pb-3.5 dark:border-white/[0.08]">
           <div className="min-w-0">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-neutral-950 dark:text-neutral-50">
+            <h2 className="flex items-center gap-2 text-base font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
               <Flag className="h-4 w-4 text-red-600 dark:text-red-400" /> Báo cáo tin đăng
             </h2>
-            <p className="mt-0.5 line-clamp-1 text-xs text-neutral-500 dark:text-neutral-400">{listingTitle}</p>
+            <p className="mt-0.5 line-clamp-1 text-xs text-[#6E6E73] dark:text-[#86868B]">{listingTitle}</p>
           </div>
-          <button type="button" className="btn-ghost px-1.5 py-1" onClick={onClose} disabled={busy} aria-label="Đóng">
+          <button type="button" className="btn-ghost h-8 w-8 px-0" onClick={onClose} disabled={busy} aria-label="Đóng">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -88,15 +88,15 @@ export default function ReportListingModal({ listingId, listingTitle, onClose }:
         ) : (
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-2">
-              <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300">Chọn lý do báo cáo</p>
-              <div className="space-y-1.5">
+              <p className="text-xs font-medium text-[#6E6E73] dark:text-[#A1A1A6]">Chọn lý do báo cáo</p>
+              <div className="space-y-2">
                 {REPORT_REASON_OPTIONS.map((opt) => (
                   <label
                     key={opt.id}
-                    className={`flex cursor-pointer items-start gap-2.5 rounded-lg border p-2.5 text-xs transition-colors ${
+                    className={`flex cursor-pointer items-start gap-2.5 rounded-2xl border p-3 text-xs transition-colors ${
                       reason === opt.id
-                        ? 'border-blue-600 bg-blue-50/50 dark:border-blue-500 dark:bg-blue-950/30'
-                        : 'border-neutral-200 hover:bg-neutral-50 dark:border-neutral-800 dark:hover:bg-neutral-800/50'
+                        ? 'border-[#0071E3] bg-[#0071E3]/[0.06] dark:border-[#2997FF] dark:bg-[#2997FF]/10'
+                        : 'border-black/[0.06] bg-white hover:bg-black/[0.02] dark:border-white/[0.08] dark:bg-black/40 dark:hover:bg-white/[0.04]'
                     }`}
                   >
                     <input
@@ -105,11 +105,11 @@ export default function ReportListingModal({ listingId, listingTitle, onClose }:
                       value={opt.id}
                       checked={reason === opt.id}
                       onChange={() => setReason(opt.id)}
-                      className="mt-0.5 h-3.5 w-3.5 border-neutral-300 text-blue-700"
+                      className="mt-0.5 h-3.5 w-3.5 accent-[#0071E3]"
                     />
                     <div className="min-w-0">
-                      <p className="font-medium text-neutral-900 dark:text-neutral-100">{opt.label}</p>
-                      <p className="mt-0.5 text-neutral-500 dark:text-neutral-400">{opt.hint}</p>
+                      <p className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{opt.label}</p>
+                      <p className="mt-0.5 text-[#6E6E73] dark:text-[#86868B]">{opt.hint}</p>
                     </div>
                   </label>
                 ))}
@@ -135,7 +135,7 @@ export default function ReportListingModal({ listingId, listingTitle, onClose }:
 
             {error && <Alert kind="error">{error}</Alert>}
 
-            <div className="flex justify-end gap-2 border-t border-neutral-200 pt-3 dark:border-neutral-800">
+            <div className="flex justify-end gap-2 border-t border-black/[0.06] pt-3.5 dark:border-white/[0.08]">
               <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>
                 Hủy
               </button>

@@ -221,37 +221,37 @@ export default function ListingDetail() {
   };
 
   return (
-    <div className={`mx-auto max-w-6xl space-y-4 ${canBuy ? 'pb-20 lg:pb-0' : ''}`}>
-      <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
-        <Link to="/" className="shrink-0 hover:text-neutral-950 hover:underline dark:hover:text-neutral-100">
+    <div className={`mx-auto max-w-6xl space-y-6 ${canBuy ? 'pb-20 lg:pb-0' : ''}`}>
+      <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-xs text-[#6E6E73] dark:text-[#86868B]">
+        <Link to="/" className="shrink-0 transition-colors hover:text-[#1D1D1F] hover:underline dark:hover:text-[#F5F5F7]">
           Trang chủ
         </Link>
-        <ChevronRight size={13} strokeWidth={1.75} className="shrink-0 text-neutral-400" />
+        <ChevronRight size={13} strokeWidth={1.75} className="shrink-0 text-[#86868B]" />
         <Link
           to={`/?category=${encodeURIComponent(listing.category)}`}
-          className="shrink-0 hover:text-neutral-950 hover:underline dark:hover:text-neutral-100"
+          className="shrink-0 transition-colors hover:text-[#1D1D1F] hover:underline dark:hover:text-[#F5F5F7]"
         >
           {category?.label ?? listing.category}
         </Link>
-        <ChevronRight size={13} strokeWidth={1.75} className="shrink-0 text-neutral-400" />
-        <span className="min-w-0 truncate font-medium text-neutral-800 dark:text-neutral-200">{listing.title}</span>
+        <ChevronRight size={13} strokeWidth={1.75} className="shrink-0 text-[#86868B]" />
+        <span className="min-w-0 truncate font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{listing.title}</span>
       </nav>
 
-      {/* Bố cục 2 cột chuẩn 60% / 40% */}
-      <div className="grid w-full min-w-0 items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        {/* CỘT TRÁI (60%): Gallery + Tab Ảnh xác thực viết tay + Thông số & Mô tả */}
-        <div className="min-w-0 w-full space-y-5">
-          <div className="card w-full min-w-0 overflow-hidden">
-            {/* Tab chuyển đổi Ảnh sản phẩm / Ảnh xác thực */}
+      {/* Bố cục 2 cột rộng thoáng */}
+      <div className="grid w-full min-w-0 items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
+        {/* CỘT TRÁI: Gallery lớn + Thông số & Mô tả */}
+        <div className="min-w-0 w-full space-y-6">
+          <div className="card w-full min-w-0 overflow-hidden rounded-3xl p-3 sm:p-4">
+            {/* Segmented Control chuyển đổi Ảnh sản phẩm / Ảnh xác thực */}
             {listing.verification_image_url && (
-              <div className="flex w-full min-w-0 border-b border-neutral-200 bg-neutral-50 text-xs font-medium dark:border-neutral-800 dark:bg-neutral-950 sm:text-sm">
+              <div className="mb-3 inline-flex w-full rounded-full bg-black/[0.05] p-1 text-xs font-medium dark:bg-white/[0.08] sm:text-sm">
                 <button
                   type="button"
                   onClick={() => setGalleryTab('product')}
-                  className={`flex-1 whitespace-nowrap px-3 py-2.5 text-center transition-colors sm:px-4 ${
+                  className={`flex-1 whitespace-nowrap rounded-full px-3 py-2 text-center transition-colors ${
                     galleryTab === 'product'
-                      ? 'border-b-2 border-blue-700 bg-white text-neutral-950 dark:border-blue-500 dark:bg-neutral-900 dark:text-neutral-50'
-                      : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+                      ? 'bg-white text-[#1D1D1F] dark:bg-[#2A2A2D] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   Ảnh sản phẩm ({images.length})
@@ -259,13 +259,13 @@ export default function ListingDetail() {
                 <button
                   type="button"
                   onClick={() => setGalleryTab('verification')}
-                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-center transition-colors sm:px-4 ${
+                  className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-center transition-colors ${
                     galleryTab === 'verification'
-                      ? 'border-b-2 border-emerald-600 bg-white text-emerald-700 dark:border-emerald-500 dark:bg-neutral-900 dark:text-emerald-400'
-                      : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+                      ? 'bg-white text-[#1D1D1F] dark:bg-[#2A2A2D] dark:text-[#F5F5F7]'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
-                  <BadgeCheck size={14} strokeWidth={1.75} className="shrink-0" />
+                  <BadgeCheck size={14} strokeWidth={1.75} className="shrink-0 text-[#0071E3] dark:text-[#2997FF]" />
                   <span className="sm:hidden">Ảnh xác thực</span>
                   <span className="hidden sm:inline">Ảnh xác thực chính chủ</span>
                 </button>
@@ -273,11 +273,11 @@ export default function ListingDetail() {
             )}
 
             {galleryTab === 'product' ? (
-              <div className="min-w-0 p-3">
+              <div className="min-w-0">
                 <button
                   type="button"
                   onClick={() => setLightbox(active)}
-                  className="block aspect-[4/3] w-full overflow-hidden rounded-md bg-neutral-100 dark:bg-neutral-950"
+                  className="block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white p-3 dark:bg-[#000000]"
                   aria-label="Phóng to ảnh"
                 >
                   <img
@@ -287,18 +287,18 @@ export default function ListingDetail() {
                   />
                 </button>
                 {images.length > 1 && (
-                  <div className="mt-2.5 max-w-full overflow-x-auto pb-1">
-                    <ul className="flex w-max gap-2">
+                  <div className="mt-3 max-w-full overflow-x-auto pb-1">
+                    <ul className="flex w-max gap-2.5">
                       {images.map((img, i) => (
                         <li key={`${img.url}-${i}`} className="shrink-0">
                           <button
                             type="button"
                             onClick={() => setActive(i)}
                             aria-label={`Xem ảnh ${i + 1}`}
-                            className={`h-14 w-14 shrink-0 overflow-hidden rounded border sm:h-16 sm:w-16 ${
+                            className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border transition-opacity sm:h-16 sm:w-16 ${
                               i === active
-                                ? 'border-blue-700 ring-1 ring-blue-700 dark:border-blue-500 dark:ring-blue-500'
-                                : 'border-neutral-200 opacity-75 hover:opacity-100 dark:border-neutral-800'
+                                ? 'border-[#0071E3] ring-2 ring-[#0071E3] dark:border-[#2997FF] dark:ring-[#2997FF]'
+                                : 'border-black/[0.08] opacity-70 hover:opacity-100 dark:border-white/[0.10]'
                             }`}
                           >
                             <img src={cldUrl(img.url, { width: 160, height: 160, crop: 'fill' })} alt="" className="h-full w-full object-cover" />
@@ -310,13 +310,13 @@ export default function ListingDetail() {
                 )}
               </div>
             ) : (
-              <div className="space-y-2.5 p-3">
+              <div className="space-y-3">
                 {safeVerificationUrl && (
                   <a
                     href={safeVerificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block aspect-[4/3] w-full overflow-hidden rounded-md bg-neutral-100 dark:bg-neutral-950"
+                    className="block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-white p-3 dark:bg-[#000000]"
                   >
                     <img
                       src={cldUrl(safeVerificationUrl, { width: 1200 })}
@@ -325,7 +325,7 @@ export default function ListingDetail() {
                     />
                   </a>
                 )}
-                <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                <p className="text-xs leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
                   Ảnh sản phẩm kèm giấy viết tay ghi &ldquo;VAHA + ngày + tên Facebook&rdquo; đã được duyệt.
                 </p>
               </div>
@@ -333,39 +333,39 @@ export default function ListingDetail() {
           </div>
 
           {/* Thông số & Mô tả */}
-          <section className="card min-w-0 w-full divide-y divide-neutral-200 dark:divide-neutral-800">
-            <div className="min-w-0 w-full p-4 sm:p-5">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+          <section className="card min-w-0 w-full divide-y divide-black/[0.06] rounded-3xl dark:divide-white/[0.08]">
+            <div className="min-w-0 w-full p-5 sm:p-6">
+              <h2 className="text-base font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Thông số &amp; Tình trạng
               </h2>
-              <dl className="mt-3 min-w-0 w-full divide-y divide-neutral-100 text-sm dark:divide-neutral-800">
+              <dl className="mt-3.5 min-w-0 w-full divide-y divide-black/[0.05] text-sm dark:divide-white/[0.06]">
                 {specs.map((s) => (
-                  <div key={s.label} className="flex items-start justify-between gap-3 py-2">
-                    <dt className="shrink-0 text-neutral-500 dark:text-neutral-400">{s.label}</dt>
-                    <dd className="min-w-0 break-words text-right font-medium text-neutral-900 dark:text-neutral-100">{s.value}</dd>
+                  <div key={s.label} className="flex items-start justify-between gap-3 py-2.5">
+                    <dt className="shrink-0 text-[#6E6E73] dark:text-[#86868B]">{s.label}</dt>
+                    <dd className="min-w-0 break-words text-right font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{s.value}</dd>
                   </div>
                 ))}
               </dl>
             </div>
-            <div className="min-w-0 w-full p-4 sm:p-5">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
+            <div className="min-w-0 w-full p-5 sm:p-6">
+              <h2 className="text-base font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Mô tả chi tiết
               </h2>
-              <p className="mt-2.5 break-words whitespace-pre-line text-sm leading-relaxed text-neutral-800 dark:text-neutral-200">
+              <p className="mt-3 break-words whitespace-pre-line text-sm leading-relaxed text-[#1D1D1F]/90 dark:text-[#F5F5F7]/90">
                 {listing.description}
               </p>
             </div>
           </section>
         </div>
 
-        {/* CỘT PHẢI (40%): Sticky Purchase Panel */}
-        <aside className="min-w-0 w-full space-y-4 lg:sticky lg:top-20">
-          <div className="card space-y-4 p-4 sm:p-5">
+        {/* CỘT PHẢI: Sticky Purchase Panel */}
+        <aside className="min-w-0 w-full space-y-5 lg:sticky lg:top-20">
+          <div className="card space-y-5 rounded-3xl p-5 sm:p-6">
             <div>
-              <h1 className="text-lg font-semibold leading-snug tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-xl">
+              <h1 className="text-xl font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-2xl">
                 {listing.title}
               </h1>
-              <div className="mt-2">
+              <div className="mt-3">
                 <PriceTag
                   size="lg"
                   display={dp.display}
@@ -375,20 +375,20 @@ export default function ListingDetail() {
                   note={fees.buyerFee > 0 ? 'Giá trọn gói đã bao gồm phí trung gian' : undefined}
                 />
               </div>
-              <div className="mt-2.5 flex flex-wrap gap-1.5 text-xs">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs text-[#6E6E73] dark:text-[#86868B]">
                 {listing.province && (
-                  <span className="badge gap-1">
-                    <MapPin size={12} strokeWidth={1.75} /> {listing.province}
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin size={13} strokeWidth={1.75} /> {listing.province}
                   </span>
                 )}
                 {listing.ship_cod && (
-                  <span className="badge gap-1">
-                    <Truck size={12} strokeWidth={1.75} /> Gửi hàng toàn quốc
+                  <span className="inline-flex items-center gap-1">
+                    <Truck size={13} strokeWidth={1.75} /> Gửi hàng toàn quốc
                   </span>
                 )}
                 {listing.verification_image_url && (
-                  <span className="badge gap-1 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-400">
-                    <BadgeCheck size={12} strokeWidth={1.75} /> Ảnh xác thực
+                  <span className="inline-flex items-center gap-1 font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    <BadgeCheck size={13} strokeWidth={1.75} className="text-[#0071E3] dark:text-[#2997FF]" /> Ảnh xác thực
                   </span>
                 )}
               </div>
@@ -414,14 +414,14 @@ export default function ListingDetail() {
                 {isOwner ? STATUS_TEXT[listing.status] ?? `Trạng thái: ${listing.status}.` : 'Sản phẩm không còn mở bán.'}
               </Alert>
             ) : isOwner ? (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <Alert kind="info">Đây là tin của bạn.</Alert>
                 <Link to={`/sell/${listing.id}/edit`} className="btn-secondary w-full">
                   Sửa tin
                 </Link>
               </div>
             ) : !listing.ship_cod ? (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <Alert kind="info">
                   Tin chỉ gặp trực tiếp{listing.province ? ` tại ${listing.province}` : ''}. Xem Facebook hoặc nhắn người bán bên dưới.
                 </Alert>
@@ -443,7 +443,7 @@ export default function ListingDetail() {
                       setChatBusy(null);
                     }
                   }}
-                  className="btn-secondary w-full py-2 text-xs font-semibold"
+                  className="btn-secondary w-full py-2.5 text-xs font-medium"
                 >
                   {chatBusy === 'chat' ? <Loader2 size={14} className="animate-spin" /> : <MessageSquare size={14} />}
                   {user ? 'Nhắn người bán' : 'Đăng nhập để nhắn tin'}
@@ -451,18 +451,18 @@ export default function ListingDetail() {
                 {chatError && <Alert kind="error">{chatError}</Alert>}
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {acceptedOffer && (
-                  <div className="space-y-2 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-xs dark:border-emerald-800 dark:bg-emerald-950/40">
-                    <div className="flex items-center justify-between gap-2 text-emerald-900 dark:text-emerald-200">
+                  <div className="space-y-2.5 rounded-2xl border border-[#0071E3]/20 bg-[#0071E3]/[0.06] p-3.5 text-xs dark:border-[#2997FF]/25 dark:bg-[#2997FF]/10">
+                    <div className="flex items-center justify-between gap-2 text-[#1D1D1F] dark:text-[#F5F5F7]">
                       <span className="flex items-center gap-1.5 font-semibold">
-                        <Tag size={13} /> Giá đã chốt riêng với bạn
+                        <Tag size={13} className="text-[#0071E3] dark:text-[#2997FF]" /> Giá đã chốt riêng với bạn
                       </span>
                       <strong className="text-sm tabular-nums">{formatVND(acceptedOffer.offered_price)}</strong>
                     </div>
                     <button
                       type="button"
-                      className="btn-primary w-full py-2 text-xs font-semibold"
+                      className="btn-primary w-full py-2.5 text-xs font-medium"
                       onClick={() => {
                         setUseAcceptedOfferInBuy(true);
                         setBuyOpen(true);
@@ -476,7 +476,7 @@ export default function ListingDetail() {
 
                 <button
                   type="button"
-                  className={acceptedOffer ? 'btn-secondary w-full py-2 text-xs font-semibold' : 'btn-primary w-full py-2.5 text-sm font-semibold'}
+                  className={acceptedOffer ? 'btn-secondary w-full py-2.5 text-xs font-medium' : 'btn-primary w-full py-3 text-sm font-medium'}
                   onClick={() => {
                     if (!user) {
                       void signIn();
@@ -513,7 +513,7 @@ export default function ListingDetail() {
                         setChatBusy(null);
                       }
                     }}
-                    className="btn-secondary h-9 px-2.5 text-xs"
+                    className="btn-secondary h-9 px-3 text-xs"
                   >
                     {chatBusy === 'chat' ? <Loader2 size={14} className="animate-spin" /> : <MessageSquare size={14} />}
                     Nhắn người bán
@@ -536,7 +536,7 @@ export default function ListingDetail() {
                         setChatBusy(null);
                       }
                     }}
-                    className="btn-secondary h-9 px-2.5 text-xs"
+                    className="btn-secondary h-9 px-3 text-xs"
                   >
                     {chatBusy === 'offer' ? <Loader2 size={14} className="animate-spin" /> : <Tag size={14} />}
                     Trả giá
@@ -545,9 +545,9 @@ export default function ListingDetail() {
 
                 {chatError && <Alert kind="error">{chatError}</Alert>}
 
-                <p className="text-center text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="pt-0.5 text-center text-xs text-[#6E6E73] dark:text-[#86868B]">
                   Đặt mua đồng nghĩa đồng ý với{' '}
-                  <Link to="/terms" className="font-medium text-blue-700 hover:underline dark:text-blue-400">
+                  <Link to="/terms" className="font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]">
                     Điều khoản sử dụng
                   </Link>
                   .
@@ -560,20 +560,20 @@ export default function ListingDetail() {
 
           {/* Thông tin người bán */}
           {seller && (
-            <div className="card space-y-3 p-4">
+            <div className="card space-y-3.5 rounded-3xl p-5">
               <div className="flex items-center gap-3">
                 <Link to={`/u/${listing.seller_id}`} className="shrink-0">
-                  <Avatar name={seller.display_name} url={seller.avatar_url} size={40} />
+                  <Avatar name={seller.display_name} url={seller.avatar_url} size={42} />
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-neutral-950 dark:text-neutral-50">
+                  <p className="flex flex-wrap items-center gap-1.5 text-sm font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                     <Link to={`/u/${listing.seller_id}`} className="truncate hover:underline">
                       {seller.display_name}
                     </Link>
                     {seller.is_mod && <ModBadge />}
                   </p>
-                  <p className="text-xs tabular-nums text-neutral-500 dark:text-neutral-400">
-                    Đã bán <strong className="text-neutral-800 dark:text-neutral-200">{seller.sold_count}</strong> đơn · Đã đối chiếu FB &amp; NH
+                  <p className="text-xs tabular-nums text-[#6E6E73] dark:text-[#86868B]">
+                    Đã bán <strong className="text-[#1D1D1F] dark:text-[#F5F5F7]">{seller.sold_count}</strong> đơn · Đã đối chiếu FB &amp; NH
                   </p>
                   <div className="mt-0.5">
                     <Link
@@ -602,7 +602,7 @@ export default function ListingDetail() {
                     Facebook <ExternalLink size={13} strokeWidth={1.75} />
                   </a>
                 ) : (
-                  <span className="flex items-center justify-center rounded-md border border-neutral-200 px-2 py-1.5 text-xs text-neutral-400 dark:border-neutral-800">
+                  <span className="flex items-center justify-center rounded-full border border-black/[0.06] px-3 py-1.5 text-xs text-[#86868B] dark:border-white/[0.08]">
                     Chưa có Facebook
                   </span>
                 )}
@@ -611,35 +611,35 @@ export default function ListingDetail() {
           )}
 
           {/* Chia sẻ, lưu tin & báo cáo */}
-          <div className="card space-y-2 p-4">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-              <Share2 size={14} strokeWidth={1.75} className="text-blue-700 dark:text-blue-400" />
+          <div className="card space-y-2.5 rounded-3xl p-5">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+              <Share2 size={14} strokeWidth={1.75} className="text-[#0071E3] dark:text-[#2997FF]" />
               Chia sẻ &amp; Tương tác
             </p>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => void handleCopyShare('link')}
-                className="btn-secondary h-8 px-2.5 text-xs"
+                className="btn-secondary h-9 px-3 text-xs"
               >
-                {copiedMode === 'link' ? <Check size={14} strokeWidth={2} className="text-emerald-600" /> : <Copy size={14} strokeWidth={1.75} />}
+                {copiedMode === 'link' ? <Check size={14} strokeWidth={2} className="text-[#0071E3] dark:text-[#2997FF]" /> : <Copy size={14} strokeWidth={1.75} />}
                 {copiedMode === 'link' ? 'Đã chép' : 'Chép liên kết'}
               </button>
               <button
                 type="button"
                 onClick={() => void handleCopyShare('snippet')}
-                className="btn-secondary h-8 px-2.5 text-xs"
+                className="btn-secondary h-9 px-3 text-xs"
               >
-                {copiedMode === 'snippet' ? <Check size={14} strokeWidth={2} className="text-emerald-600" /> : <Share2 size={14} strokeWidth={1.75} />}
+                {copiedMode === 'snippet' ? <Check size={14} strokeWidth={2} className="text-[#0071E3] dark:text-[#2997FF]" /> : <Share2 size={14} strokeWidth={1.75} />}
                 {copiedMode === 'snippet' ? 'Đã chép' : 'Mẫu chia sẻ'}
               </button>
               {listing.status === 'active' && (
                 <button
                   type="button"
                   onClick={() => void toggleSave(listing.id)}
-                  className={`h-8 px-2.5 text-xs ${
+                  className={`h-9 px-3 text-xs ${
                     isSaved(listing.id)
-                      ? 'btn border border-blue-600 bg-blue-50 text-blue-700 hover:bg-blue-100 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                      ? 'btn border border-[#0071E3]/30 bg-[#0071E3]/10 text-[#0071E3] hover:bg-[#0071E3]/15 dark:border-[#2997FF]/35 dark:bg-[#2997FF]/15 dark:text-[#2997FF]'
                       : 'btn-secondary'
                   }`}
                 >
@@ -651,7 +651,7 @@ export default function ListingDetail() {
                 <button
                   type="button"
                   onClick={() => (user ? setReportOpen(true) : void signIn())}
-                  className="btn-secondary h-8 px-2.5 text-xs text-red-700 dark:text-red-400"
+                  className="btn-secondary h-9 px-3 text-xs text-red-600 dark:text-red-400"
                 >
                   <Flag size={13} strokeWidth={1.75} /> Báo cáo tin
                 </button>
@@ -661,13 +661,13 @@ export default function ListingDetail() {
 
           {/* Công cụ quản trị nhanh dành cho Admin */}
           {isAdmin && (
-            <div className="card space-y-2.5 border-blue-200 p-4 dark:border-blue-900/70">
+            <div className="card space-y-2.5 rounded-3xl border-[#0071E3]/20 p-5 dark:border-[#2997FF]/25">
               <div className="flex items-center justify-between gap-2">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-                  <ShieldCheck size={14} strokeWidth={1.75} className="text-blue-700 dark:text-blue-400" />
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                  <ShieldCheck size={14} strokeWidth={1.75} className="text-[#0071E3] dark:text-[#2997FF]" />
                   Quản trị tin đăng
                 </p>
-                <Link to="/admin?tab=listings" className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">
+                <Link to="/admin?tab=listings" className="text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]">
                   Mở quản trị
                 </Link>
               </div>
@@ -684,7 +684,7 @@ export default function ListingDetail() {
                   <button
                     type="button"
                     onClick={() => setAdminModMode('remove')}
-                    className="btn-secondary h-8 px-2.5 text-xs text-amber-800 dark:text-amber-300"
+                    className="btn-secondary h-8 px-2.5 text-xs text-amber-700 dark:text-amber-300"
                   >
                     <Ban size={13} strokeWidth={1.75} /> Gỡ tin
                   </button>
@@ -693,7 +693,7 @@ export default function ListingDetail() {
                   <button
                     type="button"
                     onClick={() => setAdminModMode('delete')}
-                    className="btn-ghost col-span-2 h-8 border border-red-200 px-2.5 text-xs text-red-700 hover:bg-red-50 dark:border-red-900/70 dark:text-red-400 dark:hover:bg-red-950/50"
+                    className="btn-ghost col-span-2 h-8 border border-red-500/25 px-2.5 text-xs text-red-600 hover:bg-red-500/10 dark:border-red-400/25 dark:text-red-400"
                   >
                     <Trash2 size={13} strokeWidth={1.75} /> Xóa vĩnh viễn tin này
                   </button>
@@ -702,7 +702,7 @@ export default function ListingDetail() {
             </div>
           )}
 
-          <p className="px-1 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
+          <p className="px-1 text-xs leading-relaxed text-[#6E6E73] dark:text-[#86868B]">
             Quay video mở hộp đủ 6 mặt khi nhận hàng. Chỉ chuyển khoản qua mã QR trên đơn.
           </p>
         </aside>
@@ -710,43 +710,43 @@ export default function ListingDetail() {
 
       {/* Sản phẩm cùng phân loại (giữ chân người xem từ link chia sẻ) */}
       {related.length > 0 && (
-        <section className="space-y-3 pt-2" aria-label="Sản phẩm cùng phân loại">
+        <section className="space-y-4 pt-4" aria-label="Sản phẩm cùng phân loại">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold tracking-tight text-neutral-950 dark:text-neutral-50">
+            <h2 className="text-lg font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-[#F5F5F7]">
               Sản phẩm cùng phân loại
             </h2>
             <Link
               to={`/?category=${encodeURIComponent(listing.category)}`}
-              className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400"
+              className="text-xs font-medium text-[#0071E3] hover:underline dark:text-[#2997FF]"
             >
               Xem thêm →
             </Link>
           </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
             {related.map((item) => (
               <li key={item.id} className="min-w-0">
                 <Link
                   to={`/listing/${item.id}`}
-                  className="card flex h-full flex-col overflow-hidden transition-colors hover:border-neutral-400 dark:hover:border-neutral-600"
+                  className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-black/[0.14] dark:hover:border-white/[0.18]"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-white dark:bg-[#0A0A0C]">
                     {item.images[0] && (
                       <img
                         src={cldUrl(item.images[0].url, { width: 420, height: 315, crop: 'fill' })}
                         alt={item.title}
                         loading="lazy"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     )}
                   </div>
-                  <div className="flex flex-1 flex-col p-2.5">
-                    <p className="line-clamp-2 min-h-[2.25rem] text-xs font-medium leading-snug text-neutral-950 dark:text-neutral-100 sm:text-sm">
+                  <div className="flex flex-1 flex-col p-3.5">
+                    <p className="line-clamp-2 min-h-[2.25rem] text-xs font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-sm">
                       {item.title}
                     </p>
-                    <p className="mt-1.5 text-sm font-semibold tabular-nums text-neutral-950 dark:text-neutral-50">
+                    <p className="mt-1.5 text-sm font-semibold tracking-[-0.02em] tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {formatVND(item.price)}
                     </p>
-                    <p className="mt-auto pt-1.5 truncate text-[11px] text-neutral-500 dark:text-neutral-400">
+                    <p className="mt-auto truncate pt-2 text-[11px] text-[#6E6E73] dark:text-[#86868B]">
                       {item.province ?? 'Toàn quốc'}
                     </p>
                   </div>
@@ -763,12 +763,12 @@ export default function ListingDetail() {
           role="dialog"
           aria-modal="true"
           aria-label="Xem ảnh"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-xl"
           onClick={() => setLightbox(null)}
         >
           <button
             type="button"
-            className="absolute right-4 top-4 rounded-md bg-white/10 p-2 text-white hover:bg-white/20"
+            className="absolute right-4 top-4 rounded-full bg-white/15 p-2.5 text-white backdrop-blur-md transition-colors hover:bg-white/25"
             onClick={() => setLightbox(null)}
             aria-label="Đóng"
           >
@@ -778,7 +778,7 @@ export default function ListingDetail() {
             <>
               <button
                 type="button"
-                className="absolute left-3 rounded-md bg-white/10 p-2 text-white hover:bg-white/20"
+                className="absolute left-3 rounded-full bg-white/15 p-2.5 text-white backdrop-blur-md transition-colors hover:bg-white/25"
                 aria-label="Ảnh trước"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -789,7 +789,7 @@ export default function ListingDetail() {
               </button>
               <button
                 type="button"
-                className="absolute right-3 rounded-md bg-white/10 p-2 text-white hover:bg-white/20"
+                className="absolute right-3 rounded-full bg-white/15 p-2.5 text-white backdrop-blur-md transition-colors hover:bg-white/25"
                 aria-label="Ảnh sau"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -806,7 +806,7 @@ export default function ListingDetail() {
             className="max-h-[90vh] max-w-[92vw] object-contain"
             onClick={(e) => e.stopPropagation()}
           />
-          <span className="absolute bottom-4 rounded bg-black/70 px-2.5 py-1 text-xs tabular-nums text-white">
+          <span className="absolute bottom-5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-md">
             {lightbox + 1} / {images.length}
           </span>
         </div>
@@ -814,13 +814,13 @@ export default function ListingDetail() {
 
       {/* Thanh đặt mua cố định dưới cùng cho Mobile (Thumb-zone) */}
       {canBuy && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-neutral-200 bg-white/95 px-4 py-2.5 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/95 lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-black/[0.06] bg-[#FBFBFD]/85 px-4 py-2.5 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#000000]/80 lg:hidden">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
             <div className="min-w-0 tabular-nums">
-              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+              <p className="text-[11px] text-[#6E6E73] dark:text-[#86868B]">
                 {acceptedOffer ? 'Giá đã chốt riêng' : 'Tổng thanh toán'}
               </p>
-              <p className="truncate text-base font-semibold text-neutral-950 dark:text-neutral-50">
+              <p className="truncate text-base font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {formatVND(
                   acceptedOffer
                     ? calcFees(acceptedOffer.offered_price, listing.fee_payer, sellerIsMod, feeBp, feeCapVnd).buyerPays

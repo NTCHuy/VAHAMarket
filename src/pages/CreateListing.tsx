@@ -519,7 +519,7 @@ function ListingForm({ listingId }: { listingId?: string }) {
           ))}
 
           {images.length < MAX_IMAGES && (
-            <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 transition-colors hover:border-brand-400 dark:hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/50 hover:text-brand-700 dark:hover:text-brand-400">
+            <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-black/15 bg-white text-[#6E6E73] transition-colors hover:border-[#0071E3] hover:bg-[#0071E3]/[0.04] hover:text-[#0071E3] dark:border-white/20 dark:bg-black/40 dark:text-[#A1A1A6] dark:hover:border-[#2997FF] dark:hover:bg-[#2997FF]/10 dark:hover:text-[#2997FF]">
               <ImagePlus className="h-6 w-6" />
               <span className="text-xs font-medium">Thêm ảnh</span>
               <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple className="sr-only" onChange={onPickFiles} />
@@ -561,7 +561,7 @@ function ListingForm({ listingId }: { listingId?: string }) {
             </div>
           </div>
         ) : (
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-neutral-300 dark:border-neutral-700 px-4 py-8 text-neutral-500 dark:text-neutral-400 transition-colors hover:border-brand-400 dark:hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-900/50 hover:text-brand-700 dark:hover:text-brand-400">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-black/15 bg-white px-4 py-8 text-[#6E6E73] transition-colors hover:border-[#0071E3] hover:bg-[#0071E3]/[0.04] hover:text-[#0071E3] dark:border-white/20 dark:bg-black/40 dark:text-[#A1A1A6] dark:hover:border-[#2997FF] dark:hover:bg-[#2997FF]/10 dark:hover:text-[#2997FF]">
             <Camera className="h-6 w-6" />
             <span className="text-sm font-medium">Tải ảnh xác thực chính chủ</span>
             <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" className="sr-only" onChange={onPickVerification} />

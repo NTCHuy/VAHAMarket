@@ -6,27 +6,33 @@
   html {
     color-scheme: light;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   html.dark { color-scheme: dark; }
   body {
-    @apply overflow-x-hidden bg-neutral-50 text-neutral-900 font-sans dark:bg-neutral-950 dark:text-neutral-100;
+    @apply overflow-x-hidden bg-[#FBFBFD] text-[#1D1D1F] font-sans dark:bg-[#000000] dark:text-[#F5F5F7];
   }
-  :focus-visible { @apply outline-none ring-2 ring-blue-600 ring-offset-2 ring-offset-white dark:ring-offset-neutral-950; }
+  h1, h2, h3 {
+    letter-spacing: -0.03em;
+  }
+  :focus-visible { @apply outline-none ring-2 ring-[#0071E3] ring-offset-2 ring-offset-[#FBFBFD] dark:ring-[#2997FF] dark:ring-offset-[#000000]; }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-45;
   }
-  .btn-primary { @apply btn bg-blue-700 text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500; }
+  .btn-primary { @apply btn bg-[#0071E3] text-white hover:bg-[#0077ED] active:bg-[#0066CC]; }
   .btn-secondary {
-    @apply btn border border-neutral-200 bg-white text-neutral-800 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800;
+    @apply btn border border-black/[0.08] bg-white text-[#1D1D1F] hover:border-black/[0.15] hover:bg-[#F5F5F7] dark:border-white/[0.12] dark:bg-[#1D1D1F] dark:text-[#F5F5F7] dark:hover:border-white/[0.2] dark:hover:bg-[#2A2A2D];
   }
-  .btn-ghost { @apply btn text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100; }
-  .card { @apply rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900; }
+  .btn-ghost { @apply btn text-[#6E6E73] hover:bg-black/[0.05] hover:text-[#1D1D1F] dark:text-[#86868B] dark:hover:bg-white/[0.08] dark:hover:text-[#F5F5F7]; }
+  .card { @apply rounded-2xl border border-black/[0.06] bg-[#F5F5F7] dark:border-white/[0.08] dark:bg-[#161617]; }
+  .card-elevated { @apply rounded-2xl border border-black/[0.06] bg-white dark:border-white/[0.08] dark:bg-[#161617]; }
   .input {
-    @apply w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-blue-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-blue-500;
+    @apply w-full rounded-xl border border-black/[0.10] bg-white px-3.5 py-2 text-sm text-[#1D1D1F] placeholder:text-[#86868B] transition-colors focus:border-[#0071E3] dark:border-white/[0.12] dark:bg-[#000000]/70 dark:text-[#F5F5F7] dark:placeholder:text-[#6E6E73] dark:focus:border-[#2997FF];
   }
-  .label { @apply mb-1 block text-sm font-medium text-neutral-800 dark:text-neutral-200; }
-  .badge { @apply inline-flex items-center rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:bg-neutral-800 dark:text-neutral-300; }
+  .label { @apply mb-1.5 block text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]; }
+  .badge { @apply inline-flex items-center rounded-full border border-black/[0.06] bg-white/80 px-2.5 py-0.5 text-xs font-medium text-[#6E6E73] dark:border-white/[0.08] dark:bg-white/[0.06] dark:text-[#A1A1A6]; }
 }

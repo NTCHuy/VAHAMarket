@@ -234,14 +234,14 @@ export default function SellerProfile() {
         </Alert>
       ) : (
         <>
-          <div className="flex gap-1 border-b border-neutral-200 dark:border-neutral-800">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setTab('active')}
-              className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                 tab === 'active'
-                  ? 'border-blue-700 text-neutral-950 dark:border-blue-500 dark:text-neutral-50'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+                  ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                  : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
               }`}
             >
               Đang bán ({active_listings.length})
@@ -249,10 +249,10 @@ export default function SellerProfile() {
             <button
               type="button"
               onClick={() => setTab('sold')}
-              className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                 tab === 'sold'
-                  ? 'border-blue-700 text-neutral-950 dark:border-blue-500 dark:text-neutral-50'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+                  ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                  : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
               }`}
             >
               Đã bán gần đây ({sold_listings.length})
@@ -260,10 +260,10 @@ export default function SellerProfile() {
             <button
               type="button"
               onClick={() => setTab('reviews')}
-              className={`-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
                 tab === 'reviews'
-                  ? 'border-blue-700 text-neutral-950 dark:border-blue-500 dark:text-neutral-50'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+                  ? 'bg-[#1D1D1F] text-white dark:bg-[#F5F5F7] dark:text-[#000000]'
+                  : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F] dark:bg-[#161617] dark:text-[#A1A1A6] dark:hover:text-[#F5F5F7]'
               }`}
             >
               <Star size={14} className="fill-amber-500 text-amber-500" />
@@ -349,7 +349,7 @@ export default function SellerProfile() {
                 <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Người bán hiện chưa có sản phẩm nào đang mở bán.</p>
               </div>
             ) : (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
                 {active_listings.map((l) => {
                   const dp = getDisplayPrice(l, { isMod: profile.is_mod, globalBp: feeBp, feeCapVnd });
                   const saved = isSaved(l.id);
@@ -362,20 +362,17 @@ export default function SellerProfile() {
                     <li key={l.id} className="min-w-0">
                       <Link
                         to={`/listing/${l.id}`}
-                        className="card group flex h-full flex-col overflow-hidden transition-colors hover:border-neutral-400 dark:hover:border-neutral-600"
+                        className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-black/[0.14] dark:hover:border-white/[0.18]"
                       >
-                        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                        <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-white dark:bg-[#0A0A0C]">
                           {l.images[0] && (
                             <img
                               src={cldUrl(l.images[0].url, { width: 520, height: 390, crop: 'fill' })}
                               alt={l.title}
                               loading="lazy"
-                              className="h-full w-full object-cover"
+                              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                             />
                           )}
-                          <span className="absolute left-2 top-2 max-w-[calc(100%-3rem)] truncate rounded bg-neutral-950/75 px-1.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-[2px]">
-                            {condTag}
-                          </span>
                           <button
                             type="button"
                             aria-label={saved ? 'Bỏ lưu tin' : 'Lưu tin'}
@@ -384,34 +381,35 @@ export default function SellerProfile() {
                               e.stopPropagation();
                               void toggleSave(l.id);
                             }}
-                            className={`absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
+                            className={`absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-colors ${
                               saved
-                                ? 'border-blue-600 bg-blue-600 text-white'
-                                : 'border-white/30 bg-neutral-950/65 text-white hover:bg-neutral-950/85'
+                                ? 'bg-[#0071E3] text-white'
+                                : 'bg-white/80 text-[#1D1D1F] hover:bg-white dark:bg-black/55 dark:text-white dark:hover:bg-black/75'
                             }`}
                           >
                             <Bookmark size={14} strokeWidth={1.9} className={saved ? 'fill-current' : ''} />
                           </button>
                         </div>
 
-                        <div className="flex flex-1 flex-col p-2.5 sm:p-3">
-                          <p className="line-clamp-2 min-h-[2.5rem] text-sm font-medium leading-snug text-neutral-950 dark:text-neutral-100">
+                        <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+                          <p className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7]">
                             {l.title}
                           </p>
-                          <div className="mt-1.5 flex flex-wrap items-baseline gap-1.5 tabular-nums">
-                            <span className="text-sm font-semibold text-neutral-950 dark:text-neutral-50 sm:text-base">
+                          <div className="mt-2 flex flex-wrap items-baseline gap-2 tabular-nums">
+                            <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1D1D1F] dark:text-[#F5F5F7] sm:text-base">
                               {formatVND(dp.display)}
                             </span>
                             {dp.strike && (
-                              <span className="text-xs text-neutral-400 line-through dark:text-neutral-500">
+                              <span className="text-xs text-[#86868B] line-through">
                                 {formatVND(dp.strike)}
                               </span>
                             )}
                           </div>
-                          <div className="mt-auto flex items-center justify-between gap-2 pt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
+                          <p className="mt-1.5 mb-3 truncate text-xs text-[#6E6E73] dark:text-[#86868B]">{condTag}</p>
+                          <div className="mt-auto flex items-center justify-between gap-2 border-t border-black/[0.06] pt-3 text-[11px] text-[#6E6E73] dark:border-white/[0.08] dark:text-[#86868B]">
                             <span>{l.province ?? 'Toàn quốc'}</span>
                             {l.verification_image_url && (
-                              <span className="inline-flex items-center gap-0.5 text-emerald-700 dark:text-emerald-400">
+                              <span className="inline-flex items-center gap-0.5 text-[#0071E3] dark:text-[#2997FF]">
                                 <BadgeCheck size={12} /> Xác thực
                               </span>
                             )}
