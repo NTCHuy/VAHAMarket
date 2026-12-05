@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -46,9 +46,15 @@ import ModBadge from '@/components/ModBadge';
 import OrderStatusBadge from '@/components/OrderStatusBadge';
 import { Alert, Avatar, Field, PageLoader } from '@/components/ui';
 import ListingModerationModal from './ListingModerationModal';
-import type { AdminMemberDetail, Listing, ListingStatus } from '@/types';
+import type { AdminMemberDetail, Listing, ListingStatus, OrderStatus } from '@/types';
 
 type DetailTab = 'overview' | 'listings' | 'orders' | 'history';
+type OrderRoleFilter = 'all' | 'buy' | 'sell';
+type OrderOutcomeFilter = 'all' | 'completed' | 'active' | 'failed';
+
+const COMPLETED_ORDER_STATUSES = new Set<OrderStatus>(['COMPLETED', 'PAID_OUT']);
+const ACTIVE_ORDER_STATUSES = new Set<OrderStatus>(['PENDING_PAYMENT', 'PAID_HELD', 'SHIPPED', 'DISPUTED']);
+const FAILED_ORDER_STATUSES = new Set<OrderStatus>(['CANCELLED', 'EXPIRED', 'REFUNDED']);
 
 const LISTING_STATUS_LABEL: Record<ListingStatus, string> = {
   active: 'Đang bán',
@@ -87,6 +93,10 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
   const [noteInput, setNoteInput] = useState('');
   const [noteBusy, setNoteBusy] = useState(false);
 
+  // Bộ lọc tab Lịch sử đơn
+  const [orderRoleFilter, setOrderRoleFilter] = useState<OrderRoleFilter>('all');
+  const [orderOutcomeFilter, setOrderOutcomeFilter] = useState<OrderOutcomeFilter>('all');
+
   // Kiểm duyệt tin đăng trong tab Tin đăng
   const [listingModal, setListingModal] = useState<{ mode: 'remove' | 'delete'; listing: Listing } | null>(null);
   const [restoringId, setRestoringId] = useState<string | null>(null);
@@ -106,6 +116,8 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
 
   useEffect(() => {
     setActiveTab('overview');
+    setOrderRoleFilter('all');
+    setOrderOutcomeFilter('all');
     setActionMode(null);
     setConfirmUnban(false);
     setNotice(null);
@@ -237,6 +249,73 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
 
   const p = detail?.profile;
   const safeFb = safeHttpUrl(p?.facebook_url ?? detail?.contact?.facebook_url);
+
+  const orderStats = useMemo(() => {
+    if (!detail || !p) {
+      return {
+        completedSold: 0,
+        completedBought: 0,
+        totalSell: 0,
+        totalBuy: 0,
+        activeSell: 0,
+        activeBuy: 0,
+        failedSell: 0,
+        failedBuy: 0,
+        totalOrders: 0,
+        activeOrders: 0,
+        failedOrders: 0,
+      };
+    }
+    const orders = detail.orders;
+    const s = detail.stats;
+    const completedSold =
+      s.completed_sold_count ??
+      orders.filter((o) => o.seller_id === p.id && COMPLETED_ORDER_STATUSES.has(o.status)).length;
+    const completedBought =
+      s.completed_bought_count ??
+      orders.filter((o) => o.buyer_id === p.id && COMPLETED_ORDER_STATUSES.has(o.status)).length;
+    const totalSell = s.total_sell_orders ?? orders.filter((o) => o.seller_id === p.id).length;
+    const totalBuy = s.total_buy_orders ?? orders.filter((o) => o.buyer_id === p.id).length;
+    const activeSell =
+      s.active_sell_orders ??
+      orders.filter((o) => o.seller_id === p.id && ACTIVE_ORDER_STATUSES.has(o.status)).length;
+    const activeBuy =
+      s.active_buy_orders ??
+      orders.filter((o) => o.buyer_id === p.id && ACTIVE_ORDER_STATUSES.has(o.status)).length;
+    const failedSell =
+      s.failed_sell_orders ??
+      orders.filter((o) => o.seller_id === p.id && FAILED_ORDER_STATUSES.has(o.status)).length;
+    const failedBuy =
+      s.failed_buy_orders ??
+      orders.filter((o) => o.buyer_id === p.id && FAILED_ORDER_STATUSES.has(o.status)).length;
+
+    return {
+      completedSold,
+      completedBought,
+      totalSell,
+      totalBuy,
+      activeSell,
+      activeBuy,
+      failedSell,
+      failedBuy,
+      totalOrders: totalSell + totalBuy,
+      activeOrders: activeSell + activeBuy,
+      failedOrders: failedSell + failedBuy,
+    };
+  }, [detail, p]);
+
+  const filteredOrders = useMemo(() => {
+    if (!detail || !p) return [];
+    return detail.orders.filter((o) => {
+      const isSeller = o.seller_id === p.id;
+      if (orderRoleFilter === 'sell' && !isSeller) return false;
+      if (orderRoleFilter === 'buy' && isSeller) return false;
+      if (orderOutcomeFilter === 'completed' && !COMPLETED_ORDER_STATUSES.has(o.status)) return false;
+      if (orderOutcomeFilter === 'active' && !ACTIVE_ORDER_STATUSES.has(o.status)) return false;
+      if (orderOutcomeFilter === 'failed' && !FAILED_ORDER_STATUSES.has(o.status)) return false;
+      return true;
+    });
+  }, [detail, p, orderRoleFilter, orderOutcomeFilter]);
 
   return (
     <div
@@ -524,7 +603,7 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
                   [
                     { id: 'overview', label: 'Hồ sơ & Dấu vết' },
                     { id: 'listings', label: `Tin đăng (${detail.stats.total_listings})` },
-                    { id: 'orders', label: `Đơn hàng (${detail.orders.length})` },
+                    { id: 'orders', label: `Lịch sử đơn (${orderStats.totalOrders})` },
                     { id: 'history', label: `Cảnh báo & Nhật ký (${detail.warnings.length + detail.audit_logs.length})` },
                   ] as { id: DetailTab; label: string }[]
                 ).map((t) => (
@@ -545,19 +624,27 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
 
               {activeTab === 'overview' && (
                 <div className="space-y-4">
-                  {/* Thống kê giao dịch */}
+                  {/* Thống kê giao dịch thành công vs lịch sử hoạt động */}
                   <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                    <MiniStat label="Đã bán" value={`${p.sold_count} đơn`} sub={formatVND(detail.stats.total_sold_gmv)} />
-                    <MiniStat label="Đã mua" value={`${p.bought_count} đơn`} sub={formatVND(detail.stats.total_bought_gmv)} />
                     <MiniStat
-                      label="Tin đăng"
-                      value={`${detail.stats.active_listings} đang bán`}
-                      sub={`${detail.stats.pending_listings} chờ duyệt · ${detail.stats.removed_listings} đã gỡ`}
+                      label="Bán thành công"
+                      value={`${orderStats.completedSold} đơn`}
+                      sub={`${formatVND(detail.stats.total_sold_gmv)} · Hoàn tất`}
                     />
                     <MiniStat
-                      label="Khiếu nại"
-                      value={`${detail.stats.dispute_as_seller} bị kiện`}
-                      sub={`${detail.stats.dispute_as_buyer} lần tạo`}
+                      label="Mua thành công"
+                      value={`${orderStats.completedBought} đơn`}
+                      sub={`${formatVND(detail.stats.total_bought_gmv)} · Hoàn tất`}
+                    />
+                    <MiniStat
+                      label="Lịch sử tạo đơn"
+                      value={`${orderStats.totalOrders} lượt`}
+                      sub={`${orderStats.totalSell} bán · ${orderStats.totalBuy} mua · ${orderStats.activeOrders} đang xử lý`}
+                    />
+                    <MiniStat
+                      label="Tin & Khiếu nại"
+                      value={`${detail.stats.active_listings}/${detail.stats.total_listings} tin`}
+                      sub={`${detail.stats.dispute_as_seller} bị kiện · ${detail.stats.dispute_as_buyer} tạo`}
                     />
                   </div>
 
@@ -834,50 +921,166 @@ export default function MemberDetailModal({ userId, onClose, onSelectUser, onMut
               )}
 
               {activeTab === 'orders' && (
-                <div className="space-y-2.5">
+                <div className="space-y-3">
+                  {/* Bảng tách bạch giao dịch thành công vs lịch sử hoạt động đơn */}
+                  <div className="grid gap-2.5 sm:grid-cols-3">
+                    <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                        Giao dịch thành công
+                      </p>
+                      <p className="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-neutral-50">
+                        {orderStats.completedSold} bán · {orderStats.completedBought} mua
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+                        Chỉ tính đơn đã Hoàn tất / Đã giải ngân
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-blue-200 bg-blue-50/50 p-3 dark:border-blue-900/60 dark:bg-blue-950/30">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-300">
+                        Đang xử lý
+                      </p>
+                      <p className="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-neutral-50">
+                        {orderStats.activeSell} bán · {orderStats.activeBuy} mua
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+                        Chờ TT, đang giữ tiền, đang giao, khiếu nại
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-neutral-950/60">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400">
+                        Lịch sử không thành công
+                      </p>
+                      <p className="mt-1 text-sm font-semibold tabular-nums text-neutral-950 dark:text-neutral-50">
+                        {orderStats.failedSell} bán · {orderStats.failedBuy} mua
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
+                        Đã hủy, hết hạn hoặc đã hoàn tiền
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Bộ lọc vai trò và kết quả đơn */}
+                  {detail.orders.length > 0 && (
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap gap-1.5">
+                        {(
+                          [
+                            { id: 'all', label: `Tất cả (${orderStats.totalOrders})` },
+                            { id: 'buy', label: `Đơn mua (${orderStats.totalBuy})` },
+                            { id: 'sell', label: `Đơn bán (${orderStats.totalSell})` },
+                          ] as { id: OrderRoleFilter; label: string }[]
+                        ).map((f) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            onClick={() => setOrderRoleFilter(f.id)}
+                            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                              orderRoleFilter === f.id
+                                ? 'border-brand-600 bg-brand-50 text-brand-800 dark:border-brand-500 dark:bg-brand-900/40 dark:text-brand-300'
+                                : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400'
+                            }`}
+                          >
+                            {f.label}
+                          </button>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {(
+                          [
+                            { id: 'all', label: 'Mọi trạng thái' },
+                            { id: 'completed', label: 'Thành công' },
+                            { id: 'active', label: 'Đang xử lý' },
+                            { id: 'failed', label: 'Hủy / Hết hạn / Hoàn' },
+                          ] as { id: OrderOutcomeFilter; label: string }[]
+                        ).map((f) => (
+                          <button
+                            key={f.id}
+                            type="button"
+                            onClick={() => setOrderOutcomeFilter(f.id)}
+                            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                              orderOutcomeFilter === f.id
+                                ? 'border-neutral-900 bg-neutral-900 text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-neutral-950'
+                                : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400'
+                            }`}
+                          >
+                            {f.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
                   {detail.orders.length === 0 ? (
                     <p className="py-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
-                      Chưa có đơn hàng nào.
+                      Thành viên chưa có hoạt động đơn hàng nào.
+                    </p>
+                  ) : filteredOrders.length === 0 ? (
+                    <p className="py-8 text-center text-sm text-neutral-500 dark:text-neutral-400">
+                      Không có đơn hàng nào khớp bộ lọc đang chọn.
                     </p>
                   ) : (
-                    <ul className="space-y-2">
-                      {detail.orders.map((o) => {
-                        const isSeller = o.seller_id === p.id;
-                        return (
-                          <li
-                            key={o.id}
-                            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 p-3 text-xs dark:border-neutral-800"
-                          >
-                            <div className="min-w-0 space-y-0.5">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono font-semibold text-neutral-900 dark:text-neutral-100">
-                                  {o.payment_code}
-                                </span>
-                                <span
-                                  className={`badge ${
-                                    isSeller
-                                      ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
-                                      : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
-                                  }`}
-                                >
-                                  {isSeller ? 'Bán' : 'Mua'}
-                                </span>
-                                <OrderStatusBadge status={o.status} />
+                    <>
+                      <ul className="space-y-2">
+                        {filteredOrders.map((o) => {
+                          const isSeller = o.seller_id === p.id;
+                          const isCompleted = COMPLETED_ORDER_STATUSES.has(o.status);
+                          const isActive = ACTIVE_ORDER_STATUSES.has(o.status);
+                          return (
+                            <li
+                              key={o.id}
+                              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 p-3 text-xs dark:border-neutral-800"
+                            >
+                              <div className="min-w-0 space-y-0.5">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="font-mono font-semibold text-neutral-900 dark:text-neutral-100">
+                                    {o.payment_code}
+                                  </span>
+                                  <span
+                                    className={`badge ${
+                                      isSeller
+                                        ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
+                                        : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
+                                    }`}
+                                  >
+                                    {isSeller ? 'Đơn bán' : 'Đơn mua'}
+                                  </span>
+                                  <OrderStatusBadge status={o.status} />
+                                  <span
+                                    className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                                      isCompleted
+                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                        : isActive
+                                          ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+                                          : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
+                                    }`}
+                                  >
+                                    {isCompleted
+                                      ? 'Giao dịch thành công'
+                                      : isActive
+                                        ? 'Chưa hoàn tất'
+                                        : 'Chỉ lưu lịch sử'}
+                                  </span>
+                                </div>
+                                <p className="line-clamp-1 font-medium text-neutral-800 dark:text-neutral-200">
+                                  {o.listing_snapshot?.title ?? 'Đơn hàng'}
+                                </p>
+                                <p className="text-neutral-500 dark:text-neutral-400">
+                                  {formatVND(o.amount)} · {new Date(o.created_at).toLocaleString('vi-VN')}
+                                </p>
                               </div>
-                              <p className="line-clamp-1 font-medium text-neutral-800 dark:text-neutral-200">
-                                {o.listing_snapshot?.title ?? 'Đơn hàng'}
-                              </p>
-                              <p className="text-neutral-500 dark:text-neutral-400">
-                                {formatVND(o.amount)} · {new Date(o.created_at).toLocaleString('vi-VN')}
-                              </p>
-                            </div>
-                            <Link to={`/orders/${o.id}`} onClick={onClose} className="btn-secondary px-2.5 py-1 text-xs">
-                              Xem đơn
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                              <Link to={`/orders/${o.id}`} onClick={onClose} className="btn-secondary px-2.5 py-1 text-xs">
+                                Xem đơn
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      {orderStats.totalOrders > detail.orders.length && (
+                        <p className="text-center text-[11px] text-neutral-400">
+                          Đang hiển thị {detail.orders.length}/{orderStats.totalOrders} đơn gần nhất; bộ đếm tổng phía trên tính trên toàn bộ lịch sử.
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
               )}

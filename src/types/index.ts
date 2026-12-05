@@ -244,6 +244,11 @@ export interface AdminMemberSummary {
   bank_count: number;
   active_listings_count: number;
   total_listings_count: number;
+  completed_sold_count?: number;
+  completed_bought_count?: number;
+  total_sell_orders_count?: number;
+  total_buy_orders_count?: number;
+  active_orders_count?: number;
   device_count: number;
   shared_device_count: number;
   missing_seller_fields: string[];
@@ -335,6 +340,14 @@ export interface AdminMemberDetail {
     removed_listings: number;
     total_sold_gmv: number;
     total_bought_gmv: number;
+    completed_sold_count?: number;
+    completed_bought_count?: number;
+    total_sell_orders?: number;
+    total_buy_orders?: number;
+    active_sell_orders?: number;
+    active_buy_orders?: number;
+    failed_sell_orders?: number;
+    failed_buy_orders?: number;
     dispute_as_seller: number;
     dispute_as_buyer: number;
   };

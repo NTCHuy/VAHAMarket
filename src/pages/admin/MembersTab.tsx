@@ -160,6 +160,14 @@ export default function MembersTab({
             {items.map((m) => {
               const p = m.profile;
               const safeFb = safeHttpUrl(p.facebook_url);
+              const completedSold = m.completed_sold_count ?? p.sold_count;
+              const completedBought = m.completed_bought_count ?? p.bought_count;
+              const totalSell = m.total_sell_orders_count;
+              const totalBuy = m.total_buy_orders_count;
+              const totalActivity =
+                totalSell !== undefined && totalBuy !== undefined ? totalSell + totalBuy : null;
+              const hasNonCompletedActivity =
+                totalActivity !== null && totalActivity > completedSold + completedBought;
               return (
                 <li
                   key={p.id}
@@ -220,15 +228,38 @@ export default function MembersTab({
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
-                        {m.active_listings_count}/{m.total_listings_count} tin · {p.sold_count} đơn bán · {p.bought_count} đơn mua ·{' '}
-                        {m.device_count} thiết bị · tham gia {new Date(p.created_at).toLocaleDateString('vi-VN')}
-                        {m.missing_seller_fields.length > 0 && (
-                          <span className="text-amber-700 dark:text-amber-400">
-                            {' '}· Thiếu: {m.missing_seller_fields.join(', ')}
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+                        <span className="whitespace-nowrap rounded-md bg-neutral-100 px-2 py-0.5 tabular-nums dark:bg-neutral-800/80">
+                          Tin: {m.active_listings_count}/{m.total_listings_count}
+                        </span>
+                        <span className="whitespace-nowrap rounded-md bg-emerald-50 px-2 py-0.5 font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                          Bán thành công: {completedSold}
+                        </span>
+                        <span className="whitespace-nowrap rounded-md bg-emerald-50 px-2 py-0.5 font-medium tabular-nums text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                          Mua thành công: {completedBought}
+                        </span>
+                        {hasNonCompletedActivity && (
+                          <span className="whitespace-nowrap rounded-md bg-neutral-100 px-2 py-0.5 tabular-nums text-neutral-600 dark:bg-neutral-800/80 dark:text-neutral-300">
+                            Lịch sử tạo đơn: {totalActivity} ({totalSell} bán · {totalBuy} mua)
                           </span>
                         )}
-                      </p>
+                        {(m.active_orders_count ?? 0) > 0 && (
+                          <span className="whitespace-nowrap rounded-md bg-blue-50 px-2 py-0.5 font-medium tabular-nums text-blue-700 dark:bg-blue-950/50 dark:text-blue-300">
+                            Đang xử lý: {m.active_orders_count}
+                          </span>
+                        )}
+                        <span className="whitespace-nowrap text-neutral-500 dark:text-neutral-400">
+                          Thiết bị: {m.device_count}
+                        </span>
+                        <span className="whitespace-nowrap text-neutral-500 dark:text-neutral-400">
+                          Tham gia: {new Date(p.created_at).toLocaleDateString('vi-VN')}
+                        </span>
+                        {m.missing_seller_fields.length > 0 && (
+                          <span className="text-amber-700 dark:text-amber-400">
+                            Thiếu: {m.missing_seller_fields.join(', ')}
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
 

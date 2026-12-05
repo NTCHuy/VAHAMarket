@@ -4,7 +4,7 @@
 
 - Trang web chính thức: https://vahamarket.vercel.app
 - Mã nguồn Webapp: https://github.com/NTCHuy/VAHAMarket
-- Ứng dụng Android (Beta): https://github.com/NTCHuy/VAHAMarketApp ([Tải APK v0.0.1-beta](https://github.com/NTCHuy/VAHAMarketApp/releases/download/v0.0.1-beta/vaha-market-beta-0.0.1.apk))
+- Ứng dụng Android: https://github.com/NTCHuy/VAHAMarketApp ([Tải APK v0.0.2](https://github.com/NTCHuy/VAHAMarketApp/releases/download/v0.0.2/vaha-market-beta-0.0.2.apk))
 - Giấy phép: [AGPL-3.0](./LICENSE)
 - Lịch sử thay đổi: [CHANGELOG.md](./CHANGELOG.md)
 - Hướng dẫn đóng góp: [CONTRIBUTING.md](./CONTRIBUTING.md)
