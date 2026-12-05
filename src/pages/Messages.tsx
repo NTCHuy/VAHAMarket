@@ -66,7 +66,7 @@ function formatTimeRemaining(expiresAt: string): string {
 }
 
 export default function Messages() {
-  useDocumentTitle('Hộp thư & Trả giá');
+  useDocumentTitle('Hộp thư & Trả giá', { noindex: true });
   const { conversationId } = useParams<{ conversationId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();

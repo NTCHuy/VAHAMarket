@@ -14,7 +14,11 @@ import { BRAND_NAME, DISCORD_SERVER_URL, GROUP_URL } from '@/constants/links';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 
 export default function Terms() {
-  useDocumentTitle('Điều khoản sử dụng');
+  useDocumentTitle('Điều khoản sử dụng', {
+    description:
+      'Quy định mua bán, xác thực chính chủ, quay video đóng gói/mở hộp 6 mặt và cơ chế bảo vệ trung gian 0% phí tại VAHA Market.',
+    canonicalPath: '/terms',
+  });
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>

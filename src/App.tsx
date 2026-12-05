@@ -3,6 +3,7 @@ import { Link, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/Layout';
 import RequireAuth from '@/components/RequireAuth';
 import { PageLoader } from '@/components/ui';
+import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import Home from '@/pages/Home';
 import ListingDetail from '@/pages/ListingDetail';
 
@@ -22,6 +23,7 @@ const Support = lazy(() => import('@/pages/Support'));
 const Terms = lazy(() => import('@/pages/Terms'));
 
 function NotFound() {
+  useDocumentTitle('Không tìm thấy trang', { noindex: true });
   return (
     <div className="card mx-auto mt-8 max-w-md p-8 text-center">
       <h1 className="text-lg font-semibold">Không tìm thấy trang</h1>

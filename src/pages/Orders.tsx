@@ -20,7 +20,7 @@ import type { Order } from '@/types';
 type Tab = 'buy' | 'sell';
 
 export default function Orders() {
-  useDocumentTitle('Đơn hàng');
+  useDocumentTitle('Đơn hàng', { noindex: true });
   const { user } = useAuth();
   const alerts = useOrderAlerts();
   const [params, setParams] = useSearchParams();

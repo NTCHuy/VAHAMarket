@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { cldUrl } from '@/lib/cloudinary';
 import { createSavedSearch } from '@/lib/lifecycle';
 import { getErrorMessage } from '@/lib/errors';
-import { BOX_STATUS_OPTIONS, CATEGORIES, CATEGORY_IDS, LISTING_CONDITIONS } from '@/constants/categories';
+import { BOX_STATUS_OPTIONS, CATEGORIES, CATEGORY_IDS, getCategory, LISTING_CONDITIONS } from '@/constants/categories';
 import { PROVINCES } from '@/constants/provinces';
 import { Alert } from '@/components/ui';
 import { ListingGridSkeleton } from '@/components/Skeletons';
@@ -82,7 +82,6 @@ const parsePositiveInt = (s: string): number | null => {
 };
 
 export default function Home() {
-  useDocumentTitle();
   const { user, signIn } = useAuth();
   const { feeBp, feeCapVnd } = usePlatformSettings();
   const [params, setParams] = useSearchParams();
@@ -98,6 +97,24 @@ export default function Home() {
   const max = digitsOnly(params.get('max') ?? '');
   const rawSort = params.get('sort') ?? 'new';
   const sort: SortKey = VALID_SORTS.has(rawSort) ? (rawSort as SortKey) : 'new';
+
+  const activeCategoryObj = category ? getCategory(category) : undefined;
+  const hasSecondaryQuery = Boolean(q || province || condition || box || min || max || sort !== 'new');
+  useDocumentTitle(
+    activeCategoryObj && !hasSecondaryQuery
+      ? `${activeCategoryObj.label} cũ giá tốt`
+      : q
+        ? `Tìm kiếm "${q}"`
+        : null,
+    {
+      description:
+        activeCategoryObj && !hasSecondaryQuery
+          ? `Mua bán ${activeCategoryObj.label.toLowerCase()} cũ (${activeCategoryObj.description}) qua trung gian 0% phí tại VAHA Market. Giữ tiền an toàn, thanh toán VietQR tự động.`
+          : undefined,
+      canonicalPath: activeCategoryObj && !hasSecondaryQuery ? `/?category=${encodeURIComponent(category)}` : '/',
+      noindex: hasSecondaryQuery,
+    },
+  );
 
   const [searchText, setSearchText] = useState(q);
   const [minText, setMinText] = useState(min);

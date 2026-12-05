@@ -29,7 +29,11 @@ const OPERATING_COSTS = [
 ] as const;
 
 export default function Support() {
-  useDocumentTitle('Ủng hộ sàn');
+  useDocumentTitle('Ủng hộ sàn', {
+    description:
+      'Ủng hộ tự nguyện giúp duy trì máy chủ và hạ tầng cho VAHA Market — sàn trung gian đồ âm thanh 0% phí, phi lợi nhuận của cộng đồng.',
+    canonicalPath: '/support',
+  });
   const [selectedPreset, setSelectedPreset] = useState<number | null>(50_000);
   const [customAmount, setCustomAmount] = useState('');
   const [senderNote, setSenderNote] = useState('');

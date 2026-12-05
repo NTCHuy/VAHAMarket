@@ -31,7 +31,7 @@ import { formatVND, getDisplayPrice } from '@/lib/money';
 import { getErrorMessage } from '@/lib/errors';
 import { isUuid, safeHttpUrl } from '@/lib/url';
 import { getConditionLabel } from '@/constants/categories';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { SITE_URL, useDocumentTitle } from '@/hooks/useDocumentTitle';
 import ModBadge from '@/components/ModBadge';
 import { RatingSummaryBadge, StarRow } from '@/components/StarRating';
 import { Alert, Avatar, PageLoader } from '@/components/ui';
@@ -124,7 +124,40 @@ export default function SellerProfile() {
     void loadReviews();
   }, [loadReviews]);
 
-  useDocumentTitle(data ? `${data.profile.display_name} — Hồ sơ người bán` : 'Hồ sơ người bán');
+  const profileSeoJsonLd =
+    data && !data.profile.is_banned
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'ProfilePage',
+          mainEntity: {
+            '@type': 'Person',
+            name: data.profile.display_name,
+            url: `${SITE_URL}/u/${data.profile.id}`,
+            ...(data.profile.bio ? { description: data.profile.bio.slice(0, 240) } : {}),
+            ...(data.profile.seller_rating_count > 0
+              ? {
+                  aggregateRating: {
+                    '@type': 'AggregateRating',
+                    ratingValue: Number(data.profile.seller_rating_avg.toFixed(1)),
+                    reviewCount: data.profile.seller_rating_count,
+                    bestRating: 5,
+                    worstRating: 1,
+                  },
+                }
+              : {}),
+          },
+        }
+      : null;
+
+  useDocumentTitle(data ? `Gian hàng ${data.profile.display_name}` : 'Hồ sơ người bán', {
+    description: data
+      ? `Xem gian hàng ${data.profile.display_name} trên VAHA Market — ${data.active_listings.length} sản phẩm âm thanh đang bán, ${data.profile.sold_count} đơn đã hoàn tất qua trung gian 0% phí.`
+      : undefined,
+    canonicalPath: data ? `/u/${data.profile.id}` : id ? `/u/${id}` : '/',
+    ogType: 'profile',
+    noindex: !loading && (!data || data.profile.is_banned),
+    jsonLd: profileSeoJsonLd,
+  });
 
   if (loading) return <PageLoader />;
   if (error) return <div className="mx-auto max-w-4xl"><Alert kind="error">{error}</Alert></div>;

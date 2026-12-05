@@ -2,6 +2,18 @@
 
 Tài liệu ghi nhận các thay đổi chính của dự án **VAHA Market**.
 
+## [2.1.6]
+
+### Tối ưu SEO & lập chỉ mục Google Search
+- **Sitemap XML động** (`api/sitemap.ts`, `vercel.json`, `public/robots.txt`):
+  - Tự động sinh `/sitemap.xml` gồm trang chủ, các danh mục sản phẩm chính, `/transparency`, `/support`, `/terms` và toàn bộ tin đang bán (kèm thẻ ảnh `image:image` và thời gian cập nhật `lastmod`).
+  - Khai báo `Sitemap: https://vahamarket.vercel.app/sitemap.xml` và chặn `/api/` trong `public/robots.txt`; gắn `X-Robots-Tag: noindex, nofollow` cùng siêu dữ liệu giá sản phẩm (`og:type=product`) cho `api/og-listing.ts`.
+- **Siêu dữ liệu động, Canonical & dữ liệu cấu trúc Schema.org** (`index.html`, `src/hooks/useDocumentTitle.ts`, `Home.tsx`, `ListingDetail.tsx`, `SellerProfile.tsx`, `Transparency.tsx`, `Support.tsx`, `Terms.tsx`, `App.tsx`, `RequireAuth.tsx`):
+  - Sửa lỗi cố định `<link rel="canonical">` về trang chủ: cập nhật động `title`, `meta description`, `canonical`, `robots` và thẻ Open Graph theo từng đường dẫn.
+  - Bổ sung JSON-LD `WebSite` (kèm `SearchAction`) và `Organization` trong `index.html`; JSON-LD `Product` + `Offer` + `BreadcrumbList` trên trang chi tiết sản phẩm; `ProfilePage` + `Person` trên gian hàng người bán.
+  - Tự động đặt `noindex, nofollow` cho trang 404, kết quả tìm kiếm/lọc tổ hợp, tin không còn tồn tại/đang ẩn, hồ sơ bị khóa và các trang yêu cầu đăng nhập để tránh lỗi Soft-404.
+  - Bổ sung nội dung `<noscript>` cơ bản trong `index.html` và nâng cache Service Worker lên `vaha-market-shell-v216`.
+
 ## [2.1.5]
 
 ### Nhận diện thiết bị di động & nút tải ứng dụng Android (APK)

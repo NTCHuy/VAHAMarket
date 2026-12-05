@@ -29,7 +29,7 @@ function buildSearchUrl(item: SavedSearch): string {
 }
 
 export default function SavedSearches() {
-  useDocumentTitle('Theo dõi từ khóa — Săn kèo');
+  useDocumentTitle('Theo dõi từ khóa — Săn kèo', { noindex: true });
 
   const [items, setItems] = useState<SavedSearch[]>([]);
   const [loading, setLoading] = useState(true);

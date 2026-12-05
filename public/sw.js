@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaha-market-shell-v215';
+const CACHE_NAME = 'vaha-market-shell-v216';
 const SHELL_ASSETS = ['/logo.png', '/favicon.svg', '/manifest.webmanifest', '/theme-init.js'];
 
 function sanitizeHref(raw) {

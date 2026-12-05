@@ -197,7 +197,7 @@ function OrderDetailContent() {
     }
   };
 
-  useDocumentTitle(order ? `Đơn hàng ${order.payment_code}` : 'Chi tiết đơn hàng');
+  useDocumentTitle(order ? `Đơn hàng ${order.payment_code}` : 'Chi tiết đơn hàng', { noindex: true });
 
   if (loading) return <PageLoader />;
   if (loadError) return <div className="mx-auto max-w-2xl"><Alert kind="error">{loadError}</Alert></div>;

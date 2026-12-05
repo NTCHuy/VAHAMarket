@@ -34,7 +34,7 @@ import { isUuid, safeCloudinaryUrl, safeHttpUrl } from '@/lib/url';
 import { getBoxStatusLabel, getCategory, getConditionLabel } from '@/constants/categories';
 import { Alert, Avatar } from '@/components/ui';
 import { ListingDetailSkeleton } from '@/components/Skeletons';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { SITE_URL, useDocumentTitle } from '@/hooks/useDocumentTitle';
 import BuyDialog from '@/components/BuyDialog';
 import BuyerProtectionSteps from '@/components/BuyerProtectionSteps';
 import ModBadge from '@/components/ModBadge';
@@ -166,7 +166,92 @@ export default function ListingDetail() {
     return () => document.removeEventListener('keydown', onKey);
   }, [lightbox, listing]);
 
-  useDocumentTitle(listing?.title ?? null);
+  const seoCategory = listing ? getCategory(listing.category) : undefined;
+  const seoPrice = listing
+    ? getDisplayPrice(listing, { isMod: seller?.is_mod ?? false, globalBp: feeBp, feeCapVnd }).display
+    : null;
+  const seoImage = listing?.images[0]?.url
+    ? cldUrl(listing.images[0].url, { width: 1200, height: 630, crop: 'fill' })
+    : undefined;
+  const seoDescription = listing
+    ? `${listing.title}${seoPrice !== null ? ` — ${formatVND(seoPrice)}` : ''} · ${getConditionLabel(listing.condition)}${listing.province ? ` · ${listing.province}` : ''}. ${listing.description.replace(/\s+/g, ' ').slice(0, 110)}`
+    : undefined;
+  const seoJsonLd = listing && ['active', 'sold'].includes(listing.status)
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Product',
+            name: listing.title,
+            description: listing.description.slice(0, 500),
+            image: listing.images.map((img) => cldUrl(img.url, { width: 1200 })),
+            ...(listing.brand ? { brand: { '@type': 'Brand', name: listing.brand } } : {}),
+            category: seoCategory?.label ?? listing.category,
+            itemCondition:
+              listing.condition === 'for_parts'
+                ? 'https://schema.org/DamagedCondition'
+                : 'https://schema.org/UsedCondition',
+            offers: {
+              '@type': 'Offer',
+              url: `${SITE_URL}/listing/${listing.id}`,
+              priceCurrency: 'VND',
+              price: seoPrice ?? listing.price,
+              availability:
+                listing.status === 'active'
+                  ? 'https://schema.org/InStock'
+                  : 'https://schema.org/OutOfStock',
+              itemCondition:
+                listing.condition === 'for_parts'
+                  ? 'https://schema.org/DamagedCondition'
+                  : 'https://schema.org/UsedCondition',
+              ...(seller
+                ? {
+                    seller: {
+                      '@type': 'Person',
+                      name: seller.display_name,
+                      url: `${SITE_URL}/u/${listing.seller_id}`,
+                    },
+                  }
+                : {}),
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_URL}/` },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: seoCategory?.label ?? listing.category,
+                item: `${SITE_URL}/?category=${encodeURIComponent(listing.category)}`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: listing.title,
+                item: `${SITE_URL}/listing/${listing.id}`,
+              },
+            ],
+          },
+        ],
+      }
+    : null;
+
+  useDocumentTitle(
+    listing
+      ? `${listing.title}${seoPrice !== null ? ` — ${formatVND(seoPrice)}` : ''}`
+      : !loading
+        ? 'Không tìm thấy sản phẩm'
+        : null,
+    {
+      description: seoDescription,
+      canonicalPath: listing ? `/listing/${listing.id}` : id ? `/listing/${id}` : '/',
+      image: seoImage,
+      ogType: listing ? 'product' : 'website',
+      noindex: !loading && (!listing || !['active', 'sold'].includes(listing.status)),
+      jsonLd: seoJsonLd,
+    },
+  );
 
   if (loading) return <ListingDetailSkeleton />;
   if (error) return <div className="mx-auto max-w-2xl"><Alert kind="error">{error}</Alert></div>;

@@ -45,7 +45,7 @@ function formatLockSummary(lock: IdentityLock): string {
 }
 
 export default function AccountSettings() {
-  useDocumentTitle('Cài đặt tài khoản');
+  useDocumentTitle('Cài đặt tài khoản', { noindex: true });
   const { user, profile, contact, loading } = useAuth();
   const [identityLock, setIdentityLock] = useState<IdentityLock>(EMPTY_LOCK);
   const [bankCount, setBankCount] = useState<number | null>(null);

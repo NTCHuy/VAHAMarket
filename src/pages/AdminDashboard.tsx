@@ -25,7 +25,7 @@ type TabId = 'review' | 'reports' | 'reviews' | 'payouts' | 'refunds' | 'dispute
 const TAB_IDS: TabId[] = ['review', 'reports', 'reviews', 'payouts', 'refunds', 'disputes', 'transactions', 'orders', 'listings', 'members', 'bans', 'audit'];
 
 export default function AdminDashboard() {
-  useDocumentTitle('Quản trị hệ thống');
+  useDocumentTitle('Quản trị hệ thống', { noindex: true });
   const [params, setParams] = useSearchParams();
   const tab = (TAB_IDS.includes(params.get('tab') as TabId) ? params.get('tab') : 'review') as TabId;
 

@@ -55,6 +55,7 @@ export default async function handler(req: Request): Promise<Response> {
     'Sàn trung gian đồ âm thanh 0% phí của Hội người Việt nghiện tai nghe. Thanh toán VietQR tự động.';
   let image = FALLBACK_IMAGE;
   let matched = false;
+  let priceAmount: number | null = null;
 
   if (validId && supabaseUrl && supabaseKey) {
     try {
@@ -77,7 +78,8 @@ export default async function handler(req: Request): Promise<Response> {
         const item = rows[0];
         if (item?.title) {
           matched = true;
-          const priceStr = typeof item.price === 'number' && Number.isFinite(item.price) ? formatVnd(item.price) : '';
+          priceAmount = typeof item.price === 'number' && Number.isFinite(item.price) ? item.price : null;
+          const priceStr = priceAmount !== null ? formatVnd(priceAmount) : '';
           title = priceStr ? `${item.title} — ${priceStr} | VAHA Market` : `${item.title} | VAHA Market`;
           description = `${priceStr ? `Giá ${priceStr} · ` : ''}${item.province ? `${item.province} · ` : ''}Trung gian 0% phí tại VAHA Market.`;
           const firstImg = item.images?.[0]?.url;
@@ -89,13 +91,19 @@ export default async function handler(req: Request): Promise<Response> {
     }
   }
 
+  const productPriceMeta =
+    matched && priceAmount !== null
+      ? `\n    <meta property="product:price:amount" content="${priceAmount}" />\n    <meta property="product:price:currency" content="VND" />`
+      : '';
+
   const html = `<!doctype html>
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href="${escapeHtml(targetUrl)}" />
+    <meta property="og:type" content="${matched ? 'product' : 'website'}" />
     <meta property="og:site_name" content="VAHA Market" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:title" content="${escapeHtml(title)}" />
@@ -104,7 +112,7 @@ export default async function handler(req: Request): Promise<Response> {
     <meta property="og:image" content="${escapeHtml(image)}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="${escapeHtml(title)}" />
+    <meta property="og:image:alt" content="${escapeHtml(title)}" />${productPriceMeta}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(description)}" />
@@ -124,6 +132,7 @@ export default async function handler(req: Request): Promise<Response> {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': cacheControl,
+      'X-Robots-Tag': 'noindex, nofollow',
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
       'Referrer-Policy': 'strict-origin-when-cross-origin',

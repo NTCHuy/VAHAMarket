@@ -67,7 +67,7 @@ function ListingForm({ listingId }: { listingId?: string }) {
   const { feeBp, feeCapVnd } = usePlatformSettings();
   const navigate = useNavigate();
   const isEdit = Boolean(listingId);
-  useDocumentTitle(isEdit ? 'Sửa tin đăng' : 'Đăng bán sản phẩm');
+  useDocumentTitle(isEdit ? 'Sửa tin đăng' : 'Đăng bán sản phẩm', { noindex: true });
   const [termsAccepted, setTermsAccepted] = useState<boolean>(() => isEdit || hasAcceptedSellerTerms());
 
   const [loading, setLoading] = useState(true);

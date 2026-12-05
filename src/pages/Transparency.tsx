@@ -67,7 +67,11 @@ function formatTime(iso: string): string {
 }
 
 export default function Transparency() {
-  useDocumentTitle('Minh bạch dòng tiền');
+  useDocumentTitle('Minh bạch dòng tiền', {
+    description:
+      'Sổ minh bạch dòng tiền trung gian 0% phí của VAHA Market — công khai trực tiếp tiền vào, giải ngân và hoàn tiền theo thời gian thực.',
+    canonicalPath: '/transparency',
+  });
   const [filter, setFilter] = useState<FilterMode>('ALL');
   const [summary, setSummary] = useState<TransparencySummary | null>(null);
   const [rows, setRows] = useState<LedgerRow[]>([]);

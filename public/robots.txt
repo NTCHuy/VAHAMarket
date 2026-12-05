@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 Disallow: /admin
 Disallow: /orders
 Disallow: /my-listings
@@ -10,3 +11,5 @@ Disallow: /messages
 Disallow: /notifications
 Disallow: /alerts
 Disallow: /saved
+
+Sitemap: https://vahamarket.vercel.app/sitemap.xml

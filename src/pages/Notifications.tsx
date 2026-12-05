@@ -21,7 +21,7 @@ const KIND_FILTERS: { id: 'ALL' | NotificationKind; label: string }[] = [
 ];
 
 export default function Notifications() {
-  useDocumentTitle('Thông báo');
+  useDocumentTitle('Thông báo', { noindex: true });
   const navigate = useNavigate();
   const {
     browserSupported,

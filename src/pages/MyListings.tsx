@@ -33,7 +33,7 @@ const STATUS_BADGE: Record<ListingStatus, { label: string; cls: string }> = {
 const EDITABLE: ListingStatus[] = ['draft', 'pending_review', 'rejected', 'active', 'hidden'];
 
 export default function MyListings() {
-  useDocumentTitle('Tin của tôi');
+  useDocumentTitle('Tin của tôi', { noindex: true });
   const { user } = useAuth();
   const [items, setItems] = useState<Listing[]>([]);
   const [loading, setLoading] = useState(true);

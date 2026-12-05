@@ -21,7 +21,7 @@ const STATUS_BADGE: Partial<Record<ListingStatus, string>> = {
 };
 
 export default function SavedListings() {
-  useDocumentTitle('Tin đã lưu');
+  useDocumentTitle('Tin đã lưu', { noindex: true });
   const { toggleSave } = useSavedListings();
   const [items, setItems] = useState<SavedListingItem[]>([]);
   const [filter, setFilter] = useState<'all' | 'active' | 'dropped'>('all');
